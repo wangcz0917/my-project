@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.mqtt.mapper.IMqttMessageReadMapper">
+    <select id="findIdsByMessageIds" resultType="com.deskmedia.business.mqtt.entity.IMqttMessageRead">
+        SELECT pkid FROM tbl_mqtt_message_read
+        WHERE mqtt_message_id IN
+        <foreach item="item" index="index" collection="ids" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+    <select id="findIMqttMessageReadParams" resultType="com.deskmedia.business.mqtt.entity.IMqttMessageRead">
+        SELECT r.*,
+            brr.temp_name as receiverTempName,
+            u.user_name as receiverUserName
+            FROM tbl_mqtt_message_read r
+            left join tbl_node n on n.Mac = r.receiver_mac
+            left join tbl_borrow_return_register brr on n.pkid = brr.node_id and brr.Status = 1
+            left join tbl_user u on brr.user_id = u.pkid
+        where 1=1
+        <if test="receiverMac != null and receiverMac != ''">
+            AND r.receiver_mac LIKE concat('%',(#{receiverMac}),'%')
+        </if>
+        <if test="mqttMessageID != null">
+            AND mqtt_message_id = #{mqttMessageID}
+        </if>
+        <if test="isRead != null">
+            AND is_read = #{isRead}
+        </if>
+        <if test="openTime != null and openTime != ''">
+            and update_time <![CDATA[>=]]> #{openTime}
+        </if>
+        <if test="closeTime != null and closeTime != ''">
+            and update_time <![CDATA[<=]]> #{closeTime}
+        </if>
+        order by is_read asc,update_time desc
+    </select>
+    <update id="updateMessageRead">
+        UPDATE tbl_mqtt_message_read set is_read = 1 WHERE mqtt_message_id = #{mqttMessageID} and receiver_mac = #{receiverMac}
+    </update>
+    <delete id="deleteMessageReadList">
+        delete mr from tbl_mqtt_message_read mr
+        left join tbl_node node on node.Mac = mr.receiver_mac
+        where node.PKID in
+        <foreach collection="nodeIds" item="nodeId" open="(" separator="," close=")">
+            #{nodeId}
+        </foreach>
+    </delete>
+</mapper>

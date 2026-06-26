@@ -1,0 +1,120 @@
+.artblue {
+    #userTask {
+
+        .userTaskHeader {
+
+            .userTaskHeaderSearch {
+                border: 1px fade(#DFDFDF, 20%) solid;
+
+                &::before {
+                    background: url("./images/search.png") no-repeat center center;
+                }
+
+                .userTaskHeaderSearchInput {
+                    color: #fff;
+
+                    &::-webkit-input-placeholder {
+                        color: fade(#fff, 50%)
+                    }
+                }
+            }
+
+            .userTaskHeaderCheckBox {
+
+                &>span {
+                    color: fade(#fff,60%);
+                }
+
+                .userTaskHeaderBox{
+
+                    .taskHeaderCheckBox {
+                        background-image: url("./images/taskNotCheckBox.png");
+                    }
+                    .active {
+                        background-image: url("./images/taskCheckBox.png");
+                    }
+                }
+
+                label {
+                    color: #fff;
+
+                    input {
+
+                        &::before {
+                            background-color: #0962AB;
+                            box-shadow: 0 0 0 1px fade(#dedede,50%);
+                        }
+
+                        &:checked::before {
+                            color: #fff;
+                            background-color: #2DD2FC;
+                        }
+                    }
+                }
+            }
+        }
+
+        .userTaskTop {
+            border-top: 1px fade(#fff, 10%) solid;
+            background: fade(#fff, 5%);
+            color: fade(#fff, 80%);
+        }
+
+        .userTaskMain {
+
+            .userTaskItem {
+                color: fade(#fff, 42%);
+
+                &::after {
+                    border-bottom: 1px fade(#fff, 8%) solid;
+                }
+
+                div {
+
+                    &.userTaskItemImg {
+
+                        span {
+
+                            &.status0 {
+                                background: url("./images/task0.png") no-repeat center;
+                            }
+
+                            &.status1 {
+                                background: url("./images/task1.png") no-repeat center;
+                            }
+                        }
+                    }
+
+                    &.userTaskItemMain {
+                        color: #fff;
+                    }
+
+                    &:last-child {
+                        &>span.status {
+                            &>span {
+                                background-color: fade(#000, 10%);
+                            }
+
+                            &.status0 i {
+                                background-color: #2DD2FC;
+                            }
+
+                            &.status1 i {
+                                background-color: #19D300;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .notData {
+                color: #ccc;
+
+                .notDataImg {
+                    background: url("./images/notDate.png") no-repeat center;
+                    background-size: 100% 100%;
+                }
+            }
+        }
+    }
+}

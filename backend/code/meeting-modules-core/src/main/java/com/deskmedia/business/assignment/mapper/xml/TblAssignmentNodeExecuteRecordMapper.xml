@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.assignment.mapper.TblAssignmentNodeExecuteRecordMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.assignment.entity.TblAssignmentNodeExecuteRecord">
+        <result column="PKID" property="pkid" />
+        <result column="node_execute_id" property="nodeExecuteId" />
+        <result column="record_rate" property="recordRate" />
+        <result column="remark" property="remark" />
+        <result column="create_time" property="createTime" />
+        <result column="creator" property="creator" />
+        <result column="update_time" property="updateTime" />
+        <result column="updater" property="updater" />
+        <result column="deleted" property="deleted" />
+    </resultMap>
+
+    <select id="queryAssignmentNodeExecuteRecordByTime"
+            resultType="com.deskmedia.business.assignment.entity.TblAssignmentNodeExecuteRecord" parameterType="java.lang.String">
+        SELECT * FROM tbl_assignment_node_execute_record
+                 WHERE node_execute_id = #{nodeExecuteId}
+                   and PKID = (SELECT PKID FROM tbl_assignment_node_execute_record WHERE node_execute_id = #{nodeExecuteId} order by update_time desc limit 1)
+    </select>
+</mapper>

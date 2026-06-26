@@ -1,0 +1,169 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#statisticsDiv {
+    .size(100%, 100%);
+    color: #000;
+
+    .statisticsMain {
+        .size(100%, 100%);
+        .positionTL();
+        text-align: center;
+        .box();
+        .boxV();
+        // transform: translateY(1rem);
+        // opacity: 0;
+        // transition-duration: 0ms;
+
+        transform: translateY(0rem);
+        opacity: 1;
+        transition-duration: @animteTime;
+
+        &.active {
+            transform: translateY(0rem);
+            opacity: 1;
+            transition-duration: @animteTime;
+        }
+
+
+        .statisticsMainDiv {
+            .size(100%, 100%);
+            .boxNum();
+            margin-top: var(--topBarHeight);
+            overflow: hidden;
+            overflow-y: auto;
+            .box();
+            .boxV();
+
+            .statisticsMainDivT {
+                font-size: 2.15rem;
+                font-weight: 500;
+                color: #CD0000;
+                line-height: 1.7rem;
+                text-shadow: 0rem 0rem 0rem fade(#000, 30%);
+                margin: 1rem 0 1.37rem 0;
+            }
+
+            .statisticsMainDivB {
+                display: flex;
+
+                .statisticsMainDivBTit {
+                    font-size: 1.04rem;
+                    font-weight: 500;
+                    color: #333333;
+                }
+
+                .statisticsMainDivBL {
+                    margin: 0 0.3rem 0 0.52rem;
+
+                    .statisticsMainDivBLT {
+                        .size(15.74rem, 11.6rem);
+                        margin-bottom: 0.33rem;
+                        // background: #fbf3f3;
+
+                        .statisticsMainDivBLTCon {
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            padding: 0 1rem;
+                            margin-top: 1.1rem;
+
+                            div {
+                                font-size: 1.04rem;
+                                font-weight: 400;
+                                color: #999999;
+                            }
+
+                            span {
+                                font-size: 1.19rem;
+                                font-weight: 500;
+                                color: #333333;
+                            }
+
+                        }
+
+                    }
+
+                    .statisticsMainDivBLB {
+                        .size(15.74rem, 17.59rem);
+                        // margin-bottom: 0.33rem;
+                        // background: #fbf3f3;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+
+                        #statisticsMainDivBLBE {
+                            flex: 1;
+                            width: 96%;
+                            padding: 0 2%;
+                        }
+                    }
+                }
+
+                .statisticsMainDivBR {
+                    .size(54.04rem, 29.52rem);
+                    margin-bottom: 0.33rem;
+                    // background: #fbf3f3;
+
+                    .statisticsMainDivBRItem {
+                        margin-top: 0.63rem;
+                        margin-bottom: 0.8rem;
+
+                        .yet,
+                        .none,
+                        .leave {
+                            display: flex;
+                            margin-left: 0.96rem;
+                            text-align: left;
+                            font-size: 1.19rem;
+                            font-weight: 500;
+
+                            &>div {
+                                .size(1.11rem, 1.11rem);
+                                margin-right: 0.37rem;
+                            }
+                        }
+
+                        .statisticsMainDivBRItemC {
+                            background: fade(#f01e1e, 5%);
+                            border-radius: var(--box-radius);
+                            font-size: 0.89rem;
+                            font-weight: 500;
+                            color: #333333;
+                            line-height: 2.22rem;
+                            margin-top: 0.78rem;
+                            padding: 0 1.56rem;
+                            text-align: left;
+                            margin: 0.78rem 0.96rem 0 0.96rem;
+
+                            span {
+                                margin-right: 1rem;
+
+                                &.show1 {
+                                    display: none;
+                                }
+                            }
+                        }
+                    }
+                }
+
+            }
+
+        }
+    }
+}

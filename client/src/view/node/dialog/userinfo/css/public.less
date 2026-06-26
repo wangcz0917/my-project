@@ -1,0 +1,192 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#userInfo {
+    .size(100%, 100%);
+    .positionTL();
+    z-index: -1;
+
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity @animteTimeSmall;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    &>div.userInfoDiv {
+        .size(28rem, auto);
+        .middle1();
+        border-radius: var(--box-radius);
+        overflow: hidden;
+        .box();
+        .boxV();
+        background: #fff;
+        box-shadow: 0 0.5em 1em fade(#000, 30%);
+
+        &>div.userInfoDivClose {
+            .size(1.5rem, 1.5rem);
+            // background     : url("./images/closebtn.png") no-repeat center;
+            background-size: 80% !important;
+            .positionTR();
+            margin: 0.8rem 1rem;
+            z-index: 1;
+        }
+
+        &>div.userInfoDivMain {
+            padding: 2.5rem 2rem;
+            .size(auto, auto);
+            .contain();
+            .boxNum();
+            .box();
+            letter-spacing: 2px;
+
+            div.userInfoDivMainImg {
+                .size(5.6rem, 7.7rem);
+                background: #fff;
+                border: 2px #fff solid;
+                flex-shrink: 0;
+
+                span {
+
+                    label {
+                        .size(100%, 100%);
+                        display: block;
+                        background-position: center !important;
+                        .cover();
+                        position: relative;
+
+                        div{
+                            display: inline-block;
+                            position: absolute;
+                            width: 1.1rem;
+                            height: 0.72rem;
+                            border-radius: 0.15rem;
+                            font-size: 0.42rem;
+                            bottom: -3px;
+                            right: 0;
+                            line-height: 1.7;
+                            text-align: center;
+                        }
+
+                    }
+                }
+            }
+
+            div.userInfoDivMainMain {
+                padding: 0 1.8rem;
+                .boxNum();
+                position: relative;
+
+                div.userInfoDivMainName {
+                    font-size: var(--font-size-x32);
+                    line-height: 2.5rem;
+                }
+
+                div.userInfoDivMainItem {
+                    font-size: var(--font-size-x20);
+                    // color    : #555555;
+
+                    &>li {
+                        width: auto;
+                        min-height: 2rem;
+                        line-height: 1.5;
+                        .box();
+                        .boxVCenter(start);
+                        position: relative;
+                        float: left;
+                        margin-top: 0.5rem;
+                        margin-right: 1rem;
+
+                        &:last-child {
+                            clear: both;
+                        }
+
+                        &.itemHoster i {
+                            // background: url("./images/hoster.png") no-repeat center;
+                        }
+
+                        &.itemRank i {
+                            // background: url("./images/rank.png") no-repeat center;
+                        }
+
+                        &.itemCompany i {
+                            // background: url("./images/company.png") no-repeat center;
+                        }
+
+                        &>i {
+                            .size(1.6rem, 1.6rem);
+                            display: block;
+                            margin-right: 0.3rem;
+                            .contain();
+                            flex-shrink: 0;
+                        }
+
+                        &>span {
+                            width: 100%;
+                            .boxNum();
+                            display: block;
+                            padding: 0.25em 0;
+                        }
+                    }
+                }
+
+                i.signTag {
+                    .size(4rem, 4rem);
+                    .positionTR(50%, 0);
+                    margin-top: -2rem;
+                    .contain();
+                }
+            }
+        }
+
+        &>div.userInfoDivBtn {
+            .size(100%, 4rem);
+            .box();
+            .boxVCenter();
+            .boxCenter();
+
+            li {
+                .size(8rem, 2.4rem);
+                margin: 0 0.6rem;
+                line-height: 2.4rem;
+                font-size: var(--font-size-x24);
+                border-radius: var(--box-radius);
+                text-align: center;
+                letter-spacing: 2px;
+
+                // color        : #fff;
+                // background   : #ff9000;
+                &.userSendBtn {
+                    width: 14rem !important;
+                }
+
+                &:active {
+                    transform: translateY(2px);
+                }
+            }
+        }
+    }
+
+    &>div.userInfoBg {
+        .size(100%, 100%);
+        .positionTL();
+        // background: fade(#000,25%);
+        z-index: -1;
+    }
+}

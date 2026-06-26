@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.mqtt.mapper.IMqttABSituationMapper">
+
+    <select id="findIMqttABSituationParams" resultType="com.deskmedia.business.mqtt.entity.IMqttABSituation">
+        SELECT *
+        FROM tbl_mqtt_absituation
+        where 1=1
+        <if test="name != null and name != ''">
+            AND situation_name = #{name}
+        </if>
+        <if test="situationName != null and situationName != ''">
+            AND situation_name LIKE concat('%',(#{situationName}),'%')
+        </if>
+        <if test="roomNo != null and roomNo != ''">
+            AND room_no = #{roomNo}
+        </if>
+        <if test="controlSwitch != null">
+            AND control_switch = #{controlSwitch}
+        </if>
+        <if test="sStatus != null and sStatus.size() > 0">
+            and status in
+            <foreach item="item" index="index" collection="sStatus" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="notsStatus != null and notsStatus.size() > 0">
+            and status not in
+            <foreach item="item" index="index" collection="notsStatus" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="userIds != null and userIds.size() > 0">
+            AND Creator in
+            <foreach item="item" index="index" collection="userIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="sType != null">
+            AND type = #{sType}
+        </if>
+        <if test="openTime != null and openTime != ''">
+            and close_time <![CDATA[>=]]> #{openTime}
+        </if>
+        <if test="closeTime != null and closeTime != ''">
+            and open_time <![CDATA[<=]]> #{closeTime}
+        </if>
+        GROUP BY PKID
+        order by control_switch desc,field(status,1,0,2) asc,open_time desc
+    </select>
+    <select id="findIMqttABSituationByNode" resultType="com.deskmedia.business.mqtt.entity.IMqttABSituation">
+        SELECT situ.*
+        FROM tbl_mqtt_absituation situ
+        left join tbl_mqtt_absituation_node siturel on siturel.situation_id = situ.PKID
+        left join tbl_node n on siturel.node_id = n.PKID
+        where 1=1
+        <if test="controlSwitch != null">
+            AND situ.control_switch = #{controlSwitch}
+        </if>
+        <if test="sStatus != null and sStatus.size() > 0">
+            AND situ.status in
+            <foreach item="item" index="index" collection="sStatus" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="sType != null">
+            AND situ.type = #{sType}
+        </if>
+        <if test="mac != null and mac != ''">
+            AND n.Mac = #{mac}
+        </if>
+        <if test="nodeIds != null and nodeIds.size()>0">
+            AND siturel.node_id in
+            <foreach collection="nodeIds" item="nodeId" open="(" separator="," close=")">
+                #{nodeId}
+            </foreach>
+        </if>
+        GROUP BY situ.PKID
+        order by situ.status asc, situ.update_time desc
+    </select>
+    <select id="findIMqttABSituationByScanSafe" resultType="com.deskmedia.business.mqtt.entity.IMqttABSituation">
+        SELECT situ.*
+        FROM tbl_mqtt_absituation situ
+        left join tbl_mqtt_absituation_scansafe siturel on siturel.situation_id = situ.PKID
+        left join tbl_mqtt_scansafe scan on siturel.scan_safe_id = scan.PKID
+        where 1=1
+        <if test="sStatus != null and sStatus.size() > 0">
+            AND situ.status in
+            <foreach item="item" index="index" collection="sStatus" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="sType != null">
+            AND situ.type = #{sType}
+        </if>
+        <if test="sName != null and sName != ''">
+            AND scan.name = #{sName}
+        </if>
+        <if test="scanSafeIds != null and scanSafeIds.size()>0">
+            AND siturel.scan_safe_id in
+            <foreach collection="scanSafeIds" item="scanSafeId" open="(" separator="," close=")">
+                #{scanSafeId}
+            </foreach>
+        </if>
+        GROUP BY situ.PKID
+        order by situ.status asc,situ.update_time desc
+    </select>
+    <select id="findByIds" resultType="com.deskmedia.business.mqtt.entity.IMqttABSituation">
+        SELECT * FROM tbl_mqtt_absituation
+        WHERE pkid in
+        <foreach item="item" index="index" collection="ids" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+    <update id="autoUpdateSituationSwitch">
+        UPDATE tbl_mqtt_absituation
+        SET control_switch =
+            CASE
+                WHEN close_time <![CDATA[ <= ]]> now() and control_switch in (0,1) THEN -1
+                WHEN (open_time <![CDATA[ <= ]]> now() and control_switch = 0) THEN 1
+                ELSE control_switch
+            END
+        where control_switch <![CDATA[ <> ]]> -1 and status = 1 and type = 1
+    </update>
+</mapper>

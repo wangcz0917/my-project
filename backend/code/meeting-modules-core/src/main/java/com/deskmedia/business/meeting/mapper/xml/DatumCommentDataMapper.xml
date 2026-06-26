@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.DatumCommentDataMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.DatumCommentData">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="meeting_datum_id" property="meetingDatumId" jdbcType="CHAR" />
+        <result column="datum_page_id" jdbcType="CHAR" property="datumPageId"/>
+        <result column="record_name" jdbcType="VARCHAR" property="recordName"/>
+        <result column="draw_data" jdbcType="LONGVARCHAR" property="drawData"/>
+        <result column="export_image" jdbcType="VARCHAR" property="exportImage"/>
+
+        <result column="creator" jdbcType="INTEGER" property="creator"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+        <result column="updater" jdbcType="INTEGER" property="updater"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+        <result column="deleted" jdbcType="BOOLEAN" property="deleted" />
+    </resultMap>
+
+
+
+    <select id="getDatumCommentDataByMeetingDatumId" resultType="java.util.Map">
+        select * from tbl_datum_comment_data where meeting_datum_id = #{meetingDatumId}
+    </select>
+    <select id="findDatumCommentDataByMeetingDatumId" resultType="com.deskmedia.business.meeting.entity.DatumCommentData">
+        select * from tbl_datum_comment_data where meeting_datum_id = #{meetingDatumId}
+    </select>
+
+    <select id="getFileDatumCommentDataByUserId" resultType="com.deskmedia.business.meeting.entity.DatumCommentData" parameterType="string">
+        SELECT * FROM tbl_datum_comment_data WHERE creator = #{userId} GROUP BY meeting_datum_id;
+    </select>
+
+    <select id="getMeetingDatumIdsByUserId" resultType="string" parameterType="string">
+        SELECT tdcd.meeting_datum_id AS meetingDatumId FROM tbl_datum_comment_data tdcd WHERE tdcd.creator = #{userId} GROUP BY tdcd.meeting_datum_id;
+    </select>
+
+    <resultMap id="findListByMeetingDatumIdAndUserIdMap" type="com.deskmedia.business.meeting.entity.DatumCommentData" extends="BaseResultMap">
+        <result column="page_num" jdbcType="INTEGER" property="pageNum"/>
+    </resultMap>
+
+    <select id="findListByMeetingDatumIdAndUserId" resultType="com.deskmedia.business.meeting.entity.DatumCommentData">
+        SELECT dmcd.* from tbl_datum_comment_data dmcd  where dmcd.meeting_datum_id = #{meetingDatumId} and dmcd.creator = #{userId}
+    </select>
+    <select id="findDatumCommentDataHistory" resultType="com.deskmedia.business.meeting.entity.DatumCommentData">
+
+        SELECT temp.* FROM (
+
+            SELECT
+               dcd.*,
+               MAX( dcd.create_time ) as max_create_time
+            FROM
+               tbl_datum_comment_data dcd
+            WHERE 1 = 1
+
+            <if test="params.userId != null and params.userId != ''">
+                and dcd.creator = #{params.userId}
+            </if>
+
+
+            <if test="params.search != null and params.search != ''">
+                and exists(select * from tbl_meeting_datum mdm inner join tbl_datum dm on mdm.datum_id = dm.PKID where mdm.PKID = dcd.meeting_datum_id
+
+                    <if test="params.meetingId != null and params.meetingId != ''">
+                        and mdm.meeting_id = #{params.meetingId}
+                    </if>
+
+                    <if test="params.search != null and params.search != ''">
+                        and dm.title like concat('%',#{params.search},'%')
+                    </if>
+                )
+            </if>
+
+            GROUP BY
+               dcd.meeting_datum_id
+        ) temp
+
+        ORDER BY temp.max_create_time desc
+
+    </select>
+
+</mapper>

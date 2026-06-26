@@ -1,0 +1,217 @@
+<!--<?xml version="1.0" encoding="UTF-8"?>-->
+<!--<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">-->
+<!--<mapper namespace="com.deskmedia.business.meeting.mapper.MeetingAppointMapper">-->
+
+<!--    <resultMap id="MyOrderMeetingMap" type="com.deskmedia.business.meeting.entity.MeetingAppoint">-->
+<!--        <id column="PKID" jdbcType="CHAR" property="pkid" />-->
+<!--        <result column="boardroom_id" jdbcType="CHAR" property="boardroomId" />-->
+<!--        <result column="open_time" jdbcType="TIMESTAMP" property="openTime" />-->
+<!--        <result column="close_time" jdbcType="TIMESTAMP" property="closeTime" />-->
+<!--        <result column="initiator_user_id" jdbcType="INTEGER" property="initiatorUserId" />-->
+<!--        <result column="initiator_name" jdbcType="VARCHAR" property="initiatorName" />-->
+<!--        <result column="audit_status" jdbcType="INTEGER" property="auditStatus" />-->
+<!--        <result column="audit_remark" jdbcType="VARCHAR" property="auditRemark" />-->
+<!--        <result column="audit_time" jdbcType="TIMESTAMP" property="auditTime" />-->
+<!--        <result column="audit_user_id" jdbcType="CHAR" property="auditUserId" />-->
+<!--        <result column="creator" jdbcType="INTEGER" property="creator" />-->
+<!--        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />-->
+<!--        <result column="updateTime" jdbcType="TIMESTAMP" property="updateTime" />-->
+<!--        <association property="meeting" column="id" javaType="com.deskmedia.business.meeting.entity.Meeting">-->
+<!--            <id column="meeting_id" jdbcType="CHAR" property="pkid" />-->
+<!--            <result column="meeting_name" jdbcType="VARCHAR" property="meetingName" />-->
+<!--            <result column="meeting_status" jdbcType="TINYINT" property="status" />-->
+<!--            <result column="create_name" jdbcType="VARCHAR" property="createName" />-->
+
+
+<!--        </association>-->
+<!--    </resultMap>-->
+
+<!--    <resultMap id="findMeetingAppointByUserId" type="com.deskmedia.business.meeting.entity.MeetingAppoint">-->
+
+<!--        <id column="PKID" jdbcType="CHAR" property="pkid"/>-->
+<!--        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>-->
+<!--        <result column="status" jdbcType="INTEGER" property="status"/>-->
+<!--        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>-->
+<!--        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>-->
+<!--        <result column="ext1" jdbcType="VARCHAR" property="ext1"/>-->
+<!--        <result column="ext2" jdbcType="VARCHAR" property="ext2"/>-->
+
+<!--        <association property="meeting" javaType="com.deskmedia.business.meeting.entity.Meeting">-->
+<!--            <result column="mt_PKID" jdbcType="CHAR" property="pkid"/>-->
+<!--            <result column="mt_MeetingName" jdbcType="VARCHAR" property="meetingName"/>-->
+<!--            <result column="mt_OpenTime" jdbcType="TIMESTAMP" property="openTime"/>-->
+<!--            <result column="mt_CloseTime" jdbcType="TIMESTAMP" property="closeTime"/>-->
+<!--            <result column="mt_MStatus" jdbcType="INTEGER" property="status"/>-->
+<!--            <result column="mt_MeetingTempID" jdbcType="CHAR" property="meetingTemplateId"/>-->
+<!--            <result column="mt_NavigationID" jdbcType="CHAR" property="navigationId"/>-->
+<!--            <result column="mt_RemindType" jdbcType="INTEGER" property="remindType"/>-->
+<!--            <result column="mt_Originator" jdbcType="INTEGER" property="originator"/>-->
+<!--            <result column="mt_Creator" jdbcType="INTEGER" property="creator"/>-->
+<!--            <result column="mt_AuditUserId" jdbcType="CHAR" property="auditUserId"/>-->
+<!--            <result column="mt_MType" jdbcType="INTEGER" property="type"/>-->
+
+<!--        </association>-->
+
+<!--    </resultMap>-->
+
+<!--    <update id="updateMeetingAppointStatusByAppointIds">-->
+
+<!--        update tbl_meeting_appoint set `Status` = #{appointStatus} where PKID in-->
+<!--        <foreach collection="appointIds" item="appointId" open="(" separator="," close=")">-->
+<!--            #{appointId}-->
+<!--        </foreach>-->
+
+<!--    </update>-->
+
+
+<!--    <delete id="deleteMeetingAppointByIds">-->
+
+<!--        delete from tbl_meeting_appoint where PKID in-->
+<!--        <foreach collection="appointIds" item="appointId" open="(" separator="," close=")">-->
+<!--            #{appointId}-->
+<!--        </foreach>-->
+
+<!--    </delete>-->
+
+<!--    <select id="findMeetingAppointByUserId" resultMap="findMeetingAppointByUserId">-->
+
+<!--        SELECT-->
+<!--            mtap.*,-->
+<!--            CASE WHEN mtap.Status = 3 THEN 0 ELSE mtap.Status END AS sortStatus,-->
+<!--            mt.PKID as mt_PKID,-->
+<!--            mt.meeting_name as mt_MeetingName,-->
+<!--            mt.open_time as mt_OpenTime,-->
+<!--            mt.close_time as mt_CloseTime,-->
+<!--            mt.status as mt_MStatus,-->
+<!--            mt.Originator as mt_Originator,-->
+<!--            mt.Creator as mt_Creator,-->
+<!--            mt.audit_user_id as mt_AuditUserId,-->
+<!--            mt.type as mt_MType,-->
+<!--            mt.meeting_template_id as mt_MeetingTempID,-->
+<!--            mt.navigation_id as mt_NavigationID,-->
+<!--            mt.remind_type as 'mt_RemindType'-->
+
+
+<!--        FROM-->
+<!--            tbl_meeting_appoint mtap-->
+<!--        INNER JOIN tbl_meeting mt ON mt.PKID = mtap.meeting_id-->
+<!--        left join tbl_room_meeting rmmt on rmmt.meeting_id = mt.PKID-->
+
+<!--        where rmmt.room_no = #{roomNo} and (mtap.Creator = #{userId} or mt.Originator = #{userId})-->
+
+<!--        <if test="optionalConditions.meetingName != null">-->
+<!--            and mt.meeting_name like CONCAT('%',#{optionalConditions.meetingName},'%')-->
+<!--        </if>-->
+
+<!--        <if test="optionalConditions.meetingStartDate != null and optionalConditions.meetingEndDate != null">-->
+<!--            and DATE_FORMAT(mt.open_time, '%Y-%m-%d') between #{optionalConditions.meetingStartDate} and #{optionalConditions.meetingEndDate}-->
+<!--        </if>-->
+
+<!--        <if test="optionalConditions.appointStatus != null">-->
+<!--            and mtap.Status = #{optionalConditions.appointStatus}-->
+<!--        </if>-->
+
+<!--        <if test="status != null">-->
+<!--            and mt.status != #{status}-->
+<!--        </if>-->
+
+<!--        order by sortStatus asc, mt.PKID desc, mt.Sort asc-->
+
+<!--    </select>-->
+
+<!--    <select id="findProcessMeetingByAppointId" resultType="java.lang.Integer">-->
+
+<!--        SELECT-->
+<!--            count( 1 )-->
+<!--        FROM-->
+<!--            tbl_meeting_appoint mtap-->
+<!--        left join tbl_meeting mt on mt.PKID = mtap.meeting_id-->
+
+<!--        where mt.status = #{meetingProcessStatus} and mtap.PKID in-->
+
+<!--        <foreach collection="appointIds" item="appointId" open="(" separator="," close=")">-->
+<!--            #{appointId}-->
+<!--        </foreach>-->
+
+<!--    </select>-->
+
+
+<!--    <select id="findMeetingAppointByIds" resultType="com.deskmedia.business.meeting.entity.MeetingAppoint">-->
+
+<!--        SELECT mtap.* FROM  tbl_meeting_appoint mtap where mtap.PKID in-->
+
+<!--        <foreach collection="appointIds" item="appointId" open="(" separator="," close=")">-->
+<!--            #{appointId}-->
+<!--        </foreach>-->
+
+<!--    </select>-->
+
+<!--    <select id="findMeetingAppointByMeetingIds" resultType="com.deskmedia.business.meeting.entity.MeetingAppoint">-->
+
+<!--        select * from tbl_meeting_appoint where meeting_id in-->
+<!--        <foreach collection="meetingIds" item="meetingId" open="(" separator="," close=")">-->
+<!--            #{meetingId}-->
+<!--        </foreach>-->
+
+<!--    </select>-->
+
+<!--    <select id="getByIdNotDel" resultType="com.deskmedia.business.meeting.entity.MeetingAppoint">-->
+<!--        select * from tbl_meeting_appoint where deleted = 0 and PKID=#{meetingAppointId}-->
+<!--    </select>-->
+<!--    <select id="getMyOrderMeetings" resultMap="MyOrderMeetingMap">-->
+<!--        SELECT-->
+<!--        tmo.*,-->
+<!--        tm.PKID AS meeting_id,-->
+<!--        tm.meeting_name,-->
+<!--        tm.status,-->
+<!--        tb.room_name,-->
+<!--        tm.create_name-->
+<!--        FROM tbl_meeting tm-->
+<!--        INNER JOIN tbl_meeting_appoint tmo ON tm.meetingAppointId = tmo.PKID-->
+<!--        LEFT JOIN tbl_boardroom tb ON (tmo.boardroom_id = tb.id)-->
+<!--        WHERE  tb.status = 1-->
+<!--        <if test="userId != null ">-->
+<!--            AND (tmo.initiator_user_id = #{userId} OR tm.creator = #{userId,jdbcType=INTEGER} )-->
+<!--        </if>-->
+<!--        <if test="openTime != null and openTime != '' and closeTime != null and closeTime != '' ">-->
+<!--            AND tmo.open_time BETWEEN  #{openTime,jdbcType=VARCHAR}  AND #{closeTime,jdbcType=VARCHAR}-->
+<!--        </if>-->
+<!--        <if test="boardroomId != null and boardroomId != ''  ">-->
+<!--            AND tmo.boardroom_id IN (${boardroomId})-->
+<!--        </if>-->
+<!--        <if test="auditStatus != null ">-->
+<!--            AND tmo.audit_status = #{auditStatus,jdbcType=INTEGER}-->
+<!--        </if>-->
+<!--        <if test="search != null and search != ''">-->
+<!--            AND tm.meeting_name LIKE CONCAT('%',#{search,jdbcType=VARCHAR},'%')-->
+<!--        </if>-->
+<!--        ORDER BY field(tm.status,0,1,3,4,2,5),tmo.create_time desc-->
+
+<!--    </select>-->
+
+
+<!--    &lt;!&ndash;微信查询所有自己参加过的会议id&ndash;&gt;-->
+<!--    <select id="wxFindAllOneselfJoinMeetingIds" resultType="java.lang.String">-->
+<!--        SELECT DISTINCT-->
+<!--            t1.meeting_id-->
+<!--        FROM-->
+<!--            tbl_topic_user t1-->
+<!--        WHERE-->
+<!--            t1.user_id = #{userId}-->
+<!--    </select>-->
+
+<!--    &lt;!&ndash;微信查询发起人与创建人是自己的所有预约的会议id&ndash;&gt;-->
+<!--    <select id="wxFindAllOneselfReserveMeetingIds" resultType="java.lang.String">-->
+<!--        SELECT-->
+<!--            PKID-->
+<!--        FROM-->
+<!--            tbl_meeting-->
+<!--        WHERE-->
+<!--            1 = 1-->
+<!--          AND (Originator = #{userId} OR Creator = #{userId})-->
+<!--    </select>-->
+
+
+
+
+<!--</mapper>-->

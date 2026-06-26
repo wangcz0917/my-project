@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.room.mapper.RoomTcpRelMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.room.entity.RoomTcpRel">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="tcp_id" jdbcType="CHAR" property="tcpId"/>
+        <result column="room_id" jdbcType="CHAR" property="roomId"/>
+
+    </resultMap>
+
+    <!--根据配置id获取关联的会议室编号集合-->
+    <select id="getRoomNoListByTcpId" resultType="com.deskmedia.business.room.entity.Boardroom">
+        SELECT t2.*
+        FROM tbl_room_tcp_rel t1
+                 LEFT JOIN tbl_boardroom t2 ON t2.PKID = t1.room_id
+        WHERE t1.tcp_id = #{tcpId}
+    </select>
+
+</mapper>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.ModuleMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.user.entity.Module">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="external_key" jdbcType="VARCHAR" property="externalKey"/>
+        <result column="no" jdbcType="VARCHAR" property="no"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="remark" jdbcType="VARCHAR" property="remark"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result column="categroy" jdbcType="INTEGER" property="categroy"/>
+
+        <result column="ext1" jdbcType="VARCHAR" property="ext1"/>
+        <result column="ext2" jdbcType="VARCHAR" property="ext2"/>
+        <result column="ext3" jdbcType="VARCHAR" property="ext3"/>
+
+    </resultMap>
+
+
+    <resultMap id="findEnableModuleListMap" type="com.deskmedia.business.user.entity.Module" extends="BaseResultMap">
+
+        <collection property="permissions" ofType="com.deskmedia.business.user.entity.Permission">
+
+            <id column="pms_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="pms_externalKey" jdbcType="VARCHAR" property="externalKey"/>
+            <result column="pms_MName" jdbcType="VARCHAR" property="name"/>
+            <result column="pms_ModuleID" jdbcType="CHAR" property="moduleId"/>
+            <result column="pms_MIdentity" jdbcType="VARCHAR" property="identity"/>
+            <result column="pms_MRemark" jdbcType="VARCHAR" property="remark"/>
+            <result column="pms_Ext1" jdbcType="VARCHAR" property="ext1"/>
+            <result column="pms_Ext2" jdbcType="VARCHAR" property="ext2"/>
+
+        </collection>
+
+    </resultMap>
+
+    <select id="findEnableModuleList" resultMap="findEnableModuleListMap">
+        SELECT
+            md.*,
+            pms.PKID AS pms_PKID,
+            pms.external_key AS pms_externalKey,
+            pms.name AS pms_MName,
+            pms.module_id AS pms_ModuleID,
+            pms.`identity` AS pms_MIdentity,
+            pms.remark AS pms_MRemark,
+            pms.ext1 AS pms_Ext1,
+            pms.ext2 AS pms_Ext2
+        FROM
+          tbl_module md
+        LEFT JOIN tbl_permission pms ON pms.module_id = md.PKID
+        WHERE md.status = 1
+
+        <if test="moduleType !=null and moduleType!=0">
+            and md.categroy = #{moduleType}
+        </if>
+
+        ORDER BY md.Sort ASC
+    </select>
+
+    <select id="findModulePage" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT * from tbl_module where 1=1
+        <if test="params.moduleName !=null and params.moduleName!=''">
+            and (name like concat('%', #{params.moduleName},'%') OR  no like concat('%', #{params.moduleName},'%'))
+        </if>
+
+        <if test="params.moduleType !=null and params.moduleType!=0">
+            and categroy = #{params.moduleType}
+        </if>
+
+        order by sort asc
+    </select>
+
+    <select id="findJoinModuleInfoById" resultMap="BaseResultMap">
+        SELECT * FROM tbl_module WHERE PKID = #{moduleId}
+    </select>
+
+    <resultMap id="findModuleListByUserIdMap" type="com.deskmedia.business.user.entity.Module" extends="BaseResultMap">
+
+        <collection property="permissions" ofType="com.deskmedia.business.user.entity.Permission">
+            <id column="t2_PKID" jdbcType="INTEGER" property="pkid"/>
+            <result column="t2_MName" jdbcType="VARCHAR" property="name"/>
+            <result column="t2_ModuleID" jdbcType="VARCHAR" property="moduleId"/>
+            <result column="t2_MIdentity" jdbcType="VARCHAR" property="identity"/>
+        </collection>
+    </resultMap>
+
+    <select id="findModuleListByUserId" parameterType="java.lang.String" resultMap="findModuleListByUserIdMap">
+        SELECT
+          t1.PKID,
+          t1.no,
+          t1.name,
+          t1.remark,
+          t2.PKID as t2_PKID,
+          t2.name as t2_MName,
+          t2.module_id as t2_ModuleID,
+          t2.`identity` as t2_MIdentity
+        FROM
+          tbl_module t1
+          LEFT JOIN (
+            SELECT
+              t4.PKID,
+              t4.name,
+              t4.module_id,
+              t4.`identity`
+            FROM
+              tbl_user t1
+              LEFT JOIN tbl_role_user t2 ON t2.user_id = t1.PKID
+              LEFT JOIN tbl_role_permiss_rel t3 ON t3.role_id = t2.role_id
+              LEFT JOIN tbl_permission t4 ON t4.PKID = t3.permiss_id
+            WHERE
+                  t1.PKID = #{userId}
+          ) t2 ON t2.module_id = t1.PKID
+        WHERE
+          t2.PKID IS NOT NULL
+    </select>
+
+    <select id="findModuleMaxSort" resultType="java.lang.Integer">
+        SELECT IFNULL(max(Sort), 0) + 1 FROM tbl_module
+    </select>
+</mapper>

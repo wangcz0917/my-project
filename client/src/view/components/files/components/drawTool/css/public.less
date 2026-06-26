@@ -1,0 +1,257 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+.drawTool {
+    position: relative;
+    width: auto;
+    min-width: 3rem;
+    border-radius: var(--box-radius);
+    .box();
+    .boxVCenter();
+    .boxCenter();
+    // background: fade(#e44f4f, 80%);
+    // box-shadow: 0px 0.15em 0.3em 0px fade(#000,30%);
+    // font-size: 0;
+
+    &>div {
+        display: none;
+        width: 3rem;
+        height: 3rem;
+        position: relative;
+
+        i {
+            width: 100%;
+            height: 1.8rem;
+            display: block;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            background-size: 35% !important;
+        }
+
+        span {
+            width: 3rem;
+            height: 1rem;
+            line-height: 1;
+            font-size: var(--font-size-x24);
+            transform: scale(0.8);
+            text-align: center;
+            display: block;
+        }
+
+        &.active>span,
+        &:hover>span {
+            // color: #ffff00;
+        }
+
+        &.drawEnd {
+            i {
+                // background: url("../theme/red/images/iconclose.png");
+            }
+
+            &::before {
+                content: "";
+                width: 1px;
+                height: 60%;
+                position: absolute;
+                right: 0;
+                top: 20%;
+                // background: fade(#fff,20%);
+            }
+        }
+
+        &.drawPen {
+            display: block;
+
+            i {
+                // background: url("../theme/red/images/iconpen.png");
+            }
+
+            &.active i,
+            &:hover i {
+                // background: url("../theme/red/images/iconpen1.png");
+            }
+        }
+
+        &.drawRec {
+            i {
+                // background: url("../theme/red/images/iconrec.png");
+            }
+
+            &.active i,
+            &:hover i {
+                // background: url("../theme/red/images/iconrec1.png");
+            }
+        }
+
+        &.drawMove {
+            i {
+                // background: url("../theme/red/images/iconhand.png");
+            }
+
+            &.active i,
+            &:hover i {
+                // background: url("../theme/red/images/iconhand1.png");
+            }
+        }
+
+        &.drawFont {
+            i {
+                // background: url("../theme/red/images/iconfont.png");
+            }
+
+            &.active i,
+            &:hover i {
+                // background: url("../theme/red/images/iconfont1.png");
+            }
+        }
+
+        &.drawEraser {
+            i {
+                // background: url("../theme/red/images/iconeraser.png");
+            }
+
+            &.active i,
+            &:hover i {
+                // background: url("../theme/red/images/iconeraser1.png");
+            }
+        }
+
+        &.drawClear {
+            i {
+                // background: url("../theme/red/images/iconclear.png");
+            }
+
+            &.active i,
+            &:hover i {
+                // background: url("../theme/red/images/iconclear1.png");
+            }
+        }
+
+        &.drawSave {
+            i {
+                // background: url("../theme/red/images/iconsave.png");
+            }
+
+            &.active i,
+            &:hover i {
+                // background: url("../theme/red/images/iconsave1.png");
+            }
+        }
+    }
+
+    &.active {
+        &>div.drawBtn {
+            display: block;
+        }
+    }
+
+    // 选择框
+    &>.fPenBox {
+        display: none;
+
+        &.active {
+            width: 18rem;
+            height: auto;
+            position: absolute;
+            bottom: 3.5rem;
+            left: 0;
+            // background: #fff;
+            // box-shadow: 0px 0.15rem 0.2rem 0px fade(#000,50%);
+            border-radius: var(--box-radius);
+            .box();
+            .boxV();
+        }
+
+        .fPenBoxColor {
+            width: 100%;
+            height: auto;
+            display: block;
+            padding-bottom: 0.5rem;
+            position: relative;
+
+            &::before {
+                content: "";
+                .size(100%, 1px);
+                .positionBL();
+                // .bgcolorH3(hsla(205, 100%, 13%, 0), hsla(205, 100%, 13%, 0.1), hsla(205, 100%, 13%, 0));
+            }
+
+            li {
+                .size(13%, 1.8rem);
+                display: inline-block;
+                margin: 0.5rem 0 0 3.1%;
+                position: relative;
+
+                &::before {
+                    content: "";
+                    .size(100%, 100%);
+                    .positionBL(-1px, -1px);
+                    // border: 1px #d8d8d8 solid;
+                    border-radius: var(--box-radius);
+                }
+
+                &.active::after {
+                    content: "";
+                    .size(100%, 100%);
+                    .middle1();
+                    // background: url("../theme/red/images/coloryes.png") no-repeat center;
+                    background-size: 50% !important;
+                }
+            }
+        }
+
+        .fPenBoxSize {
+            width: 100%;
+            height: auto;
+            display: block;
+            padding-bottom: 0.5rem;
+            position: relative;
+
+            li {
+                .size(13%, 1.8rem);
+                display: inline-block;
+                margin: 0.5rem 0 0 3.1%;
+                position: relative;
+
+                &::before {
+                    content: "";
+                    .size(100%, 100%);
+                    .positionBL(-1px, -1px);
+                    // border: 1px #d8d8d8 solid;
+                    border-radius: var(--box-radius);
+                }
+
+                i {
+                    // background: #47c5ff;
+                    .middle1();
+                    border-radius: 50%;
+                }
+
+                &.active {
+                    &::before {
+                        // border: 1px #47c5ff solid;
+                    }
+
+                    i {
+                        // background: #47c5ff;
+                    }
+                }
+            }
+        }
+    }
+
+}

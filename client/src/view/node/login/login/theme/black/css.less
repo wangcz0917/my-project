@@ -1,0 +1,69 @@
+.black {
+    #login {
+
+        .loginMain {
+
+            .loginMainDiv {
+
+                .loginMainDivTitle {
+                    .sysTitle {
+                        color: #fff;
+                        text-shadow: 0 0.2rem 0.5rem fade(#000,15%);
+                    }
+
+                    .sysVersion {}
+                }
+
+                .loginMainDivBox {
+                    background: #2f2e40;
+                    box-shadow: 0px 0.1em 0.2em 0px fade(#000,40%);
+                    border: 1px #41415e solid;
+
+                    .loginLeft {
+                        background: url("./images/tag.png") no-repeat center;
+                    }
+
+                    .loginForm {
+                        form {
+                            &>div {
+                                span {
+                                    input {
+                                        color: #fff;
+                                    }
+                                }
+
+                                &.loginFormName label {
+                                    background: url("./images/user.png") no-repeat center;
+                                }
+
+                                &.loginFormWord label {
+                                    background: url("./images/word.png") no-repeat center;
+                                }
+
+                                &.loginFormName,
+                                &.loginFormWord {
+                                    border: 1px fade(#fff,20%) solid;
+                                    background: fade(#000,20%);
+
+                                    input::-webkit-input-placeholder {
+                                        color: fade(#fff,30%);
+                                    }
+                                }
+
+                                &.loginFormBtn {
+                                    color: #fff;
+                                    background: var(--btn-default-bgcolor);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .loginOther {
+                    // color: #8a8aa4;
+                    color: #fff;
+                }
+            }
+        }
+    }
+}

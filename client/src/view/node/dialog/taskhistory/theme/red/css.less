@@ -1,0 +1,107 @@
+.red {
+    #taskHistoryInfo {
+        .historyList {
+            .itemLi {
+                border-bottom: 1px solid fade(#000, 7%);
+
+                .itemLiTop {
+                    .itemLiTopMain {
+
+                        .itemLiTopMainImg {
+                            background: url("../../../../../../assets/theme/artblue/images/man.png") no-repeat center;
+                            box-shadow: 0 0 0 1px #B00000;
+                        }
+
+                        .itemLiTopMainTxt {
+                            .itemLiTopMainTxtTitle {
+                                color: #222;
+                            }
+
+                            .itemLiTopMainTxtmore {
+                                &>span {
+                                    color: #999;
+
+                                    &::after {
+                                        background-color: fade(#000, 10%);
+                                    }
+
+                                    &.company::before {
+                                        background: url("./images/company.png") no-repeat center;
+                                    }
+
+                                    &.rank::before {
+                                        background: url("./images/rank.png") no-repeat center;
+                                    }
+
+                                    &.size::before {
+                                        background: url("./images/size.png") no-repeat center;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .itemLiTopBtn {
+                        .itemLiTopBtnIcon {
+                            background: url("./images/userchange.png") no-repeat center;
+                        }
+                    }
+                }
+
+                .itemLiMainF {
+                    background-color: fade(#FCE1E1, 30%);
+                    border: 1px #FCE1E1 solid;
+
+                    color: #999;
+
+                    .historyContentList {
+                        border-bottom: 1px solid fade(#000, 5%);
+                    }
+
+                    .notHistoryContent {
+                        color: #ccc;
+
+                        .notDataImg {
+                            background-image: url("./images/notDate.png");
+                        }
+                    }
+
+                    .contentHead {
+                        span {
+                            color: #999;
+
+                            &::after {
+                                background-color: fade(#000, 10%);
+                            }
+
+                            &.time::before {
+                                background: url("./images/time.png") no-repeat center;
+                            }
+
+                            &.size::before {
+                                background: url("./images/size.png") no-repeat center;
+                            }
+                        }
+                    }
+
+                    .contentText {
+                        color: #333333;
+                    }
+                }
+            }
+        }
+
+        .status0 {
+            color: #19D300;
+        }
+
+        .status1 {
+            color: #FC912B;
+        }
+
+        .status2 {
+            color: #C73333;
+        }
+
+    }
+}

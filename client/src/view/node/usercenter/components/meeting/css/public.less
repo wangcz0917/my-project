@@ -1,0 +1,435 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+
+#userMeeting {
+    width: 100%;
+    .box();
+
+    .userMeetingDate {
+        .box();
+        padding-right: 1rem;
+        // border-right: 1px fade(#fff,10%) solid;
+
+        #userMeetingDateMain.sc-calendar {
+            width: 15rem;
+            margin: 0 auto;
+            .box();
+            .boxV();
+            .boxNum();
+
+            // 月份选择
+            .sc-header {
+                .box();
+                .boxV();
+
+                .hideHeader {
+                    display: none;
+                }
+
+                .headerTop {
+                    width: 100%;
+                    height: 4rem;
+                    .box();
+
+                    .sc-mleft {
+                        .size(2rem, 100%);
+                        background-size: 30% !important;
+                        // background-color: red;
+                        transform: rotate(180deg);
+
+                        &:active {
+                            margin-top: 3px;
+                        }
+                    }
+
+                    &>div:nth-child(2) {
+                        width: 100%;
+                        line-height: 1.5;
+                        .boxNum();
+                        text-align: center;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        font-size: var(--font-size-x28);
+
+                        div:first-child {
+                            // color: #2DD2FC;
+                        }
+
+                        div:nth-child(2) {
+                            font-size: var(--font-size-x18);
+                            // color: #fff;
+                        }
+                    }
+
+                    .sc-mright {
+                        .size(2rem, 100%);
+                        // background-color: red;
+                        background-size: 30% !important;
+
+                        &:active {
+                            margin-top: 3px;
+                        }
+                    }
+                }
+            }
+
+            .sc-body {
+
+                // 头
+                .sc-week {
+                    width: 100%;
+                    height: 2.3rem;
+                    line-height: 2.3rem;
+                    font-size: var(--font-size-x20);
+                    .box();
+                    .boxVCenter();
+                    text-align: center;
+                    // color: #2DD2FC;
+                    font-weight: bold;
+                    // background-color: fade(#000,5%);
+
+                    .sc-week-item {
+                        width: 100%;
+                        .boxNum();
+                        margin: 0 0.5rem;
+                    }
+                }
+
+                // 实际日期
+                .sc-days {
+                    height: auto;
+
+                    .sc-item {
+                        .size(14%, 2.45rem);
+                        line-height: 2.45rem;
+                        margin: 0 0.1% 0.2rem 0.1%;
+                        position: relative;
+                        text-align: center;
+                        // color: #fff;
+                        display: inline-block;
+
+                        .day {
+                            font-size: var(--font-size-x20);
+                            position: inherit;
+                        }
+
+                        .lunar-day {
+                            .size(0.3rem, 0.3rem);
+                            .positionBL(0.4rem, 50%);
+                            margin-left: -0.15rem;
+                            display: none;
+                            overflow: hidden;
+                            // background: #FC912B;
+                            border-radius: 50%;
+                        }
+
+                        &.sc-today {
+                            position: relative;
+
+                            &::after {
+                                content: "今";
+                                font-size: 0.9rem;
+                                position: absolute;
+                                left: 50%;
+                                top: 50%;
+                                transform: translate(-50%, -50%);
+                                // color: #fff !important;
+                            }
+                        }
+
+                        // 标记
+                        &.sc-mark .lunar-day {
+                            display: block;
+                        }
+
+                        // 选中
+                        &.sc-active-day,
+                        &.sc-selected {
+                            // color: #fff !important;
+                            position: relative;
+
+                            &::before {
+                                content: "";
+                                width: 2rem;
+                                height: 2rem;
+                                border-radius: 50%;
+                                // background-color: #2DD2FC;
+                                position: absolute;
+                                top: 50%;
+                                left: 50%;
+                                transform: translate(-50%, -50%);
+                            }
+
+                            &.sc-mark .lunar-day {
+                                // background: #fff !important;
+                            }
+                        }
+
+                        // 其他月
+                        &.sc-othermenth {
+                            // color: fade(#fff,50%) !important;
+                        }
+                    }
+                }
+            }
+
+            .sc-footer {
+                .boxNum();
+                position: relative;
+
+                &>span {
+                    .size(100%, 2rem);
+                    .box();
+                    .boxVCenter();
+                    .boxCenter();
+                    margin: 1rem auto 0;
+                    // color: #2DD2FC;
+                    // border: 1px #2DD2FC solid;
+                    font-size: var(--font-size-x20);
+                    border-radius: var(--box-radius);
+
+                    i {
+                        .size(0.8rem, 0.8rem);
+                        margin-right: 0.3rem;
+                        display: block;
+                        // background:url("./images/tagbackday.png) no-repeat center;
+                        .contain();
+                    }
+
+                    &:active {
+                        // background: #dbe9ff;
+                    }
+                }
+
+                &>label {
+                    width: 100%;
+                    height: 1rem;
+                    text-align: center;
+                    // color: fade(#fff,50%);
+                    font-size: var(--font-size-x18);
+                    .box();
+                    .boxVCenter();
+                    .boxCenter();
+                    position: absolute;
+                    bottom: 0;
+
+                    i {
+                        .size(0.8rem, 0.8rem);
+                        margin-right: 0.3rem;
+                        display: block;
+                        // background:url("./images/tagbackday.png) no-repeat center;
+                        .contain();
+                    }
+                }
+            }
+
+        }
+    }
+
+    .userMeetingList {
+        width: 100%;
+        .boxNum();
+        .box();
+        .boxV();
+        margin: 1rem 0 1rem 1rem;
+        overflow: hidden;
+
+        .userMeetingListDate {
+            .box();
+            .boxVCenter();
+            text-align: left;
+            // color: #2DD2FC;
+            font-size: var(--font-size-x24);
+
+            &::before {
+                content: "";
+                width: 1rem;
+                height: 1rem;
+                // background: #fff;
+                display: block;
+                margin-right: 0.5rem;
+                .contain();
+            }
+        }
+
+        .userMeetingListList {
+            .boxNum();
+            overflow: hidden;
+            overflow-y: auto;
+            margin-top: 1rem;
+
+            .meetingItem {
+                font-size: var(--font-size-x18);
+                position: relative;
+
+                &::before {
+                    content: "";
+                    width: 1px;
+                    height: 100%;
+                    position: absolute;
+                    left: 0.5rem;
+                    top: 0;
+                    // background-color: #2DD2FC;
+                    // opacity: 0.3;
+                }
+
+
+                &:first-child .itemTime {
+                    padding-top: 0;
+                }
+
+                .itemTime {
+                    .box();
+                    .boxVCenter();
+                    // color: #fff;
+                    text-align: left;
+                    position: relative;
+                    padding: 1.5rem 0 0.5rem;
+                    ;
+
+                    &::before {
+                        content: "";
+                        width: 1rem;
+                        height: 1rem;
+                        // box-shadow: inset 0 0 0 0.1rem #2DD2FC, 0 0 0 0.1rem #2DD2FC;
+                        // background: #fff;
+                        display: block;
+                        border-radius: 50%;
+                        margin-right: 0.5rem;
+                        transform: scale(0.5);
+                    }
+                }
+
+                .itemMain {
+                    // background-color: fade(#000,5%);
+                    border-radius: var(--box-radius);
+                    margin-left: 1.5rem;
+
+                    div:first-child {
+                        .box();
+                        .boxVCenter();
+                        display: flex;
+                        justify-content: flex-start;
+                        align-items: center;
+                        padding: 0.5rem 0.8rem 0.5rem;
+                        line-height: 1rem;
+
+                        .title {
+                            // color: #fff;
+                            font-size: var(--font-size-x24);
+                            .libr();
+                        }
+
+                        .status {
+                            text-align: center;
+                            border-radius: var(--box-radius);
+                            min-width: 4em;
+                            transform: scale(0.65);
+                            display: block;
+                            padding: 0.3rem;
+                            box-sizing: border-box;
+                            line-height: 0.8rem;
+                            font-size: var(--font-size-x22);
+
+                            &.status0 {
+                                color: var(--logic-status-0);
+                                box-shadow: inset 0 0 0 1px var(--logic-status-0);
+                            }
+
+                            &.status1,
+                            &.status5 {
+                                color: var(--logic-status-1);
+                                box-shadow: inset 0 0 0 1px var(--logic-status-1);
+                            }
+
+                            &.status2 {
+                                color: var(--logic-status-2);
+                                box-shadow: inset 0 0 0 1px var(--logic-status-2);
+                            }
+
+                            &.status9 {
+                                color: var(--appove-status-2);
+                                box-shadow: inset 0 0 0 1px var(--appove-status-2);
+                            }
+
+                            &.status10 {
+                                color: var(--appove-status-1);
+                                box-shadow: inset 0 0 0 1px var(--appove-status-1);
+                            }
+                        }
+                    }
+
+                    div:last-child {
+                        .box();
+                        .boxVCenter();
+                        display: flex;
+                        justify-content: flex-start;
+                        align-items: center;
+                        padding: 0 0.8rem 0.8rem;
+
+                        .host,.room {
+                            .box();
+                            .boxVCenter();
+                            margin-right: 2rem;
+                            font-size: var(--font-size-x20);
+                            // color: #fff;
+
+                            &::before {
+                                content: "";
+                                width: 0.75rem;
+                                height: 0.75rem;
+                                display: block;
+                                margin-right: 0.3rem;
+                                .contain();
+                            }
+                        }
+
+                        .room{
+                            span{
+                                max-width: 32rem;
+                                overflow: hidden;
+                                text-overflow:ellipsis;
+                                white-space: nowrap;
+                            }
+                        }
+                    }
+                }
+
+            }
+        }
+
+        .notData {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 9rem;
+            color: #ccc;
+
+            .notDataImg {
+                width: 5rem;
+                height: 5rem;
+                margin-bottom: 1rem;
+            }
+
+            .notDataText{
+                font-size: var(--font-size-x20);;
+            }
+        }
+    }
+}

@@ -1,0 +1,30 @@
+   .ripple {
+       position: absolute;
+       background: fade(#000,15%);
+       border-radius: 100%;
+       -webkit-transform: scale(0);
+       transform: scale(0);
+       pointer-events: none;
+       z-index: 199999;
+   }
+
+   .ripple.show {
+       -webkit-animation: ripple 0.5s ease-out backwards;
+       animation: ripple 0.5s ease-out backwards;
+   }
+
+   @-webkit-keyframes ripple {
+       to {
+           -webkit-transform: scale(2);
+           transform: scale(2);
+           opacity: 0;
+       }
+   }
+
+   @keyframes ripple {
+       to {
+           -webkit-transform: scale(2);
+           transform: scale(2);
+           opacity: 0;
+       }
+   }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.room.mapper.RoomUserRelMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.room.entity.RoomUserRel">
+        <!--
+          WARNING - @mbg.generated
+        -->
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="room_no" jdbcType="CHAR" property="roomNo"/>
+        <result column="user_id" jdbcType="CHAR" property="userId"/>
+    </resultMap>
+    <select id="findByRoomNos" resultType="com.deskmedia.business.room.entity.RoomUserRel">
+        select * from tbl_room_user_rel where room_no in
+        <foreach item="item" index="index" collection="roomNos" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+</mapper>

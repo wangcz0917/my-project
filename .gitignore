@@ -1,0 +1,36 @@
+# secrets
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.jks
+
+# local config
+**/application-local.yml
+**/application-local.yaml
+**/application-local.properties
+**/bootstrap-local.yml
+**/bootstrap-local.yaml
+**/bootstrap-local.properties
+
+# build outputs
+target/
+*.jar
+*.war
+*.ear
+build/
+out/
+
+# node
+node_modules/
+manage/node/
+*.exe
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# logs
+*.log

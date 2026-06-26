@@ -1,0 +1,631 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.room.mapper.RoomNodeRelMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.room.entity.RoomNodeRel">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="room_no" jdbcType="VARCHAR" property="roomNo"/>
+        <result column="node_id" jdbcType="CHAR" property="nodeId"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="layout_template_id" jdbcType="CHAR" property="layoutTemplateId"/>
+        <result column="related_room_node_id" jdbcType="CHAR" property="relatedRoomNodeId"/>
+        <result column="node_port" jdbcType="INTEGER" property="nodePort"/>
+        <result column="channel" jdbcType="INTEGER" property="channel"/>
+    </resultMap>
+
+    <resultMap id="getRoomNode" type="java.util.HashMap">
+        <result column="RoomNo" jdbcType="VARCHAR" property="RoomNo"/>
+        <collection property="NodeInfo" javaType="ArrayList" ofType="HashMap">
+            <result property="NodeNo" column="NodeNo"/>
+            <result property="PKID" column="PKID"/>
+            <result property="EQNo" column="EQNo"/>
+        </collection>
+    </resultMap>
+
+
+    <select id="findRoomNodeRelByNodeIdAndRoomNo" resultMap="BaseResultMap">
+        SELECT * FROM tbl_room_node_rel WHERE node_id = #{nodeId} AND room_no = #{roomNo}
+    </select>
+
+
+
+
+
+    <select id="getListForAuthorizedByRoomNo" resultType="java.lang.String">
+        SELECT nd.node_no
+        FROM tbl_room_node_rel rnr inner join tbl_node nd on rnr.node_id = nd.pkid
+
+        WHERE rnr.is_enable = 1
+        <if test="roomNo != null and roomNo != ''">
+            AND rnr.room_no = #{roomNo}
+        </if>
+        AND nd.node_type in(1,3)
+        ORDER BY (nd.node_no) ASC
+    </select>
+
+
+    <select id="getRoomNode" resultMap="getRoomNode">
+        SELECT
+            BR.room_no as RoomNo,
+            BR.room_name as RoomName,
+            N.node_no as NodeNo,
+            N.PKID as PKID,
+            N.device_no as EQNo
+        FROM
+            tbl_room_node_rel RN
+            LEFT JOIN tbl_boardroom BR ON BR.room_no = RN.room_no
+            LEFT JOIN tbl_node N ON N.PKID = RN.node_id
+        WHERE
+            BR.room_no IS NOT NULL
+            AND N.PKID IS NOT NULL
+            and BR.room_no != #{RoomNo}
+        ORDER BY
+            BR.room_no
+    </select>
+
+
+
+    <resultMap id="findRoomNodeTcpInfoListByIdsMap" type="com.deskmedia.business.room.entity.RoomNodeRel" extends="BaseResultMap">
+
+        <association property="node" javaType="com.deskmedia.business.node.entity.Node">
+            <id column="t3_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="t3_NodeNo" jdbcType="VARCHAR" property="nodeNo"/>
+            <result column="t3_deviceNo" jdbcType="VARCHAR" property="deviceNo"/>
+            <result column="t3_Mac" jdbcType="VARCHAR" property="mac"/>
+            <result column="t3_NodeType" jdbcType="INTEGER" property="nodeType"/>
+            <result column="t3_NodeStatus" jdbcType="INTEGER" property="nodeStatus"/>
+            <result column="t3_Ext1" jdbcType="VARCHAR" property="ext1"/>
+            <result column="t3_Ext2" jdbcType="VARCHAR" property="ext2"/>
+            <result column="t3_Ext3" jdbcType="VARCHAR" property="ext3"/>
+        </association>
+
+    </resultMap>
+
+    <select id="findListByRoomNoAndNodeIds" resultMap="findRoomNodeTcpInfoListByIdsMap">
+
+        SELECT
+        t1.*,
+        t3.PKID AS t3_PKID,
+        t3.node_no AS t3_NodeNo,
+        t3.device_no AS t3_deviceNo,
+        t3.mac AS t3_Mac,
+        t3.node_type AS t3_NodeType,
+        t3.node_status AS t3_NodeStatus,
+        t3.ext1 AS t3_Ext1,
+        t3.ext2 AS t3_Ext2,
+        t3.ext3 AS t3_Ext3
+        FROM
+        tbl_room_node_rel t1
+        LEFT JOIN tbl_node t3 ON t3.PKID = t1.node_id
+
+        WHERE room_no = #{roomNo}
+
+        <if test="nodeIds != null and nodeIds.size() > 0">
+            and t1.node_id in
+            <foreach item="item" index="index" collection="nodeIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        /*已授权*/
+        AND t1.is_enable = 1
+
+    </select>
+
+
+
+    <resultMap id="tablePlateInfoMap" type="com.deskmedia.dto.TablePlateInfoDTO">
+        <result column="channel" jdbcType="INTEGER" property="channel"/>
+        <result column="ink_id" jdbcType="VARCHAR" property="inkId"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
+        <result column="ip" jdbcType="VARCHAR" property="ip"/>
+        <result column="port" jdbcType="INTEGER" property="port"/>
+        <result column="node_type" jdbcType="INTEGER" property="nodeType"/>
+    </resultMap>
+
+
+    <select id="findNodeInfosByUserIds" resultMap="tablePlateInfoMap">
+        SELECT
+        tu.user_id AS user_id,
+        rnr_related_node.node_ip AS ip,
+        rnr_related_node.device_no AS ink_id,
+        rnr_related_node_detail.channel AS channel,
+        rnr_related_node_detail.node_port AS port,
+        rnr_related_node.node_type AS node_type
+        FROM
+        tbl_topic_user tu
+        LEFT JOIN tbl_room_node_rel rnr ON tu.node_id = rnr.node_id
+        LEFT JOIN tbl_room_node_rel rnr_related ON rnr_related.pkid = rnr.related_room_node_id
+        LEFT JOIN tbl_node rnr_related_node ON rnr_related.node_id = rnr_related_node.pkid
+        LEFT JOIN tbl_node_detail rnr_related_node_detail ON rnr_related_node_detail.node_id = rnr_related_node.pkid
+        WHERE
+        tu.topic_id = #{topicId}
+        AND rnr.is_enable = 1
+        AND rnr_related.is_enable = 1
+        <if test="userIds != null and userIds.size() > 0">
+            AND tu.user_id IN
+            <foreach item="item" index="index" collection="userIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        AND rnr.room_no IN(
+            SELECT
+            rm.room_no
+            FROM
+            tbl_meeting m
+            LEFT JOIN tbl_room_meeting rm ON m.pkid = rm.meeting_id
+            WHERE
+            rm.meeting_id = #{meetingId}
+        )
+    </select>
+
+
+    <select id="findNoSeatNodeInfosByNodeIds" resultMap="tablePlateInfoMap">
+        SELECT
+        rnr_related_node.node_ip AS ip,
+        rnr_related_node.device_no AS ink_id,
+        rnr_related_node.node_type AS node_type,
+        rnr_related_node_detail.channel AS channel,
+        rnr_related_node_detail.node_port AS port
+        FROM
+        tbl_room_node_rel rnr
+        LEFT JOIN tbl_room_node_rel rnr_related ON rnr_related.pkid = rnr.related_room_node_id
+        LEFT JOIN tbl_node rnr_related_node ON rnr_related.node_id = rnr_related_node.pkid
+        LEFT JOIN tbl_node_detail rnr_related_node_detail ON rnr_related_node_detail.node_id = rnr_related_node.pkid
+
+        WHERE rnr.is_enable = 1 AND rnr_related.is_enable = 1
+        <if test="hasSeatNodeIds != null and hasSeatNodeIds.size() > 0">
+            AND rnr.node_id NOT IN
+            <foreach item="item" index="index" collection="hasSeatNodeIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        AND rnr.room_no IN(
+        SELECT
+        rm.room_no
+        FROM
+        tbl_meeting m
+        LEFT JOIN tbl_room_meeting rm ON m.pkid = rm.meeting_id
+        WHERE
+        rm.meeting_id = #{meetingId}
+        )
+    </select>
+
+    <!--根据会议id与终端id集合查询指定刷新空白数据信息集合-->
+    <select id="findSpecifyBlankNodeInfosNodeIds" resultMap="tablePlateInfoMap">
+        SELECT
+        rnr_related_node.node_ip AS ip,
+        rnr_related_node.device_no AS ink_id,
+        rnr_related_node.node_type AS node_type,
+        rnr_related_node_detail.channel AS channel,
+        rnr_related_node_detail.node_port AS port
+        FROM
+        tbl_room_node_rel rnr
+        LEFT JOIN tbl_room_node_rel rnr_related ON rnr_related.pkid = rnr.related_room_node_id
+        LEFT JOIN tbl_node rnr_related_node ON rnr_related.node_id = rnr_related_node.pkid
+        LEFT JOIN tbl_node_detail rnr_related_node_detail ON rnr_related_node_detail.node_id = rnr_related_node.pkid
+
+        WHERE rnr.is_enable = 1 and rnr_related.is_enable = 1
+        <if test="roomNodeIds != null and roomNodeIds.size() > 0">
+            AND rnr.node_id IN
+            <foreach item="item" index="index" collection="roomNodeIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        AND rnr.room_no IN(
+        SELECT
+        rm.room_no
+        FROM
+        tbl_meeting m
+        LEFT JOIN tbl_room_meeting rm ON m.pkid = rm.meeting_id
+        WHERE
+        rm.meeting_id = #{meetingId}
+        )
+    </select>
+
+
+    <select id="findEnableRoomNodeRelByMac" resultMap="BaseResultMap">
+        select rnr.* from tbl_room_node_rel rnr WHERE  rnr.is_enable = 1 and exists (SELECT nd.PKID from tbl_node nd WHERE rnr.node_id = nd.PKID and nd.Mac = #{mac} )
+    </select>
+
+
+    <select id="findTablePlateInfoByUserId" resultMap="tablePlateInfoMap">
+        SELECT
+        tu.user_id AS user_id,
+        rnr_related_node.node_ip AS ip,
+        rnr_related_node.device_no AS ink_id,
+        rnr_related_node.node_type AS node_type,
+        rnr_related_node_detail.channel AS channel,
+        rnr_related_node_detail.node_port AS port
+
+        FROM
+        tbl_topic_user tu
+        LEFT JOIN tbl_room_node_rel rnr ON tu.node_id = rnr.node_id
+
+        LEFT JOIN tbl_room_node_rel rnr_related ON rnr_related.pkid = rnr.related_room_node_id
+        LEFT JOIN tbl_node rnr_related_node ON rnr_related.node_id = rnr_related_node.pkid
+        LEFT JOIN tbl_node_detail rnr_related_node_detail ON rnr_related_node_detail.node_id = rnr_related_node.pkid
+
+        WHERE
+        tu.topic_id = #{topicId}
+        AND rnr.is_enable = 1
+        AND tu.user_id = #{userId}
+        AND rnr.room_no IN(
+        SELECT
+        rm.room_no
+        FROM
+        tbl_meeting m
+        LEFT JOIN tbl_room_meeting rm ON m.pkid = rm.meeting_id
+        WHERE
+        rm.meeting_id = #{meetingId}
+        )
+    </select>
+
+
+    <select id="findRoomNodeRelsByNodeTypeAndMeetingId" resultMap="BaseResultMap">
+        SELECT
+        rnl.*
+        FROM
+        tbl_room_node_rel rnl
+        LEFT JOIN tbl_node n ON rnl.node_id = n.PKID
+        WHERE
+        rnl.room_no IN (
+        SELECT room_no
+        FROM
+        tbl_room_meeting
+        WHERE meeting_id = #{meetingId}
+        )
+        AND n.node_type = #{nodeType}
+        AND rnl.is_enable = 1
+    </select>
+
+    <update id="updateDisableAllRoomNode">
+        update tbl_room_node_rel set is_enable = 0 where is_enable = 1 and node_id = #{nodeId}
+    </update>
+
+    <update id="updateRelatedRoomNodeIdToNull">
+        update tbl_room_node_rel set related_room_node_id = null where related_room_node_id in
+        <foreach collection="relatedRoomNodeIds" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </update>
+
+    <select id="findRoomNodeRelsByMeetingIdAndNodeTypes" resultMap="BaseResultMap">
+        SELECT
+        rnl.*
+        FROM
+        tbl_room_node_rel rnl
+        LEFT JOIN tbl_node n ON rnl.node_id = n.PKID
+        WHERE
+        rnl.room_no IN (
+        SELECT room_no
+        FROM
+        tbl_room_meeting
+        WHERE meeting_id = #{meetingId}
+        )
+        AND n.node_type IN
+        <foreach collection="nodeTypes" open="(" separator="," close=")" item="nodeType">
+            AND n.node_type = #{nodeType}
+        </foreach>
+        AND rnl.is_enable = 1
+    </select>
+
+
+    <select id="getRoomNodesByRoomNoAndNodeType" resultMap="tablePlateInfoMap">
+        SELECT
+        n.node_ip AS ip,
+        n_detail.node_port AS port
+        FROM
+        tbl_room_node_rel rnr
+
+        LEFT JOIN tbl_node n ON rnr.node_id = n.pkid
+        LEFT JOIN tbl_node_detail n_detail ON n_detail.node_id = n.pkid
+
+        WHERE
+        rnr.is_enable = 1
+        AND rnr.room_no = #{roomNo}
+        <if test="nodeTypes != null">
+            AND n.node_type IN
+            <foreach collection="nodeTypes" open="(" close=")" item="nodeType" separator=",">
+                #{nodeType}
+            </foreach>
+        </if>
+    </select>
+
+
+
+    <!-- 查询根据当前会议室编号查询终端集合数据 -->
+    <select id="findRoomNodeRelByRoomNo" resultType="com.deskmedia.business.room.entity.RoomNodeRel">
+        SELECT
+        t2.*
+        FROM
+        tbl_node t1
+        LEFT JOIN tbl_room_node_rel t2 ON t1.PKID = t2.node_id
+        WHERE 1=1
+        <if test="roomNo != null and roomNo != '' ">
+            and t2.room_no = #{roomNo}
+        </if>
+    </select>
+
+    <!--根据会议室编号与终端类型集合与设备id集合获取的终端-->
+    <select id="getRoomNodesByRoomNoAndNodeIds" resultMap="tablePlateInfoMap">
+        SELECT
+        rnr_node.node_ip AS ip,
+        rnr_node_detail.node_port AS port
+        FROM
+        tbl_room_node_rel rnr
+        LEFT JOIN tbl_node rnr_node ON rnr_node.PKID = rnr.node_id
+        LEFT JOIN tbl_node_detail rnr_node_detail ON rnr_node_detail.node_id = rnr_node.pkid
+
+        WHERE
+        rnr.is_enable = 1
+        AND rnr.room_no = #{roomNo}
+        <if test="nodeTypes != null">
+            AND rnr_node.node_type IN
+            <foreach collection="nodeTypes" open="(" close=")" item="nodeType" separator=",">
+                #{nodeType}
+            </foreach>
+        </if>
+
+        <if test="nodeIds != null">
+            AND rnr.node_id IN
+            <foreach collection="nodeIds" open="(" close=")" item="nodeIds" separator=",">
+                #{nodeIds}
+            </foreach>
+        </if>
+    </select>
+
+
+
+
+    <resultMap id="findBorrowReturnNodeMap" type="com.deskmedia.business.room.entity.RoomNodeRel" extends="BaseResultMap">
+
+
+        <association property="borrowReturnRegister" javaType="com.deskmedia.business.user.entity.BorrowReturnRegister">
+            <id property="pkid" column="borrow_PKID" jdbcType="CHAR"/>
+            <result property="nodeId" column="borrow_NodeID" jdbcType="CHAR"/>
+            <result property="userId" column="borrow_UserID" jdbcType="CHAR"/>
+            <result property="tempName" column="borrow_TempName" jdbcType="VARCHAR"/>
+            <result property="status" column="borrow_Status" jdbcType="INTEGER"/>
+            <result property="borrowTime" column="borrow_BorrowTime" jdbcType="TIMESTAMP"/>
+            <result property="returnTime" column="borrow_ReturnTime" jdbcType="TIMESTAMP"/>
+            <result property="ext1" column="borrow_Ext1" jdbcType="VARCHAR"/>
+            <result property="ext2" column="borrow_Ext2" jdbcType="VARCHAR"/>
+            <result property="ext3" column="borrow_Ext3" jdbcType="VARCHAR"/>
+
+            <association property="user" javaType="com.deskmedia.business.user.entity.User">
+                <id column="u_PKID" jdbcType="CHAR" property="pkid"/>
+                <result column="u_UserName" jdbcType="VARCHAR" property="userName"/>
+            </association>
+
+            <association property="node" javaType="com.deskmedia.business.node.entity.Node">
+                <id column="node_PKID" jdbcType="CHAR" property="pkid"/>
+                <result column="node_NodeNo" jdbcType="VARCHAR" property="nodeNo"/>
+                <result column="node_deviceNo" jdbcType="VARCHAR" property="deviceNo"/>
+                <result column="node_Mac" jdbcType="VARCHAR" property="mac"/>
+                <result column="node_NodeIp" jdbcType="VARCHAR" property="nodeIp"/>
+                <result column="node_NodeType" jdbcType="INTEGER" property="nodeType"/>
+                <result column="node_NodeStatus" jdbcType="INTEGER" property="nodeStatus"/>
+                <result column="node_Ext1" jdbcType="VARCHAR" property="ext1"/>
+                <result column="node_Ext2" jdbcType="VARCHAR" property="ext2"/>
+                <result column="node_Ext3" jdbcType="VARCHAR" property="ext3"/>
+            </association>
+        </association>
+    </resultMap>
+    <select id="findAllBorrowReturnNode" resultMap="findBorrowReturnNodeMap">
+        SELECT
+        t.*,
+        node.PKID AS node_PKID,
+        node.node_no AS node_NodeNo,
+        node.device_no AS node_deviceNo,
+        node.Mac AS node_Mac,
+        node.node_ip AS node_NodeIp,
+        node.node_type AS node_NodeType,
+        node.node_status AS node_NodeStatus,
+        node.Ext1 AS node_Ext1,
+        node.Ext2 AS node_Ext2,
+        node.Ext3 AS node_Ext3,
+        r.PKID as borrow_PKID,
+        r.node_id as borrow_NodeID,
+        r.user_id as borrow_UserID,
+        r.temp_name as borrow_TempName,
+        r.status as borrow_Status,
+        r.borrow_time as borrow_BorrowTime,
+        r.return_time as borrow_ReturnTime,
+        u.user_name as u_UserName
+        FROM tbl_room_node_rel t
+        LEFT JOIN tbl_node node ON(node.PKID = t.node_id)
+        LEFT JOIN
+            (select * from tbl_borrow_return_register where 1=1
+                <if test="unBorrowed!=null and unBorrowed==true">
+                    and status = 1
+                </if>
+                <if test="inBorrowed!=null and inBorrowed==true">
+                    and status = 1
+                </if>
+            ) r ON(r.node_id = t.node_id)
+        LEFT JOIN tbl_user u ON(u.PKID = r.user_id)
+        WHERE t.is_enable = 1 and node.pkid is not null
+        <if test="userID!=null and userID!=''">
+            AND r.user_id = (#{userID})
+        </if>
+        <if test="nodeId!=null and nodeId!=''">
+            AND r.node_id = (#{nodeId})
+        </if>
+        <if test="nodeIds != null and nodeIds.size()>0">
+            AND r.node_id IN
+            <foreach collection="nodeIds" item="item" open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+        <if test="roomNo!=null and roomNo!=''">
+            AND t.room_no = (#{roomNo})
+        </if>
+        <if test="searchVal != null and searchVal!=''">
+            and (node.mac LIKE concat('%',(#{searchVal}),'%') or node.node_no LIKE CONCAT('%',#{searchVal},'%') or node.node_ip LIKE concat('%',(#{searchVal}),'%'))
+        </if>
+        <if test="mac!=null and mac!=''">
+            AND node.mac like concat('%',#{mac},'%')
+        </if>
+        <if test="unBorrowed!=null and unBorrowed==true">
+            AND r.pkid is null
+        </if>
+        <if test="inBorrowed!=null and inBorrowed==true">
+            AND r.pkid is not null
+        </if>
+        <if test="tempName != null and tempName != ''">
+            AND r.temp_name like concat('%',#{tempName},'%')
+        </if>
+        group by node.PKID
+    </select>
+    <select id="findByIds" resultType="com.deskmedia.business.room.entity.RoomNodeRel">
+        SELECT * FROM tbl_room_node_rel
+        WHERE pkid in
+        <foreach item="item" index="index" collection="ids" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+
+
+
+
+    <select id="findRoomNodePage" resultType="com.deskmedia.business.node.entity.Node">
+
+        SELECT
+            nd.*,
+            rnr.is_enable isEnable,
+            rnr.PKID as roomNodeRelId
+
+        FROM
+        tbl_node nd
+        LEFT join tbl_room_node_rel rnr on rnr.node_id = nd.PKID and rnr.room_no = #{roomNo}
+
+        WHERE  exists(select 1 from tbl_tenant_node ttnd where ttnd.node_id = nd.PKID and ttnd.permit_status = 1 and ttnd.tenant_id = #{tenantId})
+
+        <if test="sqlCondition.search!= null and sqlCondition.search != ''">
+            and (nd.mac like concat('%',#{sqlCondition.search},'%') or nd.node_no like concat('%',#{sqlCondition.search},'%') or nd.node_ip like concat('%',#{sqlCondition.search},'%'))
+        </if>
+
+        <if test="sqlCondition.enableStatus != null and sqlCondition.enableStatus != -1">
+
+            <if test="sqlCondition.enableStatus == 1">
+                and rnr.is_enable = 1
+            </if>
+            <if test="sqlCondition.enableStatus == 0">
+                and (rnr.is_enable is null or rnr.is_enable = 0)
+            </if>
+        </if>
+
+        <if test="sqlCondition.nodeTypes != null and sqlCondition.nodeTypes.size() > 0">
+            and nd.node_type in
+            <foreach collection="sqlCondition.nodeTypes" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        order by isEnable asc, nd.create_time desc
+
+    </select>
+
+    <!--返回当前会议室终端关联的会议室终端信息-->
+    <resultMap id="getRoomNodeAssociationNodeMap" type="com.deskmedia.business.room.entity.RoomNodeRel">
+        <id column="PKID" jdbcType="VARCHAR" property="pkid"/>
+        <result column="room_no" jdbcType="VARCHAR" property="roomNo"/>
+        <result column="node_id" jdbcType="VARCHAR" property="nodeId"/>
+        <result column="layout_template_id" jdbcType="VARCHAR" property="layoutTemplateId"/>
+        <result column="is_enable" jdbcType="BOOLEAN" property="isEnable"/>
+        <association property="node" javaType="com.deskmedia.business.node.entity.Node">
+            <id column="N_PKID" jdbcType="VARCHAR" property="pkid"/>
+            <result column="N_NodeNo" jdbcType="VARCHAR" property="nodeNo"/>
+            <result column="N_EQNo" jdbcType="VARCHAR" property="deviceNo"/>
+            <result column="N_Mac" jdbcType="VARCHAR" property="mac"/>
+            <result column="N_NodeType" jdbcType="INTEGER" property="nodeType"/>
+            <result column="N_NodeStatus" jdbcType="INTEGER" property="nodeStatus"/>
+        </association>
+        <association property="roomNodeRel" javaType="com.deskmedia.business.room.entity.RoomNodeRel">
+            <id column="R_PKID" jdbcType="VARCHAR" property="pkid"/>
+            <result column="R_RoomNo" jdbcType="VARCHAR" property="roomNo"/>
+            <result column="R_NodeID" jdbcType="INTEGER" property="nodeId"/>
+            <result column="R_isEnable" jdbcType="BOOLEAN" property="isEnable"/>
+            <result column="R_LayoutTempID" jdbcType="VARCHAR" property="layoutTemplateId"/>
+            <association property="node" javaType="com.deskmedia.business.node.entity.Node">
+                <id column="T5N_PKID" jdbcType="VARCHAR" property="pkid"/>
+                <result column="T5N_NodeNo" jdbcType="VARCHAR" property="nodeNo"/>
+                <result column="T5N_EQNo" jdbcType="VARCHAR" property="deviceNo"/>
+                <result column="T5N_Mac" jdbcType="VARCHAR" property="mac"/>
+                <result column="T5N_NodeType" jdbcType="INTEGER" property="nodeType"/>
+                <result column="T5N_NodeStatus" jdbcType="INTEGER" property="nodeStatus"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <!--根据会议室编号与终端id集合查询会议室下的终端与被关联的终端信息-->
+    <select id="getRoomNodeAssociationNode" resultMap="getRoomNodeAssociationNodeMap">
+        SELECT
+            t1.*,
+            t3.PKID AS R_PKID,
+            t3.room_no AS R_RoomNo,
+            t3.node_id AS R_NodeID,
+            t3.is_enable AS R_isEnable,
+            t3.sort AS R_Sort,
+            t3.layout_template_id AS R_LayoutTempID,
+            t4.PKID AS N_PKID,
+            t4.node_no AS N_NodeNo,
+            t4.device_no AS N_EQNo,
+            t4.mac AS N_Mac,
+            t4.node_type AS N_NodeType,
+            t4.node_status AS N_NodeStatus,
+            t5.PKID AS t5N_PKID,
+            t5.node_no AS t5N_NodeNo,
+            t5.device_no AS t5N_EQNo,
+            t5.mac AS t5N_Mac,
+            t5.node_type AS t5N_NodeType,
+            t5.node_status AS t5N_NodeStatus
+        FROM
+            tbl_room_node_rel t1
+                LEFT JOIN tbl_room_node_rel t3 ON ( t3.PKID = t1.related_room_node_id )
+                LEFT JOIN tbl_node t4 ON ( t4.PKID = t1.node_id )
+                LEFT JOIN tbl_node t5 ON ( t5.PKID = t3.node_id )
+        WHERE
+            t1.is_enable = 1
+        <if test="nodeIdList != null and nodeIdList.size() > 0">
+            AND t1.node_id IN
+            <foreach item="item" index="index" collection="nodeIdList" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        AND t1.room_no = #{roomNo}
+    </select>
+    <select id="findNodeInfosByNodeIds" resultType="com.deskmedia.dto.TablePlateInfoDTO">
+        SELECT
+            rnr.node_id AS nodeId,
+            n2.node_ip AS ip,
+            n2.device_no AS ink_id,
+            n2.node_type AS node_type
+        FROM
+            tbl_room_node_rel rnr
+                LEFT JOIN tbl_node n ON rnr.node_id = n.pkid
+                LEFT JOIN tbl_room_node_rel rnr2 ON rnr2.pkid = rnr.related_room_node_id
+                LEFT JOIN tbl_node n2 ON rnr2.node_id = n2.pkid
+        WHERE
+            rnr.is_enable = 1
+          AND rnr2.is_enable = 1
+          AND n.node_type IN ( 1, 3 )
+          <if test = "nodeIds != null and nodeIds.size() > 0" >
+              AND rnr.node_id IN
+              <foreach item = "item" index = "index" collection = "nodeIds" open = "(" separator = "," close = ")" >
+                  #{ item }
+              </foreach >
+           </if>
+          AND rnr.room_no IN (
+            SELECT
+                rm.room_no
+            FROM
+                tbl_meeting m
+                    LEFT JOIN tbl_room_meeting rm ON m.pkid = rm.meeting_id
+            WHERE
+                rm.meeting_id = #{ meetingId })
+    </select>
+
+
+</mapper>

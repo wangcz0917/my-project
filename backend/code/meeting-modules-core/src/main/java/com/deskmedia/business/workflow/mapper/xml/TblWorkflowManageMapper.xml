@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.workflow.mapper.TblWorkflowManageMapper">
+
+    <!-- 插入一条流程管理记录 -->
+    <insert id="insertWorkflowManage" parameterType="com.deskmedia.business.workflow.entity.TblWorkflowManage">
+        INSERT INTO tbl_workflow_manage
+        (PKID, external_key, workflow_name, workflow_type, is_workflow_template, workflow_status,
+         create_time, creator, update_time, updater, deleted, ext1, ext2, ext3)
+        VALUES
+            (#{PKID}, #{externalKey}, #{workflowName}, #{workflowType}, #{isWorkflowTemplate}, #{workflowStatus},
+             #{createTime}, #{creator}, #{updateTime}, #{updater}, #{deleted}, #{ext1}, #{ext2}, #{ext3})
+    </insert>
+
+    <!-- 根据主键查询流程管理记录 -->
+    <select id="selectWorkflowManageById" resultType="com.deskmedia.business.workflow.entity.TblWorkflowManage">
+        SELECT * FROM tbl_workflow_manage WHERE PKID = #{PKID}
+    </select>
+
+    <select id="findListByParams" resultType="com.deskmedia.business.workflow.entity.TblWorkflowManage">
+        SELECT * FROM tbl_workflow_manage wfm where 1=1
+        <if test="params.search != null">
+            and (wfm.workflow_name like concat('%',${params.search},'%'))
+        </if>
+        <if test="params.isWorkflowTemplate != null">
+            and (wfm.is_workflow_template  = #{params.isWorkflowTemplate})
+        </if>
+
+
+        order by wfm.create_time desc
+    </select>
+
+    <!-- 更新流程管理记录 -->
+    <update id="updateWorkflowManage" parameterType="com.deskmedia.business.workflow.entity.TblWorkflowManage">
+        UPDATE tbl_workflow_manage
+        SET external_key = #{externalKey}, workflow_name = #{workflowName}, workflow_type = #{workflowType},
+            is_workflow_template = #{isWorkflowTemplate}, workflow_status = #{workflowStatus},
+            create_time = #{createTime}, creator = #{creator}, update_time = #{updateTime},
+            updater = #{updater}, deleted = #{deleted}, ext1 = #{ext1}, ext2 = #{ext2}, ext3 = #{ext3}
+        WHERE PKID = #{PKID}
+    </update>
+
+    <!-- 根据主键删除流程管理记录 -->
+    <delete id="deleteWorkflowManageById">
+        DELETE FROM tbl_workflow_manage WHERE PKID = #{PKID}
+    </delete>
+
+    <!-- 插入一条流程管理记录 -->
+    <insert id="insertRelationWorkflowManage" parameterType="com.deskmedia.business.workflow.entity.TblWorkflowManage">
+        INSERT INTO tbl_workflow_manage
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            PKID,
+            <if test="externalKey != null"> external_key, </if>
+            <if test="workflowName != null"> workflow_name, </if>
+            <if test="workflowType != null"> workflow_type, </if>
+            <if test="isWorkflowTemplate != null"> is_workflow_template, </if>
+            <if test="workflowStatus != null"> workflow_status, </if>
+            <if test="createTime != null"> create_time, </if>
+            <if test="creator != null"> creator, </if>
+            <if test="updateTime != null"> update_time, </if>
+            <if test="updater != null"> updater, </if>
+            <if test="deleted != null"> deleted, </if>
+            <if test="ext1 != null"> ext1, </if>
+            <if test="ext2 != null"> ext2, </if>
+            <if test="ext3 != null"> ext3 </if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            #{pkid},
+            <if test="externalKey != null"> #{externalKey}, </if>
+            <if test="workflowName != null"> #{workflowName}, </if>
+            <if test="workflowType != null"> #{workflowType}, </if>
+            <if test="isWorkflowTemplate != null"> #{isWorkflowTemplate}, </if>
+            <if test="workflowStatus != null"> #{workflowStatus}, </if>
+            <if test="createTime != null"> #{createTime}, </if>
+            <if test="creator != null"> #{creator}, </if>
+            <if test="updateTime != null"> #{updateTime}, </if>
+            <if test="updater != null"> #{updater}, </if>
+            <if test="deleted != null"> #{deleted}, </if>
+            <if test="ext1 != null"> #{ext1}, </if>
+            <if test="ext2 != null"> #{ext2}, </if>
+            <if test="ext3 != null"> #{ext3} </if>
+        </trim>
+    </insert>
+
+
+</mapper>

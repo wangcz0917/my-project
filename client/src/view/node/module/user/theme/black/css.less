@@ -1,0 +1,72 @@
+.black {
+    #userDiv {
+
+        .userDivMain {
+
+            .userDivMainDiv {
+                .swiper-slide {
+
+                    li {
+                        background: #2f2e40;
+                        box-shadow: 0px 0.1em 0.2em 0px fade(#000,40%), inset 0 0 0 1px #41415e;
+
+                        &>div {
+
+                            &:first-child {
+                                box-shadow: 0 0 0 5px fade(#fff,15%);
+                            }
+
+                            &:nth-child(2) {
+                                &>span {
+                                    color: fade(#fff,80%);
+
+                                    .tag {
+                                        color: #ff9000;
+                                    }
+
+                                    &.userName {
+                                        color: #fff;
+                                    }
+
+                                    .userHoster::before {
+                                        opacity: 0.8;
+                                        background: url("./images/hoster.png") no-repeat center;
+                                    }
+                                    .userRank::before {
+                                        opacity: 0.8;
+                                        background: url("./images/rank.png") no-repeat center;
+                                    }
+
+                                    &.userCompany::before {
+                                        opacity: 0.8;
+                                        background: url("./images/company.png") no-repeat center;
+                                    }
+                                }
+                            }
+                        }
+
+                        label {
+                            &.signYes {
+                                background: url("./images/signyes.png") no-repeat top right;
+                            }
+
+                            &.signNo {
+                                background: url("./images/signno.png") no-repeat top right;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .userDivMainTag {
+                i {
+                    background: url("./images/usernum.png") no-repeat center;
+                }
+
+                span.userDivMainTagNum {
+                    color: #00d2ff;
+                }
+            }
+        }
+    }
+}

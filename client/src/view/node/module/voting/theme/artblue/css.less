@@ -1,0 +1,143 @@
+.artblue {
+    #votingDiv {
+        .votingDivMain {
+
+            .itemTop {
+                border-bottom: 1px fade(#fff, 10%) solid;
+
+                // 标题
+                span {
+                    &::before {
+                        background: url("./images/tagt.png") no-repeat center;
+                    }
+                }
+            }
+
+            .itemMainTitle {
+                background: fade(#0068b2, 50%);
+                border-bottom: 1px solid fade(#fff, 10%);
+            }
+
+            // 投票列表外框
+            .itemMainF {
+
+                // 投票列表
+                ul {
+
+                    li {
+                        color: #fff;
+
+                        &::before {
+                            // background-color: #fff;
+                            border: 1px #fff solid;
+                        }
+
+                        &.active {
+                            color: #2DD2FC;
+
+                            &::before {
+                                background: #2DD2FC url("./images/tagyes.png") no-repeat center;
+                                border: 1px #2DD2FC solid;
+                            }
+                        }
+                    }
+                }
+
+                // 同意反对
+                .itemMainFC {
+
+                    dl {
+
+                        &:active {
+                            opacity: 0.8;
+                            transform: translateY(2px);
+                        }
+
+                        &.voteBtn1 {
+
+                            dd {
+                                background: url("./images/tag1.png") no-repeat center;
+                            }
+                        }
+
+                        &.voteBtn2 {
+
+                            dd {
+                                background: url("./images/tag2.png") no-repeat center;
+                            }
+                        }
+
+                        &.voteBtn3 {
+
+                            dd {
+                                background: url("./images/tag3.png") no-repeat center;
+                            }
+                        }
+
+                        dd {}
+
+                        dt {}
+                    }
+                }
+
+                // 评议
+                .itemMainFM {
+                    color: #fff;
+
+                    .voteScoreList {
+                        border-bottom: 1px fade(#FFFFFF, 10%) solid;
+
+                        &>span {}
+
+                        &>div {
+                            &>span {
+                                background: fade(#FFFFFF, 10%);
+
+                                &.active {
+                                    background: #2DD2FC;
+                                }
+                            }
+                        }
+                    }
+
+                    .voteScoreTxt {
+                        &::before {
+                            color: #fff;
+                        }
+
+                        textarea {
+                            background: fade(#fff, 10%);
+                            border: none;
+                            color: #fff;
+
+                            &::placeholder {
+                                color: fade(#fff, 50%)
+                            }
+
+                        }
+                    }
+                }
+
+                .itemMainFB {
+                    border-top: 1px fade(#fff, 10%) solid;
+
+                    .itemMainFBTxt {
+                        span {
+                            color: #00d2ff;
+                        }
+                    }
+
+                    .itemMainFBBtn {
+                        .voteNoBtn i {
+                            background: url("./images/tag0.png") no-repeat center;
+                        }
+
+                        .voteYesBtn i {
+                            background: url("./images/tag.png") no-repeat center;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

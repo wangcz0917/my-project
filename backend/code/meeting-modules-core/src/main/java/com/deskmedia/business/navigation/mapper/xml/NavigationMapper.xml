@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.navigation.mapper.NavigationMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.navigation.entity.Navigation">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="tenant_id" property="tenantId" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="navigation_name" jdbcType="VARCHAR" property="navigationName"/>
+        <result column="is_default" jdbcType="BOOLEAN" property="isDefault"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="img_url" jdbcType="VARCHAR" property="imgUrl"/>
+
+    </resultMap>
+
+    <select id="findListByParams" resultMap="BaseResultMap">
+        SELECT * FROM tbl_navigation where 1=1
+        <if test="params.navigationIds != null and params.navigationIds.size>0">
+            and PKID IN
+            <foreach item="item" index="index" collection="params.navigationIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+         ORDER BY sort ASC
+    </select>
+
+    <update id="updateNavigationNotDefaultAll" >
+        UPDATE tbl_navigation set is_default = 0
+    </update>
+
+    <resultMap id="findNavigationListMap" type="com.deskmedia.business.navigation.entity.Navigation" extends="BaseResultMap">
+
+
+        <collection property="navigationSettings" ofType="com.deskmedia.business.navigation.entity.NavigationSetting">
+            <id column="ni_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="ni_NavID" jdbcType="CHAR" property="navigationId"/>
+            <result column="ni_ItemID" jdbcType="CHAR" property="navigationItemId"/>
+            <result column="ni_Sort" jdbcType="INTEGER" property="sort"/>
+        </collection>
+
+    </resultMap>
+
+    <select id="findNavigationList" resultMap="findNavigationListMap">
+       SELECT
+            n.*,
+            ni.PKID as ni_PKID,
+            ni.navigation_id as ni_NavID,
+            ni.navigation_item_id as ni_ItemID,
+            ni.Sort as ni_Sort
+        FROM
+            tbl_navigation n
+        LEFT JOIN tbl_navigation_setting ni ON ni.navigation_id = n.PKID
+        ORDER BY n.is_default desc,n.Sort
+    </select>
+
+    <select id="selectMaxSortWhereStatusRealExist" resultType="java.lang.Integer">
+
+        SELECT IFNULL(max(Sort), 0) + 1 FROM tbl_navigation
+
+    </select>
+</mapper>

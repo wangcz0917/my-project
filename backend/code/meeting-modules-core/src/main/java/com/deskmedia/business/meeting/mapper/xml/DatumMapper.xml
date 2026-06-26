@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.DatumMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.Datum">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="external_key" jdbcType="VARCHAR" property="externalKey"/>
+        <result column="title" jdbcType="VARCHAR" property="title"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result column="init_path" jdbcType="VARCHAR" property="initPath"/>
+        <result column="real_path" jdbcType="VARCHAR" property="realPath"/>
+        <result column="file_format" jdbcType="VARCHAR" property="fileFormatId"/>
+        <result column="file_size" jdbcType="NUMERIC" property="fileSize"/>
+        <result column="file_ext" jdbcType="VARCHAR" property="fileExt"/>
+        <result column="memo" jdbcType="VARCHAR" property="memo"/>
+        <result column="usages" jdbcType="INTEGER" property="usages"/>
+        <result column="creator" jdbcType="VARCHAR" property="creator"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="ext1" jdbcType="VARCHAR" property="ext1"/>
+        <result column="ext2" jdbcType="VARCHAR" property="ext2"/>
+        <result column="ext3" jdbcType="VARCHAR" property="ext3"/>
+        <result column="is_success_compression" jdbcType="BOOLEAN" property="isSuccessCompression"/>
+
+
+    </resultMap>
+
+    <select id="findJoinDatumInfoById" resultMap="BaseResultMap">
+        SELECT * FROM tbl_datum where PKID = #{datumId}
+    </select>
+
+
+    <select id="findDatumMapByIdList" resultType="com.deskmedia.business.meeting.entity.Datum">
+        select * from tbl_datum where pkid in
+        <foreach collection="datumIdList" item="datumId" open="(" separator="," close=")" index="index">
+            <if test="(index % 999) == 998">
+                NULL ) Union all  select *
+                FROM tbl_datum
+                WHERE pkid IN (
+            </if>
+            #{datumId}
+        </foreach>
+        order by createTime asc
+    </select>
+    <select id="findDatumByIds" resultType="com.deskmedia.business.meeting.entity.Datum">
+        select * from tbl_datum where PKID in
+        <foreach item="item" index="index" collection="datumIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+
+    </select>
+
+</mapper>

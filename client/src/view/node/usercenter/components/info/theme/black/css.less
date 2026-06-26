@@ -1,0 +1,121 @@
+.black {
+    #userDetail {
+        &>div {
+            &.userDetailInfo {
+                &>div.userDetailInfoMain {
+
+                    &::after {
+                        background-color: #fff;
+                        opacity: 0.1;
+                    }
+
+                    div.userDetailInfoMainImg {
+                        border: 1px #fff solid;
+                    }
+
+                    div.userDetailInfoMainMain {
+
+                        .userDetailInfoMainItem {
+                            li {
+                                opacity: 0.7;
+
+                                &::after {
+                                    background: #fff;
+                                }
+                            }
+                        }
+                    }
+
+                    div.userDetailInfoMainBtn {
+
+                        li {
+
+                            &::before {
+                                background-image: url("./images/exit.png");
+                            }
+                        }
+                    }
+                }
+            }
+
+            &.userDetailData {
+
+                &>label {
+                    color: #fff;
+
+                    &::before {
+                        background-image: url("./images/data.png");
+                    }
+                }
+
+                ul {
+
+                    li {
+                        background: fade(#fff,5%);
+
+                        &>i {
+                            background-image: url("./images/iconbg.png");
+                        }
+
+                        &.dayMeeting>i::before {
+                            background-image: url("./images/iconmeeting.png");
+                        }
+
+                        &.monthMeeting>i::before {
+                            background-image: url("./images/icontask.png");
+                        }
+
+                        &.taskData>i::before {
+                            background-image: url("./images/iconsign.png");
+                        }
+
+                        &.approveData>i::before {
+                            background-image: url("./images/iconfiles.png");
+                        }
+
+                        &>div {
+                            div:last-child {
+                                opacity: 0.7;
+                            }
+                        }
+                    }
+                }
+            }
+
+            &.userDetailMeeting {
+
+                .userDetailMeetingTitle {
+
+                    &>label {
+                        color: #fff;
+
+                        &::before {
+                            background-image: url("./images/chart.png");
+                        }
+                    }
+
+                    // span {
+
+                    //     &::after {
+                    //         background-image: url("./images/change.png");
+                    //     }
+                    //     &::before {
+                    //         background-image: url("./images/change.png");
+                    //     }
+                    // }
+
+                    .userYearLeft{
+                        background-image: url("./images/change.png");
+                    }
+                    .userYearRight{
+                        background-image: url("./images/change.png");
+                    }
+                }
+
+                #userDetailMeetingChart {
+                    background-color: fade(#000,5%);
+                }
+            }
+        }
+    }
+}

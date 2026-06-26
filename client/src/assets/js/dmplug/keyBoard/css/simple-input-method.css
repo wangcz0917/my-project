@@ -1,0 +1,261 @@
+﻿input {
+    outline-style: none;
+    user-select: none;
+
+}
+.softKeyBoard .simple-input-method {
+    text-align: left;
+    width: 100%;
+    background: #fff;
+    font-family: 'Arial';
+    color: #0364CD;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    color: rgba(78, 86, 115, 1);
+    padding: 0 !important;
+    margin-top: -0.625em;
+}
+.softKeyBoard .simple-input-method .pinyin {
+    padding: 0 2em;
+    margin-right: 0;
+    width: 100%;
+    text-align: left;
+    border-bottom: solid 1px #fff;
+    border-radius: 0;
+    font-weight: bold;
+    line-height: 1.8em !important;
+    height: 1.8em !important;
+}
+.softKeyBoard .simple-input-method .pinyin:active{
+    background: #fff !important;
+}
+.softKeyBoard .simple-input-method .result {
+    text-align: left;
+    margin-right: 0;
+    border-radius: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: none !important;
+    border-bottom: 1px solid #ccc;
+}
+.softKeyBoard .simple-input-method .result:active{
+    background: #fff !important;
+}
+.softKeyBoard .simple-input-method .result ol {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    width: calc(100% - 5em);
+}
+.softKeyBoard .simple-input-method .result ol:after {
+    content: '';
+    display: block;
+    clear: left;
+}
+.softKeyBoard .simple-input-method .result ol li {
+    float: left;
+    margin-left: 30px;
+    cursor: pointer;
+}
+.softKeyBoard .simple-input-method .result ol li:first-child {
+    color: red;
+}
+.softKeyBoard .simple-input-method .page-up-down {
+    display: flex;
+    font-size: 1em;
+    color: rgba(78, 86, 115, 1);
+    border-radius: 1px;
+}
+.softKeyBoard .simple-input-method .page-up-down .page-down, .softKeyBoard .simple-input-method .page-up-down .page-up{
+    display: inline-block;
+    width: 2.5em;
+    text-align: center;
+}
+.softKeyBoard .simple-input-method .page-up-down .page-down:active, .softKeyBoard .simple-input-method .page-up-down .page-up:active{
+    background: #fff !important;
+}
+.softKeyBoard .simple-input-method .page-up-down span {
+    cursor: pointer;
+}
+.softKeyBoard .simple-input-method .page-up-down span.disable {
+    opacity: .3;
+}
+
+
+.softKeyBoard{
+    position: fixed;
+    display: none;
+    color: rgba(78, 86, 115, 1);
+    user-select: none;
+    /* font-size: 16px; */
+    font-size: 0.8rem;
+    background: #E9EAEE;
+    box-shadow: 0px 0px 4px 0px #8F9299;
+    border-radius: 0.75em;
+    opacity: 1;
+    border: 1px solid #FFFFFF;
+    z-index: 299999;
+}
+.softKeyBoard .move{
+    border-radius: 0.75em 0.75em 0 0;
+    position: relative;
+    /* background: #FFFFFF; */
+    height: 2em;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+}
+.softKeyBoard .move .logo{
+    display: inline-block;
+    background: url('../images/keyBoard-logo.png') no-repeat;
+    background-size: 100% 100%;
+    height: 0.6em;
+    width: 5.2em;
+    margin-left: 1em;
+}
+
+.hideLogo .softKeyBoard .move .logo{
+    background: none !important;
+}
+
+.softKeyBoard .footerLogo .logo{
+    display: inline-block;
+    background: url('../images/keyBoard-logo.png') no-repeat;
+    background-size: 100% 100%;
+    height: 0.6em;
+    width: 5.2em;
+}
+
+.hideLogo .softKeyBoard .footerLogo .logo{
+    background: none !important;
+}
+
+.softKeyBoard .move .btn{
+    height: 100%;
+    width: 2.2em;
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, 0%);
+}
+.softKeyBoard>div>div{
+    display: flex;
+    justify-content: center;
+    padding-left: 0.5em;
+    margin-bottom: 0.5em;
+}
+.softKeyBoard>div>div>div{
+    text-align: center;
+    line-height: 2.5em;
+    height: 2.5em;
+    width: 3.2em;
+    background: #FFFFFF;
+    box-shadow: 0px 2px 0px 0px #AAB0C5;
+    border-radius: 0.75em;
+    margin-right: 0.5em;
+    position: relative;
+}
+.softKeyBoard>div>div>div.del{
+    background: url('../images/keyBoard-del.png') no-repeat rgba(203, 206, 213, 1);
+    background-position: center;
+    background-size: 40%;
+}
+.softKeyBoard>div>div>div.double.del{
+    background-size: 28%;
+}
+.softKeyBoard>div>div>div::after{
+    position: absolute;
+    content: '';
+    height: 0.25em;
+    width: 1.5em;
+    background: url('../images/keyBoard-btnDown.png') no-repeat;
+    background-size: 100% 100%;
+    bottom: 0;
+    left: calc(50% - 0.75em);
+}
+.softKeyBoard>div>div>div::before{
+    position: absolute;
+    content: '';
+    height: 0.25em;
+    width: 1.5em;
+    background: url('../images/keyBoard-btnUp.png') no-repeat;
+    background-size: 100% 100%;
+    top: 0;
+    left: calc(50% - 0.75em);
+}
+.softKeyBoard>div>div>div:active{
+    background: rgba(170, 176, 197, 1);
+}
+.softKeyBoard>div>div>div.del:active{
+    background: url('../images/keyBoard-del.png') no-repeat rgba(170, 176, 197, 1);
+    background-position: center;
+    background-size: 28%;
+}
+.softKeyBoard>div>div>div.Chinese.change{
+    background: url('../images/keyBoard-small.png') no-repeat rgba(203, 206, 213, 1);
+    background-position: center;
+    background-size: 28%;
+}
+.softKeyBoard>div>div>div.English.change{
+    background: url('../images/keyBoard-nullity.png') no-repeat rgba(170, 176, 197, 1);
+    background-position: center;
+    background-size: 28%;
+}
+.softKeyBoard>div>div>div.EnglishBig.change{
+    background: url('../images/keyBoard-big.png') no-repeat rgba(170, 176, 197, 1);
+    background-position: center;
+    background-size: 28%;
+}
+.softKeyBoard .move .btn::before{
+    display: none;
+}
+.softKeyBoard .move .btn::after{
+    content: '';
+    background: #1A73E9;
+    border-radius: 208px 208px 208px 208px;
+    height: 0.25em;
+    width: 100%;
+    top: calc(50% - 0.13em);
+    position: absolute;
+}
+.softKeyBoard .simple-input-method>div{
+    height: 2em !important;
+    line-height: 2em !important;
+}
+.softKeyBoard .simple-input-method>div::after,
+.softKeyBoard .simple-input-method>div::before,
+.softKeyBoard>div>div>div.enter::before,
+.softKeyBoard>div>div>div.enter::after{
+    display: none;
+}
+.softKeyBoard>div>div>div.double{
+    width: 5em;
+}
+.softKeyBoard>div>div>div.three{
+    width: 6em;
+}
+.softKeyBoard>div>div>div.eight{
+    width: 16em;
+}
+.softKeyBoard>div>div>div.six{
+    width: 15em;
+}
+.softKeyBoard>div>div>div.enter{
+    background: rgba(26, 115, 233, 1);
+    color: #FFFFFF;
+}
+.softKeyBoard>div>div>div.ability{
+    background: rgba(203, 206, 213, 1);
+}
+.softKeyBoard>div>div>div>span{
+    font-size: 0.6em;
+    opacity: 0.4;
+}
+.softKeyBoard>div>div>div.space{
+    background: url('../images/keyBoard-space.png') no-repeat #fff center;
+    background-size: 16%;
+}

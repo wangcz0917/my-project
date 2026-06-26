@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.tasktopic.mapper.TaskTopicDetailsMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.tasktopic.entity.TaskTopicDetails">
+        <id property="pkid" column="PKID" jdbcType="CHAR"/>
+        <result property="taskDetailsName" column="task_details_name" jdbcType="VARCHAR"/>
+        <result property="taskTopicId" column="task_topic_id" jdbcType="CHAR"/>
+        <result property="taskProgressContent" column="task_progress_content" jdbcType="VARCHAR"/>
+        <result property="taskDetailsContent" column="task_details_content" jdbcType="VARCHAR"/>
+        <result property="completeSchedule" column="complete_schedule" jdbcType="DOUBLE"/>
+        <result property="completeScheduleDescription" column="complete_schedule_description" jdbcType="VARCHAR"/>
+        <result property="taskMemo" column="task_memo" jdbcType="VARCHAR"/>
+        <result property="status" column="status" jdbcType="INTEGER"/>
+        <result property="executorUserId" column="executor_user_id" jdbcType="CHAR"/>
+        <result property="taskAbortTime" column="task_abort_time" jdbcType="TIMESTAMP"/>
+        <result property="fillUserId" column="fill_user_id" jdbcType="CHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="creator" column="creator" jdbcType="CHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="updater" column="updater" jdbcType="CHAR"/>
+        <result property="deleted" column="deleted" jdbcType="BOOLEAN"/>
+        <result property="ext1" column="ext1" jdbcType="VARCHAR"/>
+        <result property="ext2" column="ext2" jdbcType="VARCHAR"/>
+        <result property="ext3" column="ext3" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <delete id="delTasksByTaskTopicIds">
+        DELETE FROM tbl_task_topic_details
+        <where>
+            <if test="taskTopicIds != null and taskTopicIds.size()>0">
+                task_topic_id IN
+                <foreach item="item" index="index" collection="taskTopicIds" open="(" separator="," close=")">
+                    <if test="(index % 999) == 998">
+                        NULL ) OR task_topic_id IN (
+                    </if>
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </delete>
+    <delete id="delTasksByTaskIds">
+        DELETE FROM tbl_task_topic_details
+        <where>
+            <if test="taskIds != null and taskIds.size()>0">
+                PKID IN
+                <foreach item="item" index="index" collection="taskIds" open="(" separator="," close=")">
+                    <if test="(index % 999) == 998">
+                        NULL ) OR PKID IN (
+                    </if>
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </delete>
+    <select id="getTaskListByUserId" resultType="com.deskmedia.business.tasktopic.entity.TaskTopicDetails">
+        SELECT
+        *
+        FROM
+        tbl_task_topic_details
+        <where>
+            <if test="userId != null and userId != ''">
+                executor_user_id = #{userId}
+            </if>
+            <if test="taskDetailsName != null and taskDetailsName != ''">
+                and task_details_name like CONCAT('%',#{taskDetailsName},'%')
+            </if>
+        </where>
+        ORDER BY status DESC , task_abort_time ASC
+    </select>
+    <select id="getTaskInfoByTaskTopicId" resultType="com.deskmedia.business.tasktopic.entity.TaskTopicDetails"
+            parameterType="com.alibaba.fastjson.JSONObject">
+        SELECT
+        *
+        FROM
+        tbl_task_topic_details
+        <where>
+            task_topic_id = #{taskTopicId}
+            <if test="userId != null and userId!=''">
+                and executor_user_id = #{userId}
+            </if>
+        </where>
+        ORDER BY status DESC , task_abort_time ASC
+    </select>
+
+    <select id="getTaskInfoByTaskTopicIds" resultType="com.deskmedia.business.tasktopic.entity.TaskTopicDetails"
+            parameterType="com.alibaba.fastjson.JSONObject">
+        SELECT
+        *
+        FROM
+        tbl_task_topic_details
+        <where>
+            <if test="taskTopicIds != null and taskTopicIds.size()>0">
+                task_topic_id IN
+                <foreach item="item" index="index" collection="taskTopicIds" open="(" separator="," close=")">
+                    <if test="(index % 999) == 998">
+                        NULL ) OR task_topic_id IN (
+                    </if>
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY status DESC , task_abort_time ASC
+    </select>
+
+    <select id="getTasksByTaskTopicIds" resultType="com.deskmedia.business.tasktopic.entity.TaskTopicDetails">
+        SELECT
+        *
+        FROM
+        tbl_task_topic_details
+        <where>
+            <if test="taskTopicIds != null and taskTopicIds.size()>0">
+                task_topic_id IN
+                <foreach item="item" index="index" collection="taskTopicIds" open="(" separator="," close=")">
+                    <if test="(index % 999) == 998">
+                        NULL ) OR task_topic_id IN (
+                    </if>
+                    #{item}
+                </foreach>
+            </if>
+            <if test="taskDetailsName != null and taskDetailsName != ''">
+                and task_details_name like CONCAT('%',#{taskDetailsName},'%')
+            </if>
+        </where>
+        ORDER BY Status DESC , task_abort_time ASC
+    </select>
+    <select id="findTaskTopicDetailsListByCreator" resultType="com.deskmedia.business.tasktopic.entity.TaskTopicDetails">
+        SELECT *
+        FROM tbl_task_topic_details
+        where (creator = #{userId} or fill_user_id = #{userId})
+    </select>
+    <select id="findTaskListByCreator" resultType="com.deskmedia.business.tasktopic.entity.TaskTopicDetails">
+        SELECT *
+        FROM tbl_task_topic_details
+        where (executor_user_id = #{userId} or creator = #{userId})
+    </select>
+</mapper>

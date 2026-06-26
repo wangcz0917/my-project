@@ -1,0 +1,100 @@
+#videoPage {
+    .size(100%, 100%);
+    background: fade(#000, 90%);
+    .positionTL();
+    z-index: 12;
+    opacity: 0;
+    visibility: hidden;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .videoDiv {
+        .size(100%, 100%);
+
+        .videoDivItem {
+            .size(100%, 100%);
+
+            .videoDivItemT {
+                .size(100%, var(--topBarHeight));
+                line-height: var(--topBarHeight);
+                .positionTL();
+                opacity: 0.5;
+                z-index: 1;
+
+                span {
+                    .size(100%, var(--topBarHeight));
+                    line-height: var(--topBarHeight);
+                    color: #fff;
+                    font-size: var(--font-size-x28);
+                    background: none;
+                    .bgcolorS(fade(#000, 50%), fade(#000, 0%));
+                    .libr();
+                    display: inline-block;
+                    text-align: center;
+                }
+            }
+
+            .videoDivItemP {
+                .size(100%, 100%);
+
+                .video-js .vjs-control-bar {
+                    font-size: 0.8rem;
+                }
+
+                &>div {
+                    .size(100%, 100%);
+
+                    video {
+                        .size(100%, 100%);
+                    }
+                }
+            }
+        }
+    }
+
+    .videoBtn {
+        width: 2.2rem;
+        height: 2.2rem;
+        position: absolute;
+        top: calc(var(--topBarHeight) / 2 - 2.2rem / 2);
+        right: 1rem;
+        z-index: 2;
+        border-radius: 50%;
+        .box();
+        .boxVCenter();
+        .boxCenter();
+        // background: fade(#00257A, 30%);
+
+        i {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: block;
+            background: url("../images/close.png") no-repeat center;
+            background-size: contain !important;
+        }
+    }
+
+    .video-js .vjs-current-time,
+    .vjs-no-flex .vjs-current-time {
+        display: block;
+    }
+
+    .video-js .vjs-remaining-time span[aria-hidden] {
+        display: none;
+    }
+}
+
+.artblue {
+    .videoBtn {
+        background: fade(#00257A, 40%);
+    }
+}
+
+.red {
+    .videoBtn {
+        background: fade(#C90000, 40%);
+    }
+}

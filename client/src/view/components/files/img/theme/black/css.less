@@ -1,0 +1,116 @@
+.black {
+    #imgPage {
+        background-color: #000;
+
+        .imgDiv {
+
+            .imgDivItem {
+
+                // .imgDivItemT {
+                //     opacity: 0.5;
+
+                //     span {
+                //         color: #fff;
+                //         background: none;
+                //         .bgcolorS(fade(#000,50%), fade(#000,0%));
+                //     }
+                // }
+            }
+            
+        }
+    }
+
+    .imgDivPos {
+
+        li,div {
+            background-color: fade(#666666,50%) !important;
+
+            &.active {
+                background-color: #15afff !important;
+                box-shadow: 0 0 0.5rem fade(#15adff, 50%);
+            }
+        }
+    }
+    
+    .boxLine {
+        .bgcolorH3(hsla(205, 100%, 13%, 0), hsla(205, 100%, 13%, 0.1), hsla(205, 100%, 13%, 0));
+    }
+    
+    .filePageBtnBRS {
+
+        &>div {
+            
+            &#zoom-in i {
+                background-image: url("./images/zoomjia.png");
+            }
+
+            &#zoom-out i {
+                background-image: url("./images/zoomjian.png");
+            }
+
+            &#home i {
+                background-image: url("./images/zoom2.png");
+            }
+
+            &#rotate-left i {
+                background-image: url("./images/rotate1.png");
+            }
+
+            &#rotate-right i {
+                background-image: url("./images/rotate2.png");
+            }
+            &.fPrevBtn {
+                i {
+                    background-image: url("./images/iconturn.png");
+                }
+
+                &.active i,
+                &:active i {
+                    background-image: url("./images/iconturn1.png");
+                }
+            }
+
+            &.fNextBtn {
+                i {
+                    background-image: url("./images/iconturn.png");
+                }
+
+                &.active i,
+                &:active i {
+                    background-image: url("./images/iconturn1.png");
+                }
+            }
+
+            &.fPenBtn {
+                i {
+                    background-image: url("./images/iconpen.png");
+                }
+
+                &.active i,
+                &:active i {
+                    background-image: url("./images/iconpen1.png");
+                }
+            }
+
+            &.fShareBtn {
+                i {
+                    background-image: url("./images/iconshare.png");
+                }
+
+                &.active i,
+                &:active i {
+                    background-image: url("./images/iconshare1.png");
+                }
+            }
+        }
+    }
+        
+    .imgCloseBtn {
+        background: fade(#191927, 60%);
+    
+        i {
+            background: url("./images/close.png") no-repeat center;
+        }
+    }
+}
+

@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.node.mapper.NodeMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.node.entity.Node">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="node_no" jdbcType="VARCHAR" property="nodeNo"/>
+        <result column="device_no" jdbcType="VARCHAR" property="deviceNo"/>
+        <result column="mac" jdbcType="VARCHAR" property="mac"/>
+        <result column="node_ip" jdbcType="VARCHAR" property="nodeIp"/>
+
+        <result column="node_type" jdbcType="INTEGER" property="nodeType"/>
+        <result column="node_status" jdbcType="INTEGER" property="nodeStatus"/>
+        <result column="mike_no" jdbcType="VARCHAR" property="mikeNo"/>
+
+        <result column="device_status" jdbcType="INTEGER" property="deviceStatus"/>
+        <result column="disconnect_link" jdbcType="INTEGER" property="disconnectLink"/>
+        <result column="last_operate_time" jdbcType="TIMESTAMP" property="lastOperateTime"/>
+        <result column="borrow_return_card_id" jdbcType="CHAR" property="borrowReturnCardId"/>
+        <result column="start_regularly" jdbcType="VARCHAR" property="startRegularly"/>
+        <result column="stop_regularly" jdbcType="VARCHAR" property="stopRegularly"/>
+
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="creator" property="creator" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="updater" property="updater" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="deleted" property="deleted" jdbcType="BOOLEAN" javaType="java.lang.Boolean"/>
+        <result column="Ext1" jdbcType="VARCHAR" property="ext1"/>
+        <result column="Ext2" jdbcType="VARCHAR" property="ext2"/>
+        <result column="Ext3" jdbcType="VARCHAR" property="ext3"/>
+
+        <!--非主表中的字段开始-->
+        <result column="roomNodeRelId" jdbcType="CHAR" property="roomNodeRelId"/>
+        <!--非主表中的字段结束-->
+
+    </resultMap>
+
+
+
+    <resultMap id="findNodeListByRoomNoAndTypeMap" type="com.deskmedia.business.node.entity.Node" extends="BaseResultMap">
+
+        <collection property="boardroomList" javaType="ArrayList" ofType="com.deskmedia.business.room.entity.Boardroom">
+            <id column="br_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="br_room_no" jdbcType="VARCHAR" property="roomNo"/>
+            <result column="br_room_name" jdbcType="VARCHAR" property="roomName"/>
+            <result column="br_sort" jdbcType="INTEGER" property="sort"/>
+            <result column="br_area_id" jdbcType="CHAR" property="areaId"/>
+            <result column="br_address" jdbcType="VARCHAR" property="address"/>
+        </collection>
+    </resultMap>
+
+
+
+
+
+
+
+
+    <select id="findNodeByNodeNoAndRoomNoAndNodeTypes" resultMap="BaseResultMap">
+        SELECT
+            t1.*,t2.pkid as roomNodeRelId
+        FROM
+            tbl_node t1
+        left join tbl_room_node_rel t2 on t2.node_id = t1.PKID
+        WHERE t1.node_no = #{nodeNo} AND t2.room_no = #{roomNo}
+        AND t2.is_enable = 1
+        AND t1.node_type IN
+        <foreach collection="types" item="type" open="(" close=")" separator=",">
+            #{type}
+        </foreach>
+        LIMIT 1
+    </select>
+
+
+    <select id="findNodeByMeetingIdAndNodeTypes" resultMap="BaseResultMap">
+        SELECT
+        t1.*,
+        t2.pkid AS roomNodeRelId
+        FROM
+        tbl_node t1
+        LEFT JOIN tbl_room_node_rel t2 ON t2.node_id = t1.PKID
+        LEFT JOIN tbl_room_meeting rm ON rm.room_no = t2.room_no
+        WHERE
+        rm.meeting_id = #{meetingId}
+        AND t2.is_enable = 1
+        AND rm.is_primary = 1
+        AND t1.node_type IN
+        <foreach collection="types" item="type" open="(" close=")" separator=",">
+            #{type}
+        </foreach>
+        LIMIT 1
+    </select>
+
+    <resultMap id="findNodeByNodeMap" type="com.deskmedia.business.node.entity.Node" extends="BaseResultMap">
+
+        <result column="roomNodeRelId" jdbcType="CHAR" property="roomNodeRelId"/>
+        <result column="nodeIp" jdbcType="VARCHAR" property="nodeIp"/>
+        <result column="roomNo" jdbcType="VARCHAR" property="roomNo"/>
+    </resultMap>
+
+
+    <select id="findNodeByNode" resultMap="findNodeByNodeMap">
+        SELECT
+        t1.*,
+        t2.PKID as roomNodeRelId,
+        t1.node_ip as nodeIp,
+        t2.room_no as roomNo
+        FROM
+        tbl_node t1
+        LEFT JOIN tbl_room_node_rel t2 ON t1.PKID = t2.node_id
+        where 1=1
+        <if test="nodeNo != null and nodeNo!=''">
+            AND t1.node_no like concat('%',(#{nodeNo}),'%')
+            or
+            t1.mac like concat('%',(#{nodeNo}),'%')
+        </if>
+        group by t1.mac
+    </select>
+
+    <select id="findNodeMaxSort" resultType="java.lang.Integer">
+      SELECT IFNULL(max(Sort), 0) + 1 FROM tbl_room_node_rel WHERE room_no = #{roomNo}
+    </select>
+
+    <select id="findCountNode" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM tbl_node where node_type in (1,3)
+    </select>
+
+
+    <resultMap id="findNodeDetailInfoByMacMap" type="com.deskmedia.business.node.entity.Node" extends="BaseResultMap">
+
+
+        <association property="nodeDetail" javaType="com.deskmedia.business.node.entity.NodeDetail">
+            <result column="ele_node_id" jdbcType="CHAR" property="nodeId"/>
+            <result column="ele_VgaPort" jdbcType="INTEGER" property="vgaPort"/>
+            <result column="ele_VgaPort2" jdbcType="INTEGER" property="vgaPort2"/>
+            <result column="ele_Live" jdbcType="VARCHAR" property="live"/>
+            <result column="ele_SignalType" jdbcType="INTEGER" property="signalType"/>
+        </association>
+
+    </resultMap>
+
+
+    <select id="findNodeDetailInfoByMac" resultMap="findNodeDetailInfoByMacMap">
+        SELECT
+            nd.*,
+            ele.node_id AS ele_node_id,
+            ele.vga_port AS ele_VgaPort,
+            ele.vga_port2 AS ele_VgaPort2,
+            ele.live AS ele_Live,
+            ele.signal_type AS ele_SignalType
+        FROM
+            tbl_node nd
+            LEFT JOIN tbl_node_detail ele ON ele.node_id = nd.PKID
+        WHERE nd.mac = #{mac}
+
+    </select>
+
+    <delete id="deleteByNodeIds">
+    DELETE FROM tbl_node WHERE PKID IN
+    <foreach collection="nodeIds" item="nodeId" open="(" separator="," close=")">
+        #{nodeId}
+    </foreach>
+    </delete>
+
+
+
+
+
+    <select id="getByNotDelAndNodeMac" resultType="com.deskmedia.business.node.entity.Node">
+        SELECT * from tbl_node where mac = #{nodeMac}
+    </select>
+
+    <select id="getRoomNodeByNodeType" resultType="com.deskmedia.business.node.entity.Node">
+        SELECT
+            *
+        FROM
+            tbl_node
+        WHERE
+            node_type =  #{nodeType,jdbcType=INTEGER}
+    </select>
+    <update id="updateStateByMac" >
+        update tbl_node set  device_status = #{deviceStatus} where  mac = #{nodeMac}
+    </update>
+
+    <select id="getNodeIdByMac" resultType="java.lang.String">
+        SELECT
+            PKID
+        FROM
+            tbl_node
+        WHERE
+            mac = #{mac}
+    </select>
+    <!--  查询根据终端枚举类型数组查询终端集合数据  -->
+    <select id="findNodePageListByTypeEnumsAndNotNodeIds" resultType="com.deskmedia.business.node.entity.Node">
+        SELECT
+        t1.*,
+        t2.PKID as roomNodeRelId,
+        t1.node_ip as nodeIp,
+        t2.room_no as roomNo
+        FROM
+        tbl_node t1
+        LEFT JOIN tbl_room_node_rel t2 ON t1.PKID = t2.node_id
+        where 1=1
+        <if test="nodeTypes != null and nodeTypes.length > 0">
+            and t1.node_type in
+            <foreach item="item" index="index" collection="nodeTypes" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="nodeIds !=null and nodeIds.size > 0">
+            and t1.PKID not in
+            <foreach item="nodeId" index="index" collection="nodeIds" open="(" separator="," close=")">
+                #{nodeId}
+            </foreach>
+        </if>
+        <if test="searchVal != '' and searchVal !=null">
+            and (t1.node_no like CONCAT('%',#{searchVal},'%') or t1.mac like CONCAT('%',#{searchVal},'%'))
+        </if>
+        Group by t1.PKID
+    </select>
+
+
+    <select id="findNodeListByRoomNoAndType"  resultMap="findNodeListByRoomNoAndTypeMap">
+        SELECT
+        n.*,
+        br.PKID br_PKID,
+        br.room_no as br_room_no,
+        br.room_name as br_room_name,
+        br.sort as br_sort,
+        br.area_id as br_area_id,
+        br.address  as br_address
+        FROM
+        tbl_node n
+        LEFT JOIN tbl_room_node_rel rn on rn.node_id = n.PKID
+        LEFT JOIN tbl_boardroom br on br.room_no = rn.room_no
+        WHERE n.node_type = #{nodeType} and rn.is_enable = 1
+        <if test="roomNo != null and roomNo != ''">
+            and br.room_no = #{roomNo}
+        </if>
+    </select>
+    <select id="findNodeListByNodeIds" resultType="java.util.Map">
+        SELECT
+        t2.is_enable as isEnable,
+        t1.PKID as nodeId,
+        t2.PKID as nodeRelID,
+        t1.node_type as nodeType,
+        t1.Mac as mac,
+        t1.node_no as nodeNo
+        FROM
+        tbl_node t1
+        left join tbl_room_node_rel t2 on t2.node_id = t1.PKID
+        WHERE
+            1 = 1
+        <if test="nodeIds !=null and nodeIds.size > 0">
+            and t1.pkid in
+            <foreach collection="nodeIds" item="nodeId" open="(" separator="," close=")">
+                #{nodeId}
+            </foreach>
+        </if>
+        <if test="roomNo != null and roomNo != ''">
+            and t2.room_no = #{roomNo}
+        </if>
+        <if test="groupBy != null and groupBy == true">
+            group by t1.pkid
+        </if>
+    </select>
+
+    <select id="findNodePage" resultType="com.deskmedia.business.node.entity.Node">
+
+        select * from (
+
+        SELECT
+        nd.*,
+        IFNULL((SELECT 1 from tbl_tenant_node ttnd where ttnd.node_id = nd.PKID and ttnd.tenant_id = #{sqlCondition.tenantId} and ttnd.permit_status = 1 limit 1), 0) permitStatus
+        FROM
+        tbl_node nd
+
+        where 1=1
+
+
+        <if test="sqlCondition.search != null and sqlCondition.search != ''">
+            and (nd.mac  like CONCAT('%',#{sqlCondition.search},'%') or nd.node_ip  like CONCAT('%',#{sqlCondition.search},'%'))
+        </if>
+
+        <if test="sqlCondition.nodeTypes != null and sqlCondition.nodeTypes.size() > 0">
+            and nd.node_type in
+            <foreach collection="sqlCondition.nodeTypes" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+
+        <if test="sqlCondition.includeNodeIds != null and sqlCondition.includeNodeIds.size() > 0">
+            and nd.PKID in
+            <foreach collection="sqlCondition.includeNodeIds" item="nodeId" open="(" separator="," close=")">
+                #{nodeId}
+            </foreach>
+        </if>
+
+        <if test="sqlCondition.excludeNodeIds != null and sqlCondition.excludeNodeIds.size() > 0">
+            and nd.PKID not in
+            <foreach collection="sqlCondition.excludeNodeIds" item="nodeId" open="(" separator="," close=")">
+                #{nodeId}
+            </foreach>
+        </if>
+
+        ) as nd
+
+        order by nd.permitStatus asc, nd.create_time DESC
+    </select>
+    <select id="findByIds" resultType="com.deskmedia.business.node.entity.Node">
+        select * from tbl_node where PKID in
+        <foreach collection="nodeIds" item="nodeId" open="(" separator="," close=")">
+            #{nodeId}
+        </foreach>
+    </select>
+    <!--将指定身份卡ID的终端清除身份卡字段-->
+    <update id="updateNodeByBrEquCardID">
+        UPDATE tbl_node set borrow_return_card_id = null WHERE borrow_return_card_id in
+        <foreach item="cardID" index="index" collection="cardIDs" open="(" separator="," close=")">
+            #{cardID}
+        </foreach>
+    </update>
+    <!--修改指定终端的状态-->
+    <update id="updateNodeStatusByNodeIDs">
+        UPDATE tbl_node set node_status = #{status} WHERE PKID in
+        <foreach item="nodeID" index="index" collection="nodeIDs" open="(" separator="," close=")">
+            #{nodeID}
+        </foreach>
+    </update>
+</mapper>

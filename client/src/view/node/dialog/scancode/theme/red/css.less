@@ -1,0 +1,137 @@
+.red {
+    #apkCode {
+
+        &>div {
+            background-color: #fff;
+
+            &#apkCodeDiv {
+
+                &::before {
+                    background-color: fade(#000, 30%);
+                }
+
+                .apkCodeDivTop {
+                    background: #B00000;
+                }
+
+                .apkCodeDivMain {
+
+                    .apkCodeDivMainLeft {
+
+                        .apkCodeDivMainLeftTitle {
+                            color: #222;
+
+                            &::before {
+                                color: #C73333;
+                                background-color: fade(#C73333, 20%);
+                            }
+                        }
+
+                        .apkCodeDivMainLeftCode {
+
+                            img {
+                                background-color: fade(#C73333, 5%);
+                                border: 1px #C73333 solid;
+                            }
+                        }
+
+                        .apkCodeDivMainLeftTxt {
+                            color: #999;
+                        }
+
+                        .apkCodeDivMainLeftMore {
+                            color: #C73333;
+                        }
+                    }
+
+                    .apkCodeDivMainRight {
+
+                        .apkCodeDivMainRightTitle {
+                            color: #222;
+
+                            &::before {
+                                color: #C73333;
+                                background-color: #F4D6D6;
+                            }
+                        }
+
+                        .apkCodeDivMainRightList {
+                            border: 1px fade(#000, 10%) solid;
+
+                            li {
+
+                                span {
+                                    color: #333;
+                                }
+
+                                &.apkUpBtn {
+                                    i {
+                                        background: url("./images/up.png") no-repeat center;
+                                    }
+                                }
+
+                                &.apkDownBtn {
+                                    i {
+                                        background: url("./images/down.png") no-repeat center;
+                                    }
+                                }
+                            }
+                        }
+
+                        .apkCodeInfo {
+                            color: #999;
+                        }
+                    }
+                }
+            }
+
+            &#apkUseDiv {
+                .apkUseDivTop {
+                    background: #B00000;
+                }
+
+                .apkUseDivMain {
+                    .apkUseDivMainTop {
+
+                        &::after {
+                            border-bottom: 1px dashed #C73333;
+                        }
+
+                        li {
+
+                            i {
+                                color: #C73333;
+                                background-color: #F4D6D6;
+                                box-shadow: 0 0 0 0.5rem #fff;
+                            }
+
+                            span {
+                                font-size: var(--font-size-x20);
+                                color: #222;
+                            }
+                        }
+                    }
+
+                    .apkUseDivMainBottom {
+                        li {
+                            border: 1px fade(#000, 10%) solid;
+
+                            &.apkUseDivMainBottomTag1 {
+                                background: url("./images/tag1.png") no-repeat center;
+                            }
+
+                            &.apkUseDivMainBottomTag2 {
+                                background: url("./images/tag2.png") no-repeat center;
+                            }
+
+                            &.apkUseDivMainBottomCode {
+                                background-color: fade(#C73333, 5%);
+                                border: 1px #C73333 solid;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.MeetingDatumCatalogueMapper">
+
+    <update id="updateSort">
+        update tbl_meeting_datum_catalogue set sort = sort ${operator} 1 where topic_id = #{topicId} and parent_id = #{parentId} and sort <![CDATA[>=]]> #{startSort} and sort <![CDATA[<=]]> #{endSort}
+    </update>
+
+    <select id="findChildList" resultType="com.deskmedia.business.meeting.entity.MeetingDatumCatalogue">
+        SELECT mtdc1.*  FROM tbl_meeting_datum_catalogue mtdc1 WHERE mtdc1.path LIKE CONCAT( '%', #{catalogueId}, '%' )
+        <if test="topicId != null and topicId != ''">
+            and mtdc1.topic_id = #{topicId}
+        </if>
+    </select>
+
+    <select id="findListByParams" resultType="com.deskmedia.business.meeting.entity.MeetingDatumCatalogue">
+        SELECT mtdc.*  FROM tbl_meeting_datum_catalogue mtdc where 1=1
+
+        <if test="params.meetingId != null and params.meetingId != ''">
+            AND mtdc.meeting_id = #{params.meetingId}
+        </if>
+
+        <if test="params.topicId != null and params.topicId != ''">
+            AND mtdc.topic_id = #{params.topicId}
+        </if>
+
+        <if test="params.topicIds != null and params.topicIds.size() > 0">
+            AND mtdc.topic_id IN
+            <foreach item="item" index="index" collection="params.topicIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.parentId != null and params.parentId != ''">
+            AND mtdc.parent_id = #{params.parentId}
+        </if>
+
+        <if test="params.ids != null and params.ids.size() > 0">
+            AND mtdc.PKID IN
+            <foreach item="item" index="index" collection="params.ids" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        order by mtdc.sort asc
+
+    </select>
+
+    <select id="findListByMeetingDatumCatalogueDTO" resultType="com.deskmedia.business.meeting.entity.MeetingDatumCatalogue">
+        SELECT mtdc.*  FROM tbl_meeting_datum_catalogue mtdc where 1=1
+
+        <if test="params.meetingId != null and params.meetingId != ''">
+            AND mtdc.meeting_id = #{params.meetingId}
+        </if>
+
+        <if test="params.topicId != null and params.topicId != ''">
+            AND mtdc.topic_id = #{params.topicId}
+        </if>
+
+        <if test="params.topicIds != null and params.topicIds.size() > 0">
+            AND mtdc.topic_id IN
+            <foreach item="item" index="index" collection="params.topicIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.parentId != null and params.parentId != ''">
+            AND mtdc.parent_id = #{params.parentId}
+        </if>
+
+        <if test="params.ids != null and params.ids.size() > 0">
+            AND mtdc.PKID IN
+            <foreach item="item" index="index" collection="params.ids" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        order by mtdc.sort asc
+
+    </select>
+
+</mapper>

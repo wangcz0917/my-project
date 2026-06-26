@@ -1,0 +1,126 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#personalCenterBox {
+    width: 31%;
+    min-width: auto;
+    height: 19rem;
+    top: 21%;
+    left: 34.5%;
+
+    .formBoxMain {
+        padding: 0.5rem 1.85rem 1.5rem;
+
+        .personalInfo {
+            margin-bottom: 1rem;
+            text-align: center;
+
+            div {
+                label {
+                    width: 3rem;
+                    height: 3rem;
+                    // border: 2px solid #3390D3;
+                    border-radius: 50%;
+                    margin-left: auto;
+                    margin-right: auto;
+                    margin-bottom: 1rem;
+                    display: block;
+                    .contain();
+                }
+            }
+
+            span {
+                font-size: var(--font-size-x28);
+                color: #333;
+                font-weight: bold;
+            }
+        }
+
+        .personalAccount {
+            display: none;
+        }
+
+        .personalPassword {
+            width: 99%;
+            height: 2.15rem;
+            display: flex;
+            align-items: center;
+            border-radius: var(--box-radius);
+            overflow: hidden;
+            position: relative;
+
+            &>input {
+                width: 100%;
+                padding-right: 1rem;
+                border: none;
+                color: #333333;
+                font-size: 0.85rem;
+                height: 100%;
+
+                &::-webkit-input-placeholder {
+                    font-size: var(--font-size-x22);
+                    color: fade(#999, 50%);
+                }
+            }
+
+            &::before {
+                content: "";
+                display: inline-block;
+                width: 1.1rem;
+                height: 0.92rem;
+                margin-left: 0.62rem;
+                margin-right: 0.38rem;
+                background-size: 100% 100%;
+            }
+
+            &.error::after {
+                content: attr(data-tip);
+                display: block;
+                width: auto;
+                height: 1rem;
+                position: absolute;
+                right: 0.5rem;
+                top: 50%;
+                font-size: var(--font-size-x18);
+                transform: translateY(-50%);
+                color: red;
+                line-height: 1rem;
+            }
+        }
+
+        .formBoxMainTxt {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .formBoxMainBtn {
+
+            .yes {
+                width: 100% !important;
+                height: 2.46rem !important;
+                margin: 0;
+
+                &::before {
+                    content: none;
+                }
+            }
+        }
+    }
+
+}

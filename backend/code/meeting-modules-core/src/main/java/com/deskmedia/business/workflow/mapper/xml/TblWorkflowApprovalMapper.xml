@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.workflow.mapper.TblWorkflowApprovalMapper">
+
+    <!-- 插入一条审批记录 -->
+    <insert id="insertWorkflowApproval" parameterType="com.deskmedia.business.workflow.entity.TblWorkflowApproval">
+        INSERT INTO tbl_workflow_approval
+        (PKID, workflow_id, workflow_node_id, workflow_approval_status,workflow_approval_opinion, approval_user, create_time, creator, update_time, updater, deleted)
+        VALUES
+            (#{PKID}, #{workflowId}, #{workflowNodeId}, #{workflowApprovalStatus}, #{workflowApprovalOpinion}, #{approvalUser}, #{createTime}, #{creator}, #{updateTime}, #{updater}, #{deleted})
+    </insert>
+
+    <!-- 根据主键查询审批记录 -->
+    <select id="selectWorkflowApprovalById" resultType="com.deskmedia.business.workflow.entity.TblWorkflowApproval">
+        SELECT * FROM tbl_workflow_approval WHERE PKID = #{PKID}
+    </select>
+
+    <!-- 更新审批记录 -->
+    <update id="updateWorkflowApproval" parameterType="com.deskmedia.business.workflow.entity.TblWorkflowApproval">
+        UPDATE tbl_workflow_approval
+        SET workflow_id = #{workflowId}, workflow_node_id = #{workflowNodeId}, workflow_approval_status = #{workflowApprovalStatus}, workflow_approval_opinion = #{workflowApprovalOpinion},
+            approval_user = #{approvalUser}, create_time = #{createTime}, creator = #{creator}, update_time = #{updateTime},
+            updater = #{updater}, deleted = #{deleted}
+        WHERE PKID = #{PKID}
+    </update>
+
+    <!-- 根据主键删除审批记录 -->
+    <delete id="deleteWorkflowApprovalById">
+        DELETE FROM tbl_workflow_approval WHERE PKID = #{PKID}
+    </delete>
+
+    <select id="selectWorkflowApprovalByAll" resultType="com.deskmedia.business.workflow.dto.TblWorkflowApprovalDTO">
+        SELECT
+        twa.*,
+        COALESCE ( tm.meeting_name, tm2.meeting_name ) AS meetingName,
+        COALESCE ( tm.PKID, tm2.PKID ) AS meetingId,
+        tu.user_name AS creatorName,
+        twm.workflow_type AS workflowType,
+        twr.relation_id AS relationId,
+        COALESCE ( tm.meeting_name, ta.title, tmt.title, ttt.topic_name ) AS relationName
+        FROM
+        tbl_workflow_approval twa
+        LEFT JOIN tbl_workflow_relation twr ON twa.workflow_id = twr.workflow_id
+        LEFT JOIN tbl_meeting tm ON twr.relation_id = tm.PKID AND twr.relation_type = 0
+        LEFT JOIN tbl_meeting_topic tmt ON twr.relation_id = tmt.PKID AND twr.relation_type = 4
+        LEFT JOIN tbl_meeting tm2 ON tmt.meeting_id = tm2.PKID
+        LEFT JOIN tbl_assignment_relation tar ON tar.relation_id = tmt.PKID AND twr.relation_type = 2
+        LEFT JOIN tbl_assignment ta ON tar.assignment_id = ta.PKID
+        LEFT JOIN tbl_task_topic ttt ON twr.relation_id = ttt.PKID AND twr.relation_type = 5
+        LEFT JOIN tbl_user tu ON twa.creator = tu.PKID
+        LEFT JOIN tbl_workflow_manage twm ON twm.PKID = twa.workflow_id
+        <where>
+            <if test="workflowId != null and workflowId != ''">
+                AND twa.workflow_id = #{workflowId}
+            </if>
+            <if test="workflowNodeId != null and workflowNodeId != ''">
+                AND twa.workflow_node_id = #{workflowNodeId}
+            </if>
+            <if test="workflowApprovalStatus != null">
+                AND twa.workflow_approval_status = #{workflowApprovalStatus}
+            </if>
+            <if test="approvalUser != null and approvalUser != ''">
+                AND JSON_EXTRACT(twa.approval_user, '$.userID') = #{approvalUser}
+            </if>
+            and twa.deleted = 0
+        </where>
+        GROUP BY
+        twa.PKID
+    </select>
+
+    <select id="selectWorkflowApproval" resultType="com.deskmedia.business.workflow.dto.TblWorkflowApprovalDTO">
+        SELECT
+        twa.*,
+        tu.user_name AS creatorName,
+        twm.workflow_type AS workflowType,
+        twr.relation_id AS relationId,
+        twr.relation_type AS relationType
+        FROM
+        tbl_workflow_approval twa
+        LEFT JOIN tbl_workflow_relation twr ON twa.workflow_id = twr.workflow_id
+        LEFT JOIN tbl_workflow_manage twm ON twm.PKID = twa.workflow_id
+        LEFT JOIN tbl_user tu ON twa.creator = tu.PKID
+        <where>
+            <if test="workflowId != null and workflowId != ''">
+                AND twa.workflow_id = #{workflowId}
+            </if>
+            <if test="workflowNodeId != null and workflowNodeId != ''">
+                AND twa.workflow_node_id = #{workflowNodeId}
+            </if>
+            <if test="workflowApprovalStatus != null">
+                AND twa.workflow_approval_status = #{workflowApprovalStatus}
+            </if>
+            <if test="approvalUser != null and approvalUser != ''">
+                AND twa.approval_user LIKE concat('%',(#{approvalUser}),'%')
+            </if>
+            <if test="relationType != null">
+                AND twr.relation_type IN
+                <foreach item="item" index="index" collection="relationType" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        GROUP BY
+        twa.PKID
+        ORDER BY
+        twa.workflow_approval_status DESC, twa.create_time desc
+    </select>
+
+    <select id="selectWorkflowApprovalList" resultType="com.deskmedia.business.workflow.dto.TblWorkflowApprovalDTO">
+        SELECT
+        twa.*,
+        tu.user_name AS creatorName,
+        twm.workflow_type AS workflowType,
+        twr.relation_id AS relationId,
+        twr.relation_type AS relationType
+        FROM
+        tbl_workflow_approval twa
+        LEFT JOIN tbl_workflow_relation twr ON twa.workflow_id = twr.workflow_id
+        LEFT JOIN tbl_workflow_manage twm ON twm.PKID = twa.workflow_id
+        LEFT JOIN tbl_user tu ON twm.creator = tu.PKID
+        <where>
+            <if test="workflowId != null and workflowId != ''">
+                AND twa.workflow_id = #{workflowId}
+            </if>
+            <if test="workflowNodeId != null and workflowNodeId != ''">
+                AND twa.workflow_node_id = #{workflowNodeId}
+            </if>
+            <if test="workflowApprovalStatusList != null">
+                AND twa.workflow_approval_status IN
+                <foreach item="item" index="index" collection="workflowApprovalStatusList" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="approvalUser != null and approvalUser != ''">
+                AND twa.approval_user LIKE concat('%',(#{approvalUser}),'%')
+            </if>
+            <if test="relationType != null">
+                AND twr.relation_type IN
+                <foreach item="item" index="index" collection="relationType" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        GROUP BY
+        twa.PKID
+    </select>
+
+    <select id="countApproval" resultType="java.lang.Integer">
+        SELECT
+        COUNT(DISTINCT twa.PKID)
+        FROM
+        tbl_workflow_approval twa
+        LEFT JOIN tbl_workflow_relation twr ON twa.workflow_id = twr.workflow_id
+        <where>
+            <if test="workflowId != null and workflowId != ''">
+                AND twa.workflow_id = #{workflowId}
+            </if>
+            <if test="workflowNodeId != null and workflowNodeId != ''">
+                AND twa.workflow_node_id = #{workflowNodeId}
+            </if>
+            <if test="workflowApprovalStatus != null">
+                AND twa.workflow_approval_status = #{workflowApprovalStatus}
+            </if>
+            <if test="approvalUser != null and approvalUser != ''">
+                AND twa.approval_user = #{approvalUser}
+            </if>
+            <if test="relationType != null">
+                AND twr.relation_type = #{relationType}
+            </if>
+        </where>
+    </select>
+
+
+
+</mapper>

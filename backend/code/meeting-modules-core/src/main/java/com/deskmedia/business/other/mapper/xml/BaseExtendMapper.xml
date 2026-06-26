@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.other.mapper.BaseExtendMapper">
+    <select id="selectNextMaxSort" resultType="java.lang.Integer">
+        SELECT IFNULL(max(sort), 0) + 1 FROM ${tableName}
+    </select>
+
+    <select id="selectNextMaxSortLong" resultType="java.lang.Long">
+        SELECT IFNULL(max(Sort), 0) + 1 FROM ${tableName}
+    </select>
+
+    <update id="deleteByFieldValues">
+        update ${tableName} set deleted = 1, update_time = now() where ${fieldName} in
+        <foreach item="item" index="index" collection="fieldValues" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </update>
+
+    <delete id="deletePhysicalByFieldValues">
+        delete from ${tableName}  where ${fieldName} in
+        <foreach item="item" index="index" collection="fieldValues" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -1,0 +1,87 @@
+.black {
+    #voteDiv {
+        .itemLiTopL .topTag {
+            background: url("./images/tagt.png") no-repeat center;
+        }
+    }
+
+    .infoBoxDiv {
+        .itemMainFT {
+            &.itemNo::before {
+                background: url("./images/resulttag1.png") no-repeat center;
+            }
+
+            &.itemYes::before {
+                background: url("./images/resulttag.png") no-repeat center;
+            }
+        }
+
+        // 投票列表
+        ul {
+
+            &>label {
+                color: #cdcce0;
+            }
+
+            li {
+
+                &>div {
+
+                    &.itemT {
+
+                        .itemLen {
+
+                            i {
+                                background: #666;
+                            }
+                        }
+                    }
+                }
+
+                &:first-child .itemLen i {
+                    background: #1ca406 !important;
+                }
+
+                &:nth-child(2) .itemLen i {
+                    background: #ad2020 !important;
+                }
+
+                &:nth-child(3) .itemLen i {
+                    background: #c89701 !important;
+                }
+            }
+        }
+
+        .itemMainFB {
+            border-top: 1px fade(#fff,10%) solid;
+
+            .itemMainFBTxt {
+                &::before {
+                    background: url("./images/tagb.png") no-repeat center;
+                }
+
+                span {
+                    color: #00d2ff;
+                }
+            }
+
+            .itemMainFBBtn {
+                .votePushBtn i {
+                    background: url("./images/tagend.png") no-repeat center;
+                }
+
+                .voteEndBtn i {
+                    background: url("./images/tagend.png") no-repeat center;
+                }
+
+                .voteStartBtn i {
+                    background: url("./images/tagstart.png") no-repeat center;
+                }
+
+                .voteResetBtn i {
+                    background: url("./images/tagreset.png") no-repeat center;
+                }
+            }
+        }
+    }
+}

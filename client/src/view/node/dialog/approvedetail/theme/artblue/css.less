@@ -1,0 +1,96 @@
+.artblue {
+
+    #approveInfo {
+        color: #333;
+
+
+        .approveInfoTopMain {
+
+            .approveInfoTopMainImg {
+
+                &.meeting {
+                    background: url("./images/tmeeting.png") no-repeat center;
+                }
+
+                &.topic {
+                    background: url("./images/topics.png") no-repeat center;
+                }
+
+                &.task {
+                    background: url("./images/ttask.png") no-repeat center;
+                }
+            }
+
+            .approveInfoMainTxt {
+
+                .approveInfoMainTxtTitle {
+                    color: #222;
+                }
+
+                .approveInfoMainTxtmore {
+
+                    span {
+                        color: #999;
+
+                        &::after {
+                            background-color: fade(#000, 10%);
+                        }
+
+                        &:last-child::after {
+                            display: none;
+                        }
+
+                        &.time::before {
+                            background: url("./images/icontime.png") no-repeat center;
+                        }
+
+                        &.user::before {
+                            background: url("./images/iconuser.png") no-repeat center;
+                        }
+                    }
+                }
+            }
+        }
+
+        .approveInfoList {
+            background-color: fade(#000, 4%);
+
+            label {
+                color: #999;
+            }
+
+            li {
+                &::after {
+                    background-color: fade(#000, 5%);
+                }
+
+                &>span {
+                    color: #333;
+
+                    i {
+                        color: #2A86F0;
+                    }
+                }
+
+                &:last-child::after {
+                    background-color: transparent;
+                }
+            }
+        }
+
+        .approveInfoEnd {
+
+            &>div {
+
+                label {
+
+                    textarea {
+                        &::placeholder {
+                            color: fade(#999, 50%);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

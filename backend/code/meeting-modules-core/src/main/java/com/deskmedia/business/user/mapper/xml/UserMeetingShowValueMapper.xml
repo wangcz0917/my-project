@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.UserMeetingShowValueMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.user.entity.UserMeetingShowValue">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="meeting_user_id" jdbcType="CHAR" property="meetingUserId"/>
+        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>
+        <result column="template_id" jdbcType="CHAR" property="templateId"/>
+        <result column="template_detail_id" jdbcType="CHAR" property="templateDetailId"/>
+        <result column="value" jdbcType="VARCHAR" property="value"/>
+
+    </resultMap>
+
+    <delete id="delAll" parameterType="java.util.Map">
+        delete from tbl_user_meeting_show_value WHERE meeting_id IN
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+    </delete>
+
+    <delete id="delUserIdAll" parameterType="java.util.Map">
+        delete from tbl_user_meeting_show_value WHERE meeting_user_id IN
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+    </delete>
+</mapper>

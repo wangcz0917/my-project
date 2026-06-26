@@ -1,0 +1,105 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+
+#userSelectBox {
+    width: 55%;
+    height: 74%;
+    top: 13%;
+    left: 22.5%;
+
+    #userSelect {
+        height: 100% !important;
+        margin: 0 1.5rem;
+
+        .userDiv {
+            width: calc(100% / 6 - 0.5rem);
+            float: left;
+            position: relative;
+            // background: #2f2e40;
+            // box-shadow: 0px 0.1em 0.2em 0px fade(#000,40%), inset 0px 0 0 1px #41415e;
+            border-radius: var(--box-big-radius);
+            .box();
+            .boxV();
+            .boxCenter();
+            .boxVCenter();
+            margin: 0 0.25rem 0.5rem 0.25rem;
+            overflow: hidden;
+
+            &:active {
+                // background: #35335d;
+                // box-shadow: 0 0 0.5rem fade(#d6d6d6, 20%);
+            }
+
+            &>div {
+                text-align: center;
+
+                &.userImg {
+                    width: 40%;
+                    padding-top: 40%;
+                    margin: 1rem auto 0.5rem;
+                    // box-shadow: 0 0 0 2px fade(#fff,15%);
+                    border-radius: 50%;
+                    background-position: center bottom !important;
+                    .cover();
+                }
+
+                &.lName {
+                    width: 90%;
+                    font-size: var(--font-size-x24);
+                    .libr();
+                    margin: 0.2rem 0.2rem 0.3rem;
+                }
+
+                &.lGroup {
+                    width: 90%;
+                    font-size: var(--font-size-x18);
+                    .libr();
+                    margin: 0 0.2rem 0.5rem;
+                }
+            }
+        }
+
+        .bottonTip{
+            position: absolute;
+            bottom: 0.5rem;
+            color: #2a86f0;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            .bottonTipI{
+                width: 0.5rem;
+                height: 0.55rem;
+                margin-right: 0.1rem;
+                border:0.01rem solid #2a86f0;
+                .bottonTipI.active{
+                    background: #2a86f0;
+                }
+            }
+
+            &.active{
+                .bottonTipI{
+                    background: #2a86f0;
+                }
+             
+            }
+        }
+
+    }
+}

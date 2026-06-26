@@ -1,0 +1,109 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+/* 加载中小动画 */
+#loadTip {
+    .size(100%, 100%);
+    .positionTL();
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity @animteTimeSmall;
+
+    &::before {
+        content: "";
+        .size(100%, 100%);
+        .positionTL();
+        // background: fade(#000,25%);
+        z-index: -1;
+    }
+
+    &.noBg {
+        .size(0, 0);
+        .positionTL(50%, 50%);
+        transform: translate(-50%, -50%);
+
+        &::before {
+            .size(0, 0);
+        }
+    }
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+
+        .loadTipDivTag {
+            // animation: rotation 0.8s linear infinite;
+            background-size: 100% 100%;
+        }
+    }
+
+    .loadTipDiv {
+        .size(20rem, auto);
+        .positionTL(50%, 50%);
+        transform: translate(-50%, -50%);
+        border-radius: var(--box-small-radius);
+        // background   : fade(#0b0b21,90%);
+
+        .loadTipClose {
+            width: 1.5rem;
+            height: 1.5rem;
+            position: absolute;
+            right: 0.2rem;
+            top: 0.1rem;
+            background-size: 65% !important;
+        }
+
+        .loadTipDivTag {
+            .size(2rem, 2rem);
+            margin: 1.5rem auto 0;
+            // border-top   : 3px solid #fff;
+            // border-right : 3px solid transparent;
+            border-radius: 50%;
+        }
+
+        .loadTipDivT {
+            width: 100%;
+            line-height: 1.5;
+            margin: 1.5rem 0 0.8rem;
+            font-size: var(--font-size-x24);
+            // color         : #fff;
+            text-align: center;
+            overflow: hidden;
+        }
+    }
+
+    @-webkit-keyframes rotation {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @keyframes rotation {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+}

@@ -1,0 +1,142 @@
+// 加载主题样式
+.loadThemeLess() {
+  & when (@doorLoadThemeBlue =true) {
+    @import "../theme/artblue/css.less";
+  }
+
+  & when (@doorLoadThemeRed =true) {
+    @import "../theme/red/css.less";
+  }
+
+  & when (@doorLoadThemeBlack =true) {
+    @import "../theme/black/css.less";
+  }
+}
+
+.loadThemeLess();
+
+#waitscreenBox{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  .waitscreenBoxCon{
+    height: 56%;
+    width: 57.5%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 0.45rem 0.45rem 0.45rem 0.45rem;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+
+    .waitscreenBoxConT{
+      margin-bottom: 1.5rem;
+      position: relative;
+      .waitscreenBoxConTI{
+        background-repeat: no-repeat;
+        height: 4rem;
+        background-size: contain;
+        background-position: center;
+
+      }
+    
+
+      .father {
+        position: absolute;
+        right: 6%;
+        top: 20%;
+        transform: translate(-50%, -50%);
+        font-weight: 500;
+        font-size: 0.75rem;
+    
+      }
+      
+      .progress {
+        width: 2.1rem;
+        height: 2.1rem;
+        border-radius: 50%;
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .progress>div {
+      
+        position: absolute;
+        width: 1.6rem;
+        height: 1.6rem;
+        text-align: center;
+        line-height: 24px;
+        border-radius: 50%;
+        line-height: 1.6rem;
+      }
+    }
+    .waitscreenBoxConB{
+      background: rgba(42,134,240,0.05);
+      border-radius: 0.3rem 0.3rem 0.3rem 0.3rem;
+
+      padding: 1.05rem 1.8rem;
+      flex: 1;
+      .waitscreenBoxConBT{
+        font-weight: 500;
+        font-size: 1.8rem;
+
+        // padding-bottom: 1.05rem;
+        margin-bottom: 1.05rem;
+
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 5;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        word-break: break-all;
+      }
+      .waitscreenBoxConBB{
+   
+        padding-top: 1.05rem; 
+        
+        .waitscreenBoxConItem{
+          display: flex;
+          align-items: flex-start;
+          margin-bottom: 1rem;
+          .waitscreenBoxConItemI{
+            width: 1.05rem;
+            height: 1.05rem;
+            margin-right: 0.4rem;
+            margin-top: 0.3rem;
+            flex-shrink: 0;
+          }
+          .waitscreenBoxConItemH{
+            font-weight: 400;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+            opacity: 0.3;
+            margin-top: 0.3rem;
+            min-width: 12%;
+            text-align-last: justify;
+          }
+          .waitscreenBoxConItemHS{
+            opacity: 0.3;
+          }
+          .awaitscreenCBItemCIC,.waitscreenBoxConItemT{
+            font-weight: 400;
+            font-size: 1.05rem;
+            line-height: 1.5rem;
+            word-break: break-all;
+
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 5;
+            overflow: hidden;
+            -webkit-box-orient: vertical;
+          }
+        }
+        
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+.artblue {
+
+    .votingDivMain {
+
+        .itemTitle {
+            text-shadow: 0.15rem 0.3rem fade(#000, 15%);
+            color: white;
+        }
+
+        .itemItem {
+
+            dl {
+
+                &::after {
+                    background-color: fade(#fff, 20%);
+                }
+
+                dd {
+                    color: #2DD2FC;
+                }
+
+                dt {
+                    color: fade(#fff, 50%);
+                    border: 1px fade(#fff, 20%) solid;
+                }
+            }
+        }
+
+        .itemBottom {
+            background: fade(#000, 15%);
+
+            span {
+
+                &.itemBottomStatus {
+                    color: #2DD2FC;
+                    text-shadow: 0 0.1rem fade(#000, 5%);
+
+                    &::before,
+                    &::after {
+                        background: url("./images/tag.png") no-repeat center;
+                    }
+                }
+
+            }
+        }
+    }
+}

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.device.mapper.EquipmentMonitoringMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.device.entity.EquipmentMonitoring">
+
+        <id property="pkid" column="PKID" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="node_id" property="nodeId" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="user_id" property="userId" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="meeting_id" property="meetingId" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="situation_id" property="situationId" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="node_mac" property="nodeMac" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="status" property="status" jdbcType="INTEGER" javaType="java.lang.Integer"/>
+        <result column="network" property="network" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="wifi_ssid" property="wifiSsid" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="current_battery" property="currentBattery" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="serial_id" property="serialId" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="cpu_info" property="cpuInfo" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="total_memory" property="totalMemory" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="avail_memory" property="availMemory" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="total_space" property="totalSpace" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="available_space" property="availableSpace" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="display_metrics" property="displayMetrics" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="release_version" property="releaseVersion" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="time_stamp_string" property="timeStampString" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="language" property="language" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="fill_time" property="fillTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="last_operate_time" property="lastOperateTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="more_information" property="moreInformation" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="creator" property="creator" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="updater" property="updater" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="deleted" property="deleted" jdbcType="BOOLEAN" javaType="java.lang.Boolean"/>
+        <result column="ext1" property="ext1" jdbcType="LONGVARCHAR" javaType="java.lang.String"/>
+        <result column="ext2" property="ext2" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="ext3" property="ext3" jdbcType="VARCHAR" javaType="java.lang.String"/>
+
+        <association property="node" javaType="com.deskmedia.business.node.entity.Node">
+            <id column="n_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="n_NodeNo" jdbcType="VARCHAR" property="nodeNo"/>
+            <result column="n_deviceNo" jdbcType="VARCHAR" property="deviceNo"/>
+            <result column="n_nodeType" jdbcType="INTEGER" property="nodeType"/>
+            <result column="n_NodeStatus" jdbcType="INTEGER" property="nodeStatus"/>
+            <result column="n_NodeIp" jdbcType="VARCHAR" property="nodeIp"/>
+            <result column="n_RoomNo" jdbcType="VARCHAR" property="roomNo"/>
+        </association>
+    </resultMap>
+    <select id="findPageByParams" resultMap="BaseResultMap">
+        SELECT e.*,
+            n.pkid as n_PKID,
+            n.node_no as n_NodeNo,
+            n.device_no as n_deviceNo,
+            n.node_type as n_nodeType,
+            n.node_status as n_NodeStatus,
+            n.node_ip as  n_NodeIp,
+            r.room_no as  n_RoomNo,
+            u.user_name as userName,
+            u.nickname as nickName,
+            s.situation_name as situationName
+        FROM tbl_equipment_monitoring  e
+        left join tbl_node n on e.node_id = n.pkid
+        left join tbl_mqtt_absituation s on s.pkid = e.situation_id
+        left join tbl_room_node_rel r on r.node_id = e.node_id
+        and r.is_enable = 1
+        left join tbl_user u on u.pkid = e.user_id
+        WHERE 1=1
+        <if test="params.nodeType != null and params.nodeType != ''">
+            AND n.node_type = #{params.nodeType}
+        </if>
+        <if test="params.nodeNo != null and params.nodeNo != ''">
+            AND n.node_no = #{params.nodeNo}
+        </if>
+        <if test="params.status != null and params.status != ''">
+            AND e.status = #{params.status}
+        </if>
+        <if test="params.roomNo != null and params.roomNo != ''">
+            AND r.room_no = #{params.roomNo}
+        </if>
+        group by e.pkid
+        <if test="params.sort != null and params.sort != ''">
+            order by e.${params.sort}
+        </if>
+        <if test="params.sort != null and params.sort != '' and params.rule == 'asc'">
+            asc
+        </if>
+        <if test="params.sort != null and params.sort != '' and params.rule != 'asc'">
+            desc
+        </if>
+        <if test="params.sort != null and params.sort != '' and params.sort2 != null and params.sort2 != ''">
+            ,e.last_operate_time desc
+        </if>
+    </select>
+    <update id="updateOfftimeEqui" parameterType="java.lang.Integer">
+        UPDATE tbl_equipment_monitoring set Status=0 WHERE Status=1 and TIMESTAMPDIFF(SECOND,last_operate_time,NOW())>
+        <if test="second>0">
+            ${second}
+        </if>
+        <if test="second == null">
+            120
+        </if>
+    </update>
+</mapper>

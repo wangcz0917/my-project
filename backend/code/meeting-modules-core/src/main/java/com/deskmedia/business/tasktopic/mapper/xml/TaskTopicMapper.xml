@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.tasktopic.mapper.TaskTopicMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.tasktopic.entity.TaskTopic">
+        <id property="pkid" column="PKID" jdbcType="CHAR"/>
+        <result property="topicName" column="topic_name" jdbcType="VARCHAR"/>
+        <result property="topicContent" column="topic_content" jdbcType="VARCHAR"/>
+        <result property="meetingType" column="meeting_type" jdbcType="INTEGER"/>
+        <result property="status" column="status" jdbcType="INTEGER"/>
+        <result property="originatorUserId" column="originator_user_id" jdbcType="CHAR"/>
+        <result property="fillUserId" column="fill_user_id" jdbcType="CHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="creator" column="creator" jdbcType="CHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="updater" column="updater" jdbcType="CHAR"/>
+        <result property="ext1" column="ext1" jdbcType="VARCHAR"/>
+        <result property="ext2" column="ext2" jdbcType="VARCHAR"/>
+        <result property="ext3" column="ext3" jdbcType="VARCHAR"/>
+        <result property="approvalRemarks" column="approval_remarks" jdbcType="VARCHAR"/>
+    </resultMap>
+
+
+    <delete id="delTaskTopicByTaskTopicIds">
+        DELETE FROM tbl_task_topic
+        <where>
+            <if test="taskTopicIds != null and taskTopicIds.size()>0">
+                PKID IN
+                <foreach item="item" index="index" collection="taskTopicIds" open="(" separator="," close=")">
+                    <if test="(index % 999) == 998">
+                        NULL ) OR PKID IN (
+                    </if>
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </delete>
+    <select id="getTaskTopicListByUserId" resultType="com.deskmedia.business.tasktopic.entity.TaskTopic" parameterType="com.alibaba.fastjson.JSONObject">
+        SELECT
+        tt.*
+        FROM
+        tbl_task_topic tt  LEFT JOIN tbl_task_topic_reporter ttr ON ttr.task_topic_id = tt.PKID
+        <where>
+            <if test="params.isAdmin != null and params.isAdmin != ''">
+                (tt.status != 1 or tt.creator = #{params.userId} or tt.originator_user_id = #{params.userId})
+            </if>
+            <if test="params.isAdmin == null or params.isAdmin == ''">
+                ((tt.creator = #{params.userId} or tt.originator_user_id = #{params.userId}) or (tt.status != 1 and ttr.user_id = #{params.userId} and tt.status != 2 and tt.status != 4))
+            </if>
+            <if test="params.topicName != null and params.topicName != ''">
+                and tt.topic_name like CONCAT('%',#{params.topicName},'%')
+            </if>
+            <if test="params.status != null and params.status != ''">
+                and tt.status = #{params.status}
+            </if>
+        </where>
+        ORDER BY tt.status ASC , tt.create_time DESC
+    </select>
+    <select id="getTaskTopicListByTaskTopicIds" resultType="com.deskmedia.business.tasktopic.entity.TaskTopic">
+        SELECT
+        *
+        FROM
+        tbl_task_topic
+        <where>
+            <if test="taskTopicIds != null and taskTopicIds.size()>0">
+                PKID IN
+                <foreach item="item" index="index" collection="taskTopicIds" open="(" separator="," close=")">
+                    <if test="(index % 999) == 998">
+                        NULL ) OR PKID IN (
+                    </if>
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+
+    <select id="queryTaskTopicByIds" resultType="com.deskmedia.business.tasktopic.entity.TaskTopic">
+        SELECT
+        *
+        FROM
+        tbl_task_topic
+        <where>
+            <if test="taskTopicIds != null and taskTopicIds.size()>0">
+                PKID IN
+                <foreach item="item" index="index" collection="taskTopicIds" open="(" separator="," close=")">
+                    <if test="(index % 999) == 998">
+                        NULL ) OR PKID IN (
+                    </if>
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+
+    <select id="getAdoptTaskTopicListUserId" resultType="com.deskmedia.business.tasktopic.entity.TaskTopic" parameterType="com.alibaba.fastjson.JSONObject">
+        SELECT
+        ttt.*
+        FROM
+        tbl_task_topic ttt
+        INNER JOIN tbl_task_topic_template_rel ttttr ON ttt.PKID = ttttr.task_topic_id
+        INNER JOIN tbl_meeting tm ON ttttr.template_id = tm.meeting_template_id
+        <where>
+        (ttt.Status = 3 or ttt.Status = 4)
+        <if test="params.topicName != null and params.topicName != ''">
+            and ttt.topic_name like CONCAT('%',#{params.topicName},'%')
+        </if>
+        <if test="params.meetingId != null and params.meetingId != ''">
+            and tm.PKID = #{params.meetingId}
+        </if>
+        </where>
+        GROUP BY ttt.PKID
+        ORDER BY ttt.Status ASC , ttt.create_time DESC
+    </select>
+    <select id="findTaskTopicListByCreator" resultType="com.deskmedia.business.tasktopic.entity.TaskTopic">
+        SELECT
+        *
+        FROM
+        tbl_task_topic
+        WHERE
+            (creator = #{userId} OR originator_user_id = #{userId} OR fill_user_id = #{userId})
+    </select>
+    <select id="getTaskTopicListByTaskTopicIdsAndStatus" resultType="com.deskmedia.business.tasktopic.entity.TaskTopic">
+        SELECT
+        *
+        FROM
+        tbl_task_topic tt LEFT JOIN tbl_task_topic_reporter ttr ON ttr.task_topic_id = tt.PKID
+        <where>
+            tt.status = #{status}
+            and ttr.user_id = #{currUserId}
+        </where>
+    </select>
+</mapper>

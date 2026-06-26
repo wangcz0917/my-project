@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.device.mapper.CommandTypeRelMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.device.entity.CommandTypeRel">
+        <id column="parent_id" property="parentId" />
+        <id column="child_id" property="childId" />
+        <result column="parent_action_id" property="parentActionId" />
+        <result column="child_action_id" property="childActionId" />
+    </resultMap>
+
+    <delete id="deleteByPid">
+        delete from tbl_command_type_rel
+        WHERE parent_id = #{id}
+    </delete>
+
+    <delete id="deleteByPidOrCid">
+        delete from tbl_command_type_rel
+        WHERE parent_id = #{id} or child_id = #{id}
+    </delete>
+</mapper>

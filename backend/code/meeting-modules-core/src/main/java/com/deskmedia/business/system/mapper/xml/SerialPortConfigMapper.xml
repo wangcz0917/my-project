@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.system.mapper.SerialPortConfigMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.system.entity.SerialPortConfig">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="no" jdbcType="VARCHAR" property="no"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+        <result column="uses" jdbcType="INTEGER" property="uses"/>
+        <result column="port" jdbcType="VARCHAR" property="port"/>
+        <result column="baudRate" jdbcType="INTEGER" property="baudRate"/>
+        <result column="encoding" jdbcType="INTEGER" property="encoding"/>
+        <result column="isDefault" jdbcType="INTEGER" property="isDefault"/>
+        <result column="isEnable" jdbcType="INTEGER" property="isEnable"/>
+        <result column="custom" jdbcType="VARCHAR" property="custom"/>
+        <result column="ext1" jdbcType="VARCHAR" property="ext1"/>
+
+    </resultMap>
+
+    <delete id="delAll" parameterType="java.util.Map">
+        delete from tbl_serial_port_config WHERE pkid IN
+
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+
+    </delete>
+
+    <select id="selectFuzzyName" resultType="com.deskmedia.business.system.entity.SerialPortConfig">
+        select * from tbl_serial_port_config
+        where 1=1
+        <if test="boardroom.sName != null and boardroom.sName != ''">
+            and (name LIKE concat('%',(#{boardroom.sName}),'%'))
+        </if>
+        order by is_default desc
+    </select>
+    <update id="modifySerialPortDefaultValue">
+     UPDATE tbl_serial_port_config set is_default = 0 where is_default=1
+    </update>
+</mapper>

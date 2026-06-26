@@ -1,0 +1,74 @@
+.artblue {
+
+    #mdmInfoBox {
+        #mdmInfoBoxMain {
+            .mdmInfoBoxMainTop {
+                div:first-child {
+                    background: url("./images/groupinfo.png") no-repeat center;
+                }
+
+                div:nth-child(2) {
+                    .groupTitle {
+                        color: #222;
+                    }
+
+                    .groupTxt {
+                        color: #999;
+                    }
+                }
+            }
+
+            .mdmInfoBoxMainList {
+                .mdmInfoBoxMainListHeader {
+                    color: #999;
+                    background-color: fade(#000, 4%);
+
+                    span {
+                        &:first-child {}
+
+                        &:nth-child(2) {}
+                    }
+                }
+
+                .mdmInfoBoxMainListBody {
+                    li {
+                        border-bottom: 1px fade(#000, 10%) solid;
+
+                        div:first-child {
+                            span {
+                                &.listTitle {
+                                    color: #333;
+                                }
+
+                                &.listTxt {
+                                    color: #999;
+                                }
+                            }
+                        }
+
+                        .listStatus {
+                            color: #999;
+
+                            &::before {
+                                background-color: fade(#999, 50%);
+                            }
+
+                            &.active {
+                                color: #333;
+
+                                &::before {
+                                    background-color: #4DFF2E;
+                                }
+                            }
+                        }
+                    }
+
+                    .null {
+                        opacity: 0.2;
+                        background: url("./images/null2.png") no-repeat center;
+                    }
+                }
+            }
+        }
+    }
+}

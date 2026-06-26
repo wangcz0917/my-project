@@ -1,0 +1,156 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+.formBoxDiv {
+    width: 55%;
+    height: 80%;
+    position: absolute;
+    top: 10%;
+    left: 22.5%;
+    z-index: -1;
+    border-radius: var(--box-radius);
+    box-shadow: var(--box-shadow);
+    .box();
+    .boxV();
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity @animteTimeSmall;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    div.formBoxTop {
+        width: auto;
+        height: var(--box-top-height);
+        line-height: var(--box-top-height);
+        .box();
+        .boxVCenter();
+        background: var(--box-top-bgcolor);
+
+        label {
+            .boxNum();
+            font-size: 0.8rem;
+            color: #fff;
+            display: block;
+            margin-left: 1rem;
+        }
+
+        .formBoxClose {
+            .formBoxClose("../../../../assets/")
+        }
+    }
+
+    &>div.formBoxMain {
+        .box();
+        .boxV();
+        .boxNum();
+        overflow: hidden;
+        padding: 1.5rem 0;
+
+        div.formBoxMainTxt {
+            .boxNum();
+            // color: #5a5a5a;
+            overflow: hidden;
+            overflow-y: auto;
+        }
+
+        div.formBoxMainBtn {
+            .box();
+            .boxVCenter();
+            .boxCenter();
+
+            li {
+                .size(7rem, 2.4rem);
+                min-height: 2.4rem;
+                text-align: center;
+                font-size: var(--font-size-x24);
+                border-radius: var(--box-radius);
+                margin: 1rem 0.5rem 0;
+                color: #fff;
+                .box();
+                .boxVCenter();
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                &::before {
+                    content: "";
+                    width: 1rem;
+                    height: 1rem;
+                    margin-right: 0.5rem;
+                    display: block;
+                    .contain();
+                }
+
+                &:active {
+                    transform: translateY(2px);
+                }
+
+                &.close {
+                    background: var(--btn-cancel-bgcolor);
+
+                    &::before {
+                        // background: url("../images/exit.png") no-repeat center;
+                    }
+                }
+
+                &.submit {
+                    background: var(--btn-default-bgcolor);
+
+                    &::before {
+                        // background: url("../images/submit.png") no-repeat center;
+                    }
+                }
+
+                &.del {
+                    background: var(--btn-warning-bgcolor);
+
+                    &::before {
+                        // background: url("../images/del.png") no-repeat center;
+                    }
+                }
+
+                &.no {
+                    background: var(--btn-warning-bgcolor);
+
+                    &::before {
+                        // background: url("../images/exit.png") no-repeat center;
+                    }
+                }
+
+                &.yes {
+                    background: var(--btn-default-bgcolor);
+
+                    &::before {
+                        // background: url("../images/submit.png") no-repeat center;
+                    }
+                }
+
+                &.edit {
+                    background: var(--btn-edit-bgcolor);
+
+                    &::before {
+                        // background: url("../images/edit.png") no-repeat center;
+                    }
+                }
+            }
+        }
+    }
+}

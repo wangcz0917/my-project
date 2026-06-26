@@ -1,0 +1,52 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#switchMeeting {
+    transform: translateY(1rem);
+    opacity: 0;
+    transition-duration: 0ms;
+
+    // 显示动画
+    &.active {
+        transform: translateY(0rem);
+        opacity: 1;
+        transition-duration: @animteTime;
+    }
+
+    .itemLi {
+        .itemLiMainF {
+
+            .itemLiMainFTxt {
+                padding: @paddingLen @paddingLen*3;
+                min-height: 3rem;
+
+                span {
+                    display: inline-block;
+                }
+            }
+
+            .itemMainFB {
+
+                .itemMainFBTxt {
+                    margin-left: @paddingLen *1.5;
+                }
+
+                .itemMainFBtn {}
+            }
+        }
+    }
+}

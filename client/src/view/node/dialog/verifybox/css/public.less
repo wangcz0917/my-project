@@ -1,0 +1,113 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#verifyBoxBg {
+    .size(100%, 100%);
+    background: fade(#333333, 40%);
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    z-index: -1;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+        // z-index: 50;
+    }
+
+    .verifyBoxBgCon {
+        .size(41rem, 29.81rem);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        .verifyBoxBgConT {
+            width: 100%;
+            height: var(--box-top-height);
+            line-height: var(--box-top-height);
+            border-radius: var(--box-radius) var(--box-radius) 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--box-top-bgcolor);
+
+            .verifyBoxBgConTL {
+                padding-left: 0.74rem;
+                display: flex;
+                align-items: center;
+
+                .verifyBoxBgConTLI {
+                    .size(0.96rem, 0.96rem);
+                    margin-right: 0.41rem;
+
+                }
+
+                .verifyBoxBgConTLT {
+                    font-size: 0.81rem;
+                    font-weight: 400;
+                    color: #FFFFFF;
+                }
+            }
+
+            .verifyBoxBgConTR {
+                .formBoxClose("../../../../../assets/");
+            }
+        }
+
+        .verifyBoxBgConB {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 0 0 var(--box-radius) var(--box-radius);
+
+            .verifyBoxBgConBT {
+                font-size: 1.11rem;
+                font-weight: 400;
+                margin: 1.26rem 0 1.3rem 0;
+            }
+
+            .verifyBoxBgConBI {
+                .size(26.67rem, 19.63rem);
+                margin-bottom: 1.48rem;
+            }
+
+            .verifyBoxBgConBB {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 1.48rem;
+
+                .verifyBoxBgConBBI {
+                    .size(1.48rem, 1.48rem);
+                    margin-right: 0.59rem;
+                }
+
+                .verifyBoxBgConBBT {
+                    font-size: 0.89rem;
+                    font-weight: 500;
+                    color: #666666;
+                }
+            }
+
+        }
+    }
+}

@@ -1,0 +1,462 @@
+// 加载主题样式
+.loadThemeLess() {
+  & when (@doorLoadThemeBlue =true) {
+    @import "../theme/artblue/css.less";
+  }
+
+  & when (@doorLoadThemeRed =true) {
+    @import "../theme/red/css.less";
+  }
+
+  & when (@doorLoadThemeBlack =true) {
+    @import "../theme/black/css.less";
+  }
+}
+
+.loadThemeLess();
+
+#personalCenter {
+  padding: 0rem 3.48rem 3.35rem 3.48rem;
+
+  .userInfoBox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    // color: #fff;
+    height: 12.04rem;
+    padding: 2.09rem 0;
+    box-sizing: border-box;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0.09rem;
+      width: 100%;
+      height: 0.09rem;
+      // background: fade(#000,40%);
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 0.09rem;
+      // background: fade(#fff,40%);
+      opacity: 0.3;
+    }
+
+    .userInfo {
+      display: flex;
+      align-items: center;
+      height: 100%;
+
+      .userPicture {
+        margin-right: 1.83rem;
+        // .background("@{imgurlNew}/userPicture.png");
+        background-size: 100% 100%;
+        width: 5.91rem;
+        height: 5.91rem;
+        border-radius: 50%;
+      }
+
+      .userInfoNameBox {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+
+
+        .userInfoName {
+          font-size: 2.78rem;
+        }
+
+
+        .userInfoCompany {
+          // background: fade(#000,50%);
+          border-radius: 2.96rem;
+          padding: 0rem 1.22rem 0rem 1.22rem;
+          font-size: 1.04rem;
+          opacity: 0.5;
+          align-self: flex-start;
+          display: flex;
+          align-items: center;
+          height: 2.2rem;
+          margin-top: 1.2rem;
+
+          // .company,.position{
+          //   opacity: 0.5;
+          // }
+
+          .companyLine {
+            display: inline-block;
+            width: 0.09rem;
+            height: 1.05rem;
+            // background: #FFFFFF;
+            opacity: 0.2;
+            margin: 0 0.6rem;
+            vertical-align: middle;
+          }
+
+          .company,.position{
+            max-width: 10rem;
+            overflow: hidden;
+            text-overflow:ellipsis;
+            white-space: nowrap;
+          }
+        }
+      }
+    }
+
+    .userInfoExit {
+      display: flex;
+      align-items: center;
+
+      span {
+        // color: #fff;
+        opacity: 0.7;
+        font-size: 1.39rem;
+
+      }
+
+      .exitBtnBg {
+        // .background("@{imgurlNew}/exitBtnBg.png");
+        background-size: 100% 100%;
+        width: 1.37rem;
+        height: 1.37rem;
+        margin-left: 0.35rem;
+      }
+    }
+  }
+
+  .userMeeting {
+    padding-top: 2.09rem;
+    display: flex;
+    flex-direction: column;
+    height: 27.5rem;
+
+    .userMeetingDateBox {
+      display: flex;
+      justify-content: space-between;
+      // color: #fff;
+      margin-bottom: 1.65rem;
+
+      &>div {
+        display: flex;
+        align-items: center;
+      }
+
+      .userReservationDateIcon {
+        width: 1.39rem;
+        height: 1.39rem;
+        margin-right: 0.78rem;
+        // .background("@{imgurlNew}/reservationDateIcon.png");
+        background-size: 100%;
+      }
+
+      .userMeetingDate {
+        margin-right: 0.87rem;
+      }
+
+      .userSwitch {
+        width: 5.22rem;
+        height: 2.61rem;
+        border-radius: 0.52rem;
+        // border: 0.04rem solid fade(#fff,20%);
+        margin-left: 1.39rem;
+      }
+
+      .userSwitchBox {
+        width: 5.22rem;
+        height: 2.61rem;
+        // border: 0.06rem solid fade(#fff,20%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 0.87rem;
+        border-radius: 0.52rem;
+        margin-left: 1.39rem;
+
+        .userSwitchRingth,
+        .userSwitchLeft {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          height: 100%;
+
+          .userArrow {
+            width: 0.7rem;
+            height: 0.7rem;
+            // .background("@{imgurlNew}/arrow.png");
+            background-size: 100%;
+          }
+        }
+
+        .userSwitchLeftActive {
+          opacity: 0.3;
+        }
+
+        .userSwitchRingthActive {
+          opacity: 0.3;
+        }
+
+        .userSwitchLeftLine,
+        .userSwitchRingthLine {
+          width: 2px;
+          height: 1.13rem;
+          // background: #464646;
+          opacity: 0.5;
+          vertical-align: middle;
+        }
+
+        .userSwitchRingthLine {
+          // background: #8F8F8F;
+          opacity: 0.5;
+        }
+
+        .userSwitchRingth {
+          transform: rotate(180deg);
+        }
+      }
+
+      .userToday {
+        font-size: 1.22rem;
+        // color: #898989;
+      }
+
+
+      .todayReservation {
+        // color: #fff;
+
+        .todayReservationText {
+          opacity: 0.5;
+        }
+      }
+    }
+
+    .userMeetingListBox {
+      display: flex;
+      flex-wrap: wrap;
+      padding-left: 2.17rem;
+      box-sizing: border-box;
+      overflow: auto;
+      flex: 1;
+
+      .userMeetingList {
+        // width: 23.48rem;
+        width: calc(100% / 3 - (0.87rem * 2));
+        height: 9.57rem;
+        // background: fade(#fff, 10%);
+        padding: 0 1.22rem;
+        border-radius: 0.8rem;
+        box-sizing: border-box;
+        margin-right: 0.87rem;
+        margin-bottom: 0.87rem;
+
+        .userMeetingListTop {
+          height: 3.57rem;
+          display: flex;
+          align-items: center;
+          position: relative;
+          margin-bottom: 0.83rem;
+
+          &::after {
+            content: "";
+            position: absolute;
+            bottom: 1px;
+            width: 100%;
+            height: 1px;
+            // background: fade(#000,40%);
+            opacity: 0.5;
+          }
+
+          &::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            // background: #FFFFFF;
+            opacity: 0.1;
+          }
+
+
+          .userMeetingListIcon {
+            width: 1.22rem;
+            height: 1.22rem;
+            margin-right: 0.52rem;
+            // .background("@{imgurlNew}/userMeetingListIcon.png");
+            background-size: 100%;
+          }
+
+          .usermeetingState {
+            margin-left: auto;
+            width: 4.7rem;
+            height: 1.96rem;
+            // background: #FFFFFF;
+            border-top-left-radius: 2rem;
+            border-top-right-radius: 1rem;
+            border-bottom-right-radius: 1rem;
+            opacity: 0.3;
+          }
+
+          .usermeetingStateText {
+            position: absolute;
+            right: 0.8rem;
+            opacity: 0.3;
+            // color: #fff;
+            font-size: 0.87rem;
+          }
+
+          .usermeetingState0 {
+            // background: #00C850;
+            opacity: 1;
+          }
+
+          .usermeetingStateText0 {
+            // color: #fff;
+            opacity: 1;
+          }
+
+          .usermeetingState1 {
+            // background: #EE3636;
+            opacity: 1;
+          }
+
+          .usermeetingStateText1 {
+            // color: #fff;
+            opacity: 1;
+          }
+
+          .usermeetingState2 {
+            // background: #FFFFFF;
+            opacity: 1;
+          }
+
+          .usermeetingStateText2 {
+            opacity: 1;
+            // color: #fff;
+          }
+
+          .usermeetingState9 {
+            // background: #FFA200;
+            opacity: 1;
+          }
+
+          .usermeetingStateText9 {
+            opacity: 1;
+            // color: #fff;
+          }
+
+
+
+          .meetingListTime {
+            // color: #FFFFFF;
+            opacity: 0.7;
+          }
+        }
+
+        .userMeetingContent {
+          // color: #fff;
+          font-size: 1.22rem;
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+          overflow: hidden;
+        }
+      }
+
+      .userMeetingListActive {
+        // background: linear-gradient(180deg, fade(#372300,10%) 0%, fade(#2e1d00,13%) 100%);
+        // box-shadow: inset 0rem 0rem 1.3rem 0rem fade(#ffa200,60%);
+      }
+
+
+      .notData {
+        display: flex;
+        height: 100%;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+
+
+        .notDataImg {
+          // .background("@{imgurlNew}/userNotData.png");
+          background-size: 100%;
+          width: 8.7rem;
+          height: 7.04rem;
+          margin-bottom: 1rem;
+        }
+
+        span {
+          font-size: 1.22rem;
+          // color: #fff;
+        }
+      }
+    }
+  }
+
+  .exitLogon {
+    position: absolute;
+    top: 36%;
+    left: 35%;
+    width: 27.83rem;
+    height: 13.57rem;
+    // background: #FFFFFF;
+    border-radius: 0.87rem;
+    padding: 2.78rem 1.74rem 1.74rem 1.74rem;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    z-index: 3;
+
+    .exitLogonTitle {
+      font-size: 1.57rem;
+      // color: #333333;
+      margin-bottom: 3.3rem;
+    }
+
+    .exitLogonBtnBox {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+
+      .exitBtn,
+      .cancelBtn {
+        width: 11.3rem;
+        height: 3.48rem;
+        border-radius: 0.52rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.39rem;
+      }
+
+      .exitBtn {
+        // background-color: #EE3636;
+        // color: #fff;
+      }
+
+      .cancelBtn {
+        // border: 0.06rem solid #B2B2B2;
+        // color: #333333;
+      }
+    }
+  }
+
+  .exitLogonBg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    // background:fade(#000, 20%); 
+    display: none;
+    z-index: 2;
+  }
+}

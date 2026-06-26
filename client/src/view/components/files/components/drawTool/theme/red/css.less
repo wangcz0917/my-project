@@ -1,0 +1,168 @@
+.red {
+    .drawTool {
+        background: fade(#C73333, 70%);
+        // box-shadow: 0px 0.15rem 0.3rem 0px fade(#000,30%);
+
+        &>div {
+
+            &.active>span,
+            &:hover>span {
+                // color: #ffff00;
+            }
+
+            &.drawEnd {
+                i {
+                    background: url("./images/iconclose.png");
+                }
+
+                &::before {
+                    background: fade(#fff,20%);
+                }
+            }
+
+            &.drawPen {
+                i {
+                    background: url("./images/iconpen.png");
+                }
+
+                &.active i,
+                &:hover i {
+                    background: url("./images/iconpen1.png");
+                }
+            }
+
+            &.drawRec {
+                i {
+                    background: url("./images/iconrec.png");
+                }
+
+                &.active i,
+                &:hover i {
+                    background: url("./images/iconrec1.png");
+                }
+            }
+
+            &.drawLaser {
+                i {
+                    background: url("./images/iconlaser.png");
+                }
+
+                &.active i,
+                &:hover i {
+                    background: url("./images/iconlaser1.png");
+                }
+            }
+
+            &.drawMove {
+                i {
+                    background: url("./images/iconhand.png");
+                }
+
+                &.active i,
+                &:hover i {
+                    background: url("./images/iconhand1.png");
+                }
+            }
+
+            &.drawFont {
+                i {
+                    background: url("./images/iconfont.png");
+                }
+
+                &.active i,
+                &:hover i {
+                    background: url("./images/iconfont1.png");
+                }
+            }
+
+            &.drawEraser {
+                i {
+                    background: url("./images/iconeraser.png");
+                }
+
+                &.active i,
+                &:hover i {
+                    background: url("./images/iconeraser1.png");
+                }
+            }
+
+            &.drawClear {
+                i {
+                    background: url("./images/iconclear.png");
+                }
+
+                &:active i {
+                    background: url("./images/iconclear1.png");
+                }
+                /* 使用媒体查询，具有 hover 事件的设备才会显示 hover 样式*/
+                @media (hover: hover) {
+                    &:hover i {
+                        background: url("./images/iconclear1.png");
+                    }
+                }
+            }
+
+            &.drawSave {
+                i {
+                    background: url("./images/iconsave.png");
+                }
+
+                &.active i,
+                &:hover i {
+                    background: url("./images/iconsave1.png");
+                }
+            }
+        }
+
+        // 选择框
+        &>.fPenBox {
+
+            &.active {
+                background: #fff;
+                box-shadow: 0px 0.15rem 0.2rem 0px fade(#000,50%);
+            }
+
+            .fPenBoxColor {
+                &::before {
+                    .bgcolorH3(hsla(205, 100%, 13%, 0), hsla(205, 100%, 13%, 0.1), hsla(205, 100%, 13%, 0));
+                }
+
+                li {
+                    &::before {
+                        border: 1px #d8d8d8 solid;
+                    }
+
+                    &.active::after {
+                        background: url("./images/coloryes.png") no-repeat center;
+                    }
+                }
+            }
+
+            .fPenBoxSize {
+
+                li {
+
+                    &::before {
+                        border: 1px #d8d8d8 solid;
+                    }
+
+                    i {
+                        background: var(--btn-default-bgcolor);
+                    }
+
+                    &.active {
+                        &::before {
+                            border: 1px var(--btn-default-bgcolor) solid;
+                        }
+
+                        i {
+                            background: var(--btn-default-bgcolor);
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+
+}

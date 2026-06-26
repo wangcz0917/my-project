@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.MeetingTemplateMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.MeetingTemplate">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="tenant_id" property="tenantId" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="rel_meeting_id" jdbcType="CHAR" property="relMeetingId"/>
+        <result column="icon_path" jdbcType="VARCHAR" property="iconPath"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="is_default" jdbcType="BOOLEAN" property="isDefault"/>
+
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="creator" property="creator" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="updater" property="updater" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="deleted" property="deleted" jdbcType="BOOLEAN" javaType="java.lang.Boolean"/>
+
+    </resultMap>
+
+
+    <select id="findMeetingTemplateListByParams" resultType="com.deskmedia.business.meeting.entity.MeetingTemplate">
+        SELECT * from tbl_meeting_template mttpl WHERE 1=1
+
+        <if test="params.templateName != null and params.templateName != ''">
+            and mttpl.name like concat('%',#{params.templateName},'%')
+        </if>
+
+        <if test="params.tenantId != null and params.tenantId != ''">
+            AND mttpl.tenant_id = #{params.tenantId}
+        </if>
+
+        ORDER BY mttpl.is_default DESC, mttpl.sort, mttpl.create_time asc
+    </select>
+
+
+    <update id="updateMeetingTemplateNotDefault">
+        UPDATE tbl_meeting_template set is_default = 0 where is_default = 1 and tenant_id = #{tenantId}
+    </update>
+
+
+
+</mapper>

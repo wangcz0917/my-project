@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.mqtt.mapper.IMqttMessageMapper">
+    <resultMap id="baseMap" type="com.deskmedia.business.mqtt.entity.IMqttMessage">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="title" jdbcType="VARCHAR" property="title"/>
+        <result column="content" jdbcType="VARCHAR" property="content"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+        <result column="situation_id" jdbcType="CHAR" property="situationId"/>
+        <result column="room_no" jdbcType="VARCHAR" property="roomNo"/>
+        <result column="user_group_id" jdbcType="CHAR" property="userGroupId"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+        <result column="fill_time" jdbcType="TIMESTAMP" property="fillTime"/>
+        <result column="r_MessageIsRead" jdbcType="TIMESTAMP" property="messageIsRead"/>
+    </resultMap>
+    <select id="findIMqttMessageParams" resultMap="baseMap">
+        SELECT m.*
+        <if test="receiverMac != null and receiverMac != ''">
+            ,r.is_read as r_MessageIsRead
+        </if>
+         FROM tbl_mqtt_message m
+        <if test="receiverMac != null and receiverMac != ''">
+            left join tbl_mqtt_message_read r on m.pkid = r.mqtt_message_id
+            AND r.receiver_mac = #{receiverMac}
+        </if>
+        where 1=1
+        /*查消息的阅读记录时，也要receiverMac，否则查出整个列表无法使用*/
+        <if test="mqttMessageID != null and receiverMac != null and receiverMac != ''">
+            AND r.mqtt_message_id = #{mqttMessageID}
+        </if>
+        <if test="receiverMac != null and receiverMac != ''">
+            AND r.pkid is not null
+        </if>
+        <if test="mTitle != null and mTitle != ''">
+            AND m.title LIKE concat('%',(#{mTitle}),'%')
+        </if>
+        <if test="mType != null">
+            AND m.type = #{mType}
+        </if>
+        <if test="situationId != null">
+            AND m.situation_id = #{situationId}
+        </if>
+        <if test="openTime != null and openTime != ''">
+            and m.update_time <![CDATA[>=]]> #{openTime}
+        </if>
+        <if test="closeTime != null and closeTime != ''">
+            and m.update_time <![CDATA[<=]]> #{closeTime}
+        </if>
+        order by m.update_time desc
+    </select>
+</mapper>

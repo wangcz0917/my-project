@@ -1,0 +1,196 @@
+#improveTime {
+    width: 100%;
+    // border: 1px solid #DCDEE2;
+    // border-left: 1px solid #DCDEE2;
+    // border-right: 1px solid #DCDEE2;
+    box-sizing: border-box;
+
+    .improveTimeTable {
+        display: flex;
+        // overflow-x: auto;
+        border: 1px solid #DCDEE2;
+        width: 100%;
+        .lineTable {
+          width: 100%;
+            .lineTableTr {
+                display: flex;
+                .lineTableTd {
+                    flex-shrink: 1;
+                    // margin: 0 0 -1px -1px;
+                    box-sizing: border-box;
+                    height: 70px;
+                    // width: 60.8px;
+                    width:4.1667%;
+                    border-right: 1px dashed #e4e6ea;
+                    border-bottom: 1px dashed #e1e3e9;
+                    z-index: 2;
+                }
+                .timeTableTd {
+                    border-top: none;
+                    height: 30px;
+                    text-align: center;
+                    line-height: 30px;
+                    font-size: 12px;
+                    color: #515A6E;
+                    z-index: 1;
+                    background-color: #ededed;
+                }
+                .zhanyouDrop {
+                    height: 70px;
+                    width: 30px;
+                    position: absolute;
+                    z-index:4;
+
+                }
+
+                .isNowBox {
+                    box-sizing: border-box;
+                    -moz-box-sizing: border-box;
+                    /* Firefox */
+                    -webkit-box-sizing: border-box;
+                    /* Safari */
+                    position: absolute;
+                    height: 70px;
+                    left: 0px;
+                    right: 0;
+                    z-index: 99;
+                    overflow: hidden;
+                }
+
+
+
+            }
+        }
+
+        .yesterday,
+        .tomorrow {
+            background-color: #F3F3F3;
+        }
+
+        .today {
+            background-color: #ffffff;
+        }
+    }
+
+    .isNow {
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: bold;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .clashBox {
+        width: 100%;
+        border-top: 1px solid #DCDEE2;
+        margin-top: 5px;
+        color: #ff4229;
+
+        .clashheader {
+            background: rgba(238, 242, 245, 1);
+            border-bottom: 1px solid rgba(222, 224, 228, 1);
+            border-top: transparent;
+            border-bottom: transparent;
+            line-height: 36px;
+            padding: 0 15px;
+            // color: #515A6E;
+            font-size: .16rem;
+
+            div {
+                &:nth-child(1) {
+                    float: left;
+                    font-weight: 700;
+
+                }
+
+                &:nth-child(2) {
+                    float: right;
+                    color: #ff4229;
+
+                    i {
+                        vertical-align: middle;
+                        margin-right: .1rem;
+                    }
+
+                    span {
+                        display: inline-block;
+                        vertical-align: middle;
+                    }
+                }
+
+                &.clear {
+                    clear: both;
+                }
+            }
+        }
+
+        .clashcontent {
+            width: 100%;
+            background-color: #ffffff;
+            border-top: 1px solid rgba(222, 224, 228, 1);
+            border-bottom: 1px solid rgba(222, 224, 228, 1);
+            color: #515A6E;
+            font-size: .14rem;
+            padding: 0 15px;
+            box-sizing: border-box;
+
+            .clashTitle {
+                margin-top: 10px;
+                line-height: 30px;
+            }
+
+            .clashDetail {
+                line-height: 30px;
+
+                div {
+                    display: inline-block;
+                    .clashDetailLabel {
+                        width: 80px;
+                        text-align: right;
+                        display: inline-block;
+                    }
+
+                    &:nth-child(1) {
+                        margin-right: 40px;
+                    }
+                }
+            }
+        }
+    }
+
+    .neibu {
+        color: #fff;
+        line-height: 25px;
+        cursor: default;
+    }
+
+    .neibu.neibuTime {
+        margin-top: 10px;
+    }
+
+    .neibu.neibuName {
+        height: 30px;
+        overflow: hidden;
+    }
+
+    .fade-enter-active,
+    .fade-leave-active {
+        transition: opacity .5s
+    }
+
+    .fade-enter,
+    .fade-leave-active {
+        opacity: 0
+    }
+}
+
+.swiper-slide {
+    padding-bottom: 20px;
+}
+
+.vdr {
+  z-index: 99 !important;
+  min-width: 5px;
+}

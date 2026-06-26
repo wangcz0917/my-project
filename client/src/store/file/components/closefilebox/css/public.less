@@ -1,0 +1,107 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#closeFileBox {
+    width: 25rem;
+    min-width: none;
+    height: 22rem;
+    top: calc(50% - 11rem);
+    left: calc(50% - 12.5rem);
+
+    .formBoxMain {
+        padding-top: 1rem;
+
+        #closeFileSelect {
+            width: 100%;
+            padding: 0 1.5rem;
+            box-sizing: border-box;
+
+            &>p {
+                // color: #FF5B5B;
+                font-size: var(--font-size-x20);
+                display: block;
+                margin-bottom: 1rem;
+                text-align: center;
+            }
+
+            .closeFileDiv {
+                .box();
+                .boxVCenter();
+                width: 100%;
+                margin-bottom: 0.5rem;
+                padding: 0.8rem;
+                // border: 1px solid fade(#999, 30%);
+                border-radius: var(--box-big-radius);
+                box-sizing: border-box;
+                position: relative;
+                overflow: hidden;
+
+                &.isOpen::before {
+                    content: attr(data-txt);
+                    width: 3rem;
+                    height: 1.2rem;
+                    line-height: 1.2rem;
+                    padding: 0 1rem;
+                    position: absolute;
+                    // color: #fff;
+                    // background-color: #337dd6;
+                    font-size: var(--font-size-x24);
+                    transform: rotate(-45deg) translate(-1.25rem, -2.5rem) scale(0.6);
+                    text-align: center;
+                }
+
+                .fileExt {
+                    content: '';
+                    width: 1.5rem;
+                    height: 1.5rem;
+                    .contain();
+                    display: block;
+                    margin-right: 0.5rem;
+                }
+
+                &::after {
+                    content: '';
+                    width: 1rem;
+                    height: 1rem;
+                    position: absolute;
+                    top: 50%;
+                    right: 0.5rem;
+                    margin-top: -0.5rem;
+                    // background-color: red;
+                    .contain();
+                    display: block;
+                }
+
+                .title {
+                    width: 100%;
+                    -webkit-box-flex: 1;
+                    min-height: 1.5em;
+                    line-height: 1.5;
+                    font-size: var(--font-size-x22);
+                    // color: #333;
+                    margin-right: 2em;
+                    .librmore(2);
+                }
+
+                &.active {
+                    // background-color: fade(#2A86F0, 10%);
+                    // border: 1px solid #2A86F0;
+                }
+            }
+        }
+    }
+}

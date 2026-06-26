@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.mqtt.mapper.IMqttAppMapper">
+
+    <select id="findIMqttAppParams" resultType="com.deskmedia.business.mqtt.entity.IMqttApp">
+        SELECT * FROM tbl_mqtt_app where 1=1
+        <if test="aName != null and aName != ''">
+            AND name LIKE concat('%',(#{aName}),'%')
+        </if>
+        <if test="packageName != null and packageName != ''">
+            AND package_name LIKE concat('%',(#{packageName}),'%')
+        </if>
+        <if test="aType != null">
+            AND type = #{aType}
+        </if>
+        <if test="notTypes != null">
+            AND type not in
+            <foreach collection="notTypes" item="item" index="index" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="fastRun != null">
+            AND fast_run = #{fastRun}
+        </if>
+        <if test="openTime != null and openTime != ''">
+            and update_time <![CDATA[>=]]> #{openTime}
+        </if>
+        <if test="closeTime != null and closeTime != ''">
+            and update_time <![CDATA[<=]]> #{closeTime}
+        </if>
+        order by update_time desc
+    </select>
+    <update id="updateTypeByIds">
+        UPDATE tbl_mqtt_app set type = #{aType} WHERE PKID IN
+        <foreach collection="ids" item="item" index="index" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </update>
+    <select id="findByIds" resultType="com.deskmedia.business.mqtt.entity.IMqttApp">
+        SELECT * FROM tbl_mqtt_app
+        WHERE pkid in
+        <foreach item="item" index="index" collection="ids" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

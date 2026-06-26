@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.node.mapper.NodeRunningMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.node.entity.NodeRunning">
+        <id column="PKID" jdbcType="INTEGER" property="pkid"/>
+        <result column="GUID" jdbcType="VARCHAR" property="guid"/>
+        <result column="MacId" jdbcType="VARCHAR" property="macId"/>
+        <result column="EqpType" jdbcType="INTEGER" property="eqpType"/>
+        <result column="AppType" jdbcType="INTEGER" property="appType"/>
+        <result column="EquipmentBrand" jdbcType="VARCHAR" property="brand"/>
+        <result column="EquipmentModel" jdbcType="VARCHAR" property="model"/>
+        <result column="EquipmentResolution" jdbcType="VARCHAR" property="resolution"/>
+        <result column="EquipmentZoomRatio" jdbcType="DOUBLE" property="zoomRatio"/>
+        <result column="EquipmentDisSize" jdbcType="DOUBLE" property="disSize"/>
+        <result column="RunningElectricity" jdbcType="DOUBLE" property="electricity"/>
+        <result column="RunningBusState" jdbcType="INTEGER" property="busState"/>
+        <result column="RunningRemainingStorage" jdbcType="DOUBLE" property="remainingStorage"/>
+        <result column="RunningRemainingMemory" jdbcType="DOUBLE" property="remainingMemory"/>
+        <result column="RunningCpu" jdbcType="DOUBLE" property="cpu"/>
+        <result column="RunningNetworkDelay" jdbcType="INTEGER" property="networkDelay"/>
+        <result column="Environments" jdbcType="VARCHAR" property="environments"/>
+        <result column="BusinessAppName" jdbcType="VARCHAR" property="appName"/>
+        <result column="BusinessVersion" jdbcType="VARCHAR" property="version"/>
+        <result column="BusinessStaticVersion" jdbcType="VARCHAR" property="staticVersion"/>
+        <result column="BusinessWebUrl" jdbcType="VARCHAR" property="bwebUrl"/>
+        <result column="NetworkMac" jdbcType="VARCHAR" property="mac"/>
+        <result column="NetworkIp" jdbcType="VARCHAR" property="ip"/>
+        <result column="NetworkWirelessName" jdbcType="VARCHAR" property="wirelessName"/>
+        <result column="OsType" jdbcType="VARCHAR" property="osType"/>
+        <result column="OsVersion" jdbcType="VARCHAR" property="osVersion"/>
+        <result column="FillTime" jdbcType="TIMESTAMP" property="fillTime"/>
+        <result column="IsDel" jdbcType="INTEGER" property="isDel"/>
+        <result column="State" jdbcType="INTEGER" property="state"/>
+    </resultMap>
+    <select id="queryRunningNode" resultMap="BaseResultMap">
+        SELECT * from tnoderunning where state = 1;
+     </select>
+
+</mapper>

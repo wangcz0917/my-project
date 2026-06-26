@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.system.mapper.LogCenterMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.system.entity.LogCenter">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="tenant_id" property="tenantId" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="log_event" jdbcType="INTEGER" property="logEvent"/>
+        <result column="log_level" jdbcType="INTEGER" property="logLevel"/>
+        <result column="log_title" jdbcType="VARCHAR" property="logTitle"/>
+        <result column="log_memo" jdbcType="VARCHAR" property="logMemo"/>
+        <result column="log_data" jdbcType="VARCHAR" property="logData"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="operate_user_id" jdbcType="INTEGER" property="operateUserId"/>
+        <result column="host_ip" jdbcType="VARCHAR" property="hostIp"/>
+        <result column="system_id" jdbcType="VARCHAR" property="systemId"/>
+        <result column="source_module" jdbcType="VARCHAR" property="sourceModule"/>
+
+    </resultMap>
+
+    <select id="findLogCenterListByParams" resultType="com.deskmedia.business.system.entity.LogCenter">
+
+        SELECT
+        A.PKID,
+        A.log_event_id as logEvent,
+        A.log_level,
+        A.log_title,
+        A.log_memo,
+        A.log_data as LogDataBytes,
+        A.create_time,
+        A.operate_user_id,
+        A.host_ip,
+        A.system_id,
+        A.source_module,
+        C.name AS MoudlerName,
+        D.user_name
+        FROM
+        tbl_log_center AS A
+        LEFT OUTER JOIN tbl_menu AS C ON A.source_module = C.permission
+        LEFT OUTER JOIN tbl_user AS D ON A.operate_user_id = D.PKID
+        WHERE
+        1 =1
+        <if test="params.searchUser != null and params.searchUser != ''">
+            and D.user_name LIKE concat('%',#{params.searchUser},'%')
+        </if>
+
+        <if test="params.searchTitle != null and params.searchTitle != ''">
+            and A.log_title LIKE concat('%',#{params.searchTitle},'%')
+        </if>
+
+        <if test="params.logModule != null and params.logModule != ''">
+            and A.source_module = #{params.logModule}
+        </if>
+
+        <if test="params.logEvent != null and params.logEvent != ''">
+            and A.log_event_id = #{params.logEvent}
+        </if>
+
+        <if test="params.logRank != null and params.logRank != ''">
+            and A.log_level = #{params.logRank}
+        </if>
+        <if test="params.beginTime != null and params.beginTime != ''">
+            and A.update_time <![CDATA[>=]]> #{params.beginTime}
+        </if>
+        <if test="params.endTime != null and params.endTime != ''">
+            and A.update_time <![CDATA[<=]]> #{params.endTime}
+        </if>
+
+        <if test="params.inCreateIds != null and params.inCreateIds.size() > 0">
+            AND A.creator IN
+            <foreach item="item" index="index" collection="params.inCreateIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="params.notInCreateIds != null and params.notInCreateIds.size() > 0">
+            AND A.creator not IN
+            <foreach item="item" index="index" collection="params.notInCreateIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="params.tenantId != null and params.tenantId != ''">
+            and A.tenant_id = #{params.tenantId}
+        </if>
+
+
+        order by A.update_time desc
+
+    </select>
+
+    <select id="findSjLogCenterListByParams" resultType="com.deskmedia.business.system.entity.LogCenter">
+    SELECT
+        A.PKID,
+        A.log_event_id,
+        A.log_level,
+        A.log_title,
+        A.log_memo,
+        A.log_data,
+        A.create_time,
+        A.operate_user_id,
+        A.host_ip,
+        A.system_id,
+        A.source_module,
+        C.name AS MoudlerName,
+        D.user_name
+        FROM
+        tbl_log_center AS A
+        LEFT OUTER JOIN tbl_module AS C ON A.source_module = C.no
+        LEFT OUTER JOIN tbl_user AS D ON A.operate_user_id = D.PKID
+		WHERE A.operate_user_id in(
+        <if test="roleIds != null and roleIds != ''">
+        select t1.pkid from tbl_user t1 LEFT JOIN tbl_role_user t2 on t1.PKID = t2.user_id WHERE t2.role_id in
+        (5,7)
+        </if>
+        <if test="roleIds ==null">
+            select t3.pkid from tbl_user t3 where t3.UserType != 1 and  t3.pkid not in  (select t1.pkid from tbl_user t1 LEFT JOIN tbl_role_user t2 on t1.PKID = t2.UserID WHERE t2.RoleID  in( 5,6,7) )
+        </if>
+        )
+        and A.log_level != 3
+        <if test="logSearch != null and logSearch != ''">
+            and D.user_name LIKE concat('%',#{logSearch},'%')
+        </if>
+
+        <if test="logModule != null and logModule != ''">
+            and A.source_module = #{logModule}
+        </if>
+
+        <if test="logEvent != null and logEvent != ''">
+            and A.log_event_id = #{logEvent}
+        </if>
+
+        <if test="logRank != null and logRank != ''">
+            and A.log_level = #{logRank}
+        </if>
+        <if test="beginTime != null and beginTime != ''">
+            and A.update_time <![CDATA[>=]]> #{beginTime}
+        </if>
+        <if test="endTime != null and endTime != ''">
+            and A.update_time <![CDATA[<=]]> #{endTime}
+        </if>
+        order by update_time desc
+
+    </select>
+
+    <select id="getRecentLoginLog" resultMap="BaseResultMap">
+        SELECT * FROM tbl_log_center
+        WHERE log_title = '登录操作'
+        AND source_module = 'System'
+        ORDER BY create_time DESC LIMIT 1
+    </select>
+
+</mapper>

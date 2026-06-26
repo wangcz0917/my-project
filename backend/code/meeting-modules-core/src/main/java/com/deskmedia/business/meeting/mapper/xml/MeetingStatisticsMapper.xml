@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.MeetingStatisticsMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.dto.UserAttendInfoDTO">
+
+        <id column="user_id" jdbcType="CHAR" property="userId"/>
+        <result column="user_name" jdbcType="VARCHAR" property="userName"/>
+        <result column="company" jdbcType="VARCHAR" property="company"/>
+        <result column="position_name" jdbcType="VARCHAR" property="pstName"/>
+        <result column="department_id" jdbcType="CHAR" property="dptId"/>
+        <result column="attend" jdbcType="INTEGER" property="attend"/>
+        <result column="absent" jdbcType="INTEGER" property="absent"/>
+    </resultMap>
+
+    <select id="getMeetingStatisticsByYear" resultType="java.util.Map">
+        SELECT DATE_FORMAT(open_time, '%m') AS month,
+        COUNT(PKID) as total
+        FROM tbl_meeting
+        WHERE year(open_time) =  #{dateyear} and status &lt;&gt; 8
+        GROUP BY DATE_FORMAT(open_time, '%Y-%m')
+    </select>
+
+    <select id="getMeetingAttendByMonth" resultType="java.util.Map">
+        SELECT
+            COUNT( ttu.PKID ) AS usertotal,
+            COUNT( ttu.user_sign_status ) AS attend
+        FROM
+            tbl_topic_user AS ttu
+            LEFT JOIN tbl_meeting AS tm ON ttu.meeting_id = tm.PKID
+        WHERE
+            DATE_FORMAT( tm.open_time, '%Y' ) = #{datatime}
+            AND DATE_FORMAT( tm.open_time, '%m' ) = #{month}
+    </select>
+
+    <select id="getMeetingByYearAndMonth" resultType="java.util.Map">
+        select tm.PKID,tm.meeting_name as MeetingName, DATE_FORMAT(tm.open_time,'%Y-%m-%d %H:%i:%S') as OpenTime
+        from tbl_meeting AS tm
+        WHERE
+        date_format( tm.open_time, '%Y-%m' ) = #{yearMonth} and status &lt;&gt; 8
+        ORDER BY tm.open_time desc
+    </select>
+
+    <select id="getAttendUserByMeetingID" resultType="java.lang.String">
+        SELECT tu.user_name FROM	tbl_topic_user as ttu LEFT JOIN tbl_user as tu on ttu.user_id = tu.PKID WHERE ttu.meeting_id = #{meetingID} 	AND ttu.user_sign_status IS NOT NULL
+    </select>
+
+    <select id="getAbsentUserByMeetingID" resultType="java.lang.String">
+        SELECT tu.user_name FROM	tbl_topic_user as ttu LEFT JOIN tbl_user as tu on ttu.user_id = tu.PKID WHERE ttu.meeting_id = #{meetingID} 	AND ttu.user_sign_status IS NULL
+    </select>
+
+    <select id="getNameAndTimeByMeetingID" resultType="java.util.Map">
+        SELECT tm.meeting_name, DATE_FORMAT(tm.open_time,'%Y-%m-%d %H:%i:%S') as OpenTime FROM tbl_meeting AS tm  WHERE tm.PKID = #{meetingID}
+    </select>
+
+    <select id="selectUserAttendByDept" parameterType="java.util.Map"  resultMap="BaseResultMap">
+        SELECT
+            u.PKID as user_id,
+            u.user_name,
+            u.company,
+            sub.name as position_name,
+            tup.department_id,
+            sup.attend,
+            sup.absent
+        FROM
+            tbl_user u
+        LEFT JOIN tbl_user_department_rel tup ON tup.user_id = u.PKID
+        LEFT JOIN (
+            SELECT
+                tup.user_id,
+                tp.PKID,
+                tp.name
+            FROM
+                tbl_user_position_rel tup
+            LEFT JOIN tbl_position tp ON tp.PKID = tup.position_id
+        ) AS sub ON u.PKID = sub.user_id
+        LEFT JOIN (
+            SELECT
+                user_id,
+                count( user_id ) AS total,
+                count( user_sign_status ) AS attend,
+                count( user_id )- count( user_sign_status ) AS absent
+            FROM
+                tbl_topic_user  ttu
+            LEFT JOIN tbl_meeting tm ON ttu.meeting_id = tm.PKID
+            WHERE
+            <if test="datatimeflag != -1">
+                date_format( tm.open_time, '%Y-%m') = #{datatime}
+            </if>
+            <if test="datatimeflag == -1">
+                date_format( tm.open_time, '%Y') = #{datatime}
+            </if>
+            and status &lt;&gt; 8
+            GROUP BY
+            user_id
+        ) AS sup ON u.PKID = sup.user_id
+        WHERE
+            1 = 1
+        <if test="deptId != null and deptId != ''">
+            AND tup.department_id in (#{deptId})
+        </if>
+        <if test="deptId &lt; 0">
+            AND tup.department_id NOT IN(SELECT PKID FROM tbl_department) OR tup.department_id IS NULL
+        </if>
+        <if test="userType!=null">
+            AND u.user_type in (#{userType})
+        </if>
+        <if test="searchVal!=null and searchVal!=''">
+            AND (u.user_name LIKE CONCAT('%',#{searchVal},'%') OR u.nickname LIKE CONCAT('%',#{searchVal},'%') OR
+            u.company LIKE CONCAT('%',#{searchVal},'%'))
+        </if>
+        GROUP BY u.PKID
+        ORDER BY u.sort ASC, u.PKID ASC
+    </select>
+
+    <select id="getUserAttendInfoByUserId" resultType="java.util.Map">
+        SELECT
+            temp.*
+        FROM
+            (
+            SELECT
+                tm.meeting_name as meetingName,
+                DATE_FORMAT(tm.open_time,'%Y-%m-%d %H:%i:%S') as openTime,
+                count(au.user_id) as attend,
+                count(le.user_id) AS lev
+            FROM
+                tbl_topic_user AS ttu
+                LEFT JOIN tbl_meeting tm ON tm.pkid = ttu.meeting_id
+                LEFT JOIN (SELECT * FROM tbl_topic_user WHERE user_sign_status=2 and user_id =#{userId} GROUP BY meeting_id) as le on le.pkid = ttu.pkid
+                LEFT JOIN (SELECT * FROM tbl_topic_user WHERE user_sign_status=1 and user_id =#{userId} GROUP BY meeting_id) as au on au.pkid = ttu.pkid
+            WHERE
+                ttu.user_id = #{userId} and status &lt;&gt; 8
+                <if test="datatimeflag != -1">
+                    AND date_format( tm.open_time, '%Y-%m') = #{datatime}
+                </if>
+                <if test="datatimeflag == -1">
+                    AND date_format( tm.open_time, '%Y') = #{datatime}
+                </if>
+                GROUP BY ttu.meeting_id
+            ) temp
+    </select>
+    <select id="getMeetingListByMonth" resultType="com.deskmedia.business.meeting.entity.Meeting">
+        SELECT *
+        FROM tbl_meeting
+        WHERE DATE_FORMAT(open_time, '%Y') = #{datatime}
+          AND DATE_FORMAT(open_time, '%m') = #{month}
+          AND status  &lt;&gt;  8
+    </select>
+
+
+    <resultMap id="userByDept" type="com.deskmedia.dto.UserAttendInfoDTO">
+
+        <id column="PKID" jdbcType="CHAR" property="userId"/>
+        <result column="UserName" jdbcType="VARCHAR" property="userName"/>
+        <result column="Company" jdbcType="VARCHAR" property="company"/>
+        <result column="PstName" jdbcType="VARCHAR" property="pstName"/>
+        <result column="DptID" jdbcType="CHAR" property="dptId"/>
+        <result column="attend" jdbcType="INTEGER" property="attend"/>
+        <result column="cal_absent" jdbcType="INTEGER" property="absent"/>
+        <result column="leaveUser" jdbcType="INTEGER" property="leave"/>
+        <result column="Sort" jdbcType="INTEGER" property="sort"/>
+
+        <collection property="departmentList" ofType="com.deskmedia.business.user.entity.Department">
+            <id column="d_DeptId" jdbcType="CHAR" property="pkid"/>
+            <result column="d_DptName" jdbcType="VARCHAR" property="name"/>
+            <result column="d_Sort" jdbcType="INTEGER" property="sort"/>
+        </collection>
+
+        <collection property="positionList" ofType="com.deskmedia.business.user.entity.Position">
+            <id column="p_PosiId" jdbcType="CHAR" property="pkid"/>
+            <result column="p_PstName" jdbcType="VARCHAR" property="name"/>
+            <result column="p_Sort" jdbcType="INTEGER" property="sort"/>
+        </collection>
+
+    </resultMap>
+    <select id="selectUserByDept" parameterType="java.util.Map"  resultMap="userByDept">
+        SELECT
+        u.PKID as PKID,
+        u.user_name as UserName,
+        u.Company as Company,
+        sub.description as PstName,
+        tup.department_id as DptID,
+        lev.leaveUser AS leaveUser,
+        sup.attend AS attend,
+        td.PKID as d_DeptId,
+        td.name as d_DptName,
+        IFNULL(td.Sort,9999) as d_Sort,
+        tp.PKID as p_PosiId,
+        tp.description as p_PstName,
+        IFNULL(tp.Sort,999) as p_Sort,
+        (totalNum.total - IFNULL(sup.attend,0) - IFNULL(lev.leaveUser,0)) AS cal_absent
+        FROM
+        tbl_user u
+        LEFT JOIN tbl_user_department_rel tup ON tup.user_id = u.PKID
+        LEFT JOIN (
+        SELECT
+        tup.user_id,
+        tp.PKID,
+        tp.description
+        FROM
+        tbl_user_position_rel tup
+        LEFT JOIN tbl_position tp ON tp.PKID = tup.position_id
+        ) AS sub ON u.PKID = sub.user_id
+        LEFT JOIN (
+        SELECT
+        user_id,
+        count( * ) AS attend FROM(
+        SELECT
+        ttu.user_id,
+        tm.meeting_name,
+        ttu.meeting_id
+        FROM
+        tbl_topic_user ttu
+        LEFT JOIN tbl_meeting tm ON ttu.meeting_id = tm.PKID
+        WHERE
+        <if test="params.datatimeflag != -1">
+            date_format( tm.open_time, '%Y-%m') = #{params.datatime}
+        </if>
+        <if test="params.datatimeflag == -1">
+            date_format( tm.open_time, '%Y') = #{params.datatime}
+        </if>
+        and status &lt;&gt; 8 AND ttu.user_sign_status =1
+        GROUP BY
+        user_id,meeting_id
+        ) as sup1 GROUP BY
+        user_id)AS sup ON u.PKID = sup.user_id
+        LEFT JOIN (
+        SELECT
+        user_id,
+        count( * ) AS leaveUser
+        FROM
+        (
+        SELECT
+        ttu.user_id,
+        tm.meeting_name,
+        ttu.meeting_id
+        FROM
+        tbl_topic_user ttu
+        LEFT JOIN tbl_meeting tm ON ttu.meeting_id = tm.PKID
+        WHERE
+        <if test="params.datatimeflag != -1">
+            date_format( tm.open_time, '%Y-%m') = #{params.datatime}
+        </if>
+        <if test="params.datatimeflag == -1">
+            date_format( tm.open_time, '%Y') = #{params.datatime}
+        </if>
+        AND status &lt;&gt; 8 AND ttu.user_sign_status = 2
+        GROUP BY
+        user_id,
+        meeting_id
+        ) AS leave1
+        GROUP BY
+        user_id
+        ) AS lev ON u.PKID = lev.user_id
+        LEFT JOIN (
+        SELECT
+        user_id,
+        count(*) AS total FROM(
+        SELECT
+        ttu.user_id,
+        tm.meeting_name,
+        ttu.meeting_id
+        FROM
+        tbl_topic_user ttu
+        LEFT JOIN tbl_meeting tm ON ttu.meeting_id = tm.PKID
+        WHERE
+        <if test="params.datatimeflag != -1">
+            date_format( tm.open_time, '%Y-%m') = #{params.datatime}
+        </if>
+        <if test="params.datatimeflag == -1">
+            date_format( tm.open_time, '%Y') = #{params.datatime}
+        </if>
+        and status &lt;&gt; 8
+        GROUP BY
+        user_id,meeting_id
+        ) AS totalNum1
+        GROUP BY
+        user_id)
+        AS totalNum ON u.PKID = totalNum.user_id
+        LEFT JOIN tbl_user_department_rel t2 ON t2.user_id = u.PKID
+        LEFT JOIN tbl_department td ON t2.department_id = td.PKID
+        LEFT JOIN tbl_user_position_rel up ON u.PKID = up.user_id
+        LEFT JOIN tbl_position tp ON up.position_id = tp.PKID
+        WHERE
+        u.user_status &lt;&gt; 8
+        <if test="params.deptId != null and params.deptId != ''">
+            AND tup.department_id in (#{params.deptId})
+        </if>
+        <if test="params.deptId != null and params.deptId == '-1'">
+            AND tup.department_id NOT IN(SELECT PKID FROM tbl_department) OR tup.department_id IS NULL
+        </if>
+        <if test="params.userType!=null">
+            AND u.user_type in (#{params.userType})
+        </if>
+        <if test="params.searchVal!=null and params.searchVal!=''">
+            AND (u.user_name LIKE CONCAT('%',#{params.searchVal},'%') OR u.nickname LIKE CONCAT('%',#{params.searchVal},'%') OR
+            u.company LIKE CONCAT('%',#{params.searchVal},'%'))
+        </if>
+        GROUP BY u.PKID
+        ORDER BY p_Sort ASC,d_Sort ASC,u.Sort ASC, u.PKID ASC
+    </select>
+</mapper>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.shout.mapper.ShoutDefineMapper">
+<!--    <resultMap id="BaseResultMap" type="com.deskmedia.business.shout.entity.ShoutDefine">-->
+
+<!--        <id column="PKID" jdbcType="CHAR" property="pkid"/>-->
+<!--        <result column="name" jdbcType="VARCHAR" property="name"/>-->
+<!--        <result column="type" jdbcType="INTEGER" property="type"/>-->
+<!--        <result column="content" jdbcType="VARCHAR" property="content"/>-->
+<!--        <result column="img" jdbcType="VARCHAR" property="img"/>-->
+<!--        <result column="img_url" jdbcType="VARCHAR" property="imgUrl"/>-->
+<!--        <result column="broadcast_name" jdbcType="VARCHAR" property="broadcastName"/>-->
+
+<!--    </resultMap>-->
+
+    <select id="findPageByParams" resultType="com.deskmedia.business.shout.entity.ShoutDefine">
+
+        SELECT * FROM tbl_shout_define WHERE 1=1
+
+        <if test="params.dName != null and params.dName != ''">
+            and name LIKE CONCAT('%',#{params.dName},'%')
+        </if>
+
+        <if test="params.type != null and params.type != ''">
+            AND type = #{params.type}
+        </if>
+
+        order by update_time asc
+    </select>
+
+    <select id="findDefineShoutByType" resultType="com.deskmedia.business.shout.entity.ShoutDefine">
+
+        SELECT *
+        FROM tbl_shout_define
+        WHERE type = #{type}
+        order by update_time asc
+
+    </select>
+
+</mapper>

@@ -1,0 +1,94 @@
+.black {
+
+    #topicTask {
+        .topicTaskDiv {
+
+            .topicTaskDivTop {
+                &::after {
+                    background-image: linear-gradient(to right, fade(#fff,30%) 0%, fade(#fff,30%) 50%, transparent 50%);  
+                }
+
+                .topicTaskDivTopTitle {}
+            }
+
+            .topicTaskDivMain {
+                &>div {
+                    li.itemLi {
+                        .itemLiTop {
+                            label {}
+
+                            span {}
+
+                            div {
+                                &.itemLiTopRBtn {
+                                    color: #2DD2FC;
+
+                                    &::before {
+                                        background: url("./images/add.png") no-repeat center;
+                                    }
+                                }
+                            }
+                        }
+
+                        .itemLiMainF {
+
+                            .itemDiv {
+                                background: fade(#fff,5%);
+
+                                .itemDivImg {
+
+                                    span {
+                                        &.load0 {
+                                            background: url('./images/task0.png');
+                                        }
+
+                                        &.load1 {
+                                            background: url('./images/task1.png');
+                                        }
+                                    }
+                                }
+
+                                .itemDivMain {
+
+                                    div {
+
+                                        &.itemDivInfo {
+                                            color: fade(#fff,50%);
+
+                                            &>span {
+
+                                                &.time::before {
+                                                    background: url('./images/icontime.png');
+                                                }
+
+                                                &.user::before {
+                                                    background: url('./images/iconuser.png');
+                                                }
+
+                                                &.size::before {
+                                                    background: url('./images/iconsize.png');
+                                                }
+
+                                                span.load0 {
+                                                    color: #2DD2FC;
+                                                }
+
+                                                span.load1 {
+                                                    color: #19D300;
+                                                }
+                                            }
+
+                                            i {
+                                                background-color: fade(#fff,10%);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

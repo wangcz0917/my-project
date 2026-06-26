@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.MeetingTopicMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.MeetingTopic">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="external_key" jdbcType="VARCHAR" property="externalKey"/>
+        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>
+
+        <result column="title" jdbcType="VARCHAR" property="title"/>
+        <result column="content" jdbcType="VARCHAR" property="content"/>
+        <result column="create_type" jdbcType="INTEGER" property="createType"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="row_seat" jdbcType="INTEGER" property="rowSeat"/>
+
+        <result column="task_topic_id" jdbcType="CHAR" property="taskTopicId"/>
+        <result column="key_speaker" jdbcType="VARCHAR" property="keySpeaker"/>
+        <result column="column_people" jdbcType="VARCHAR" property="columnPeople"/>
+        <result column="datumNum" jdbcType="INTEGER" property="datumNum"/>
+        <!--主讲人，手动输入人员数据-->
+        <result column="key_speaker" jdbcType="VARCHAR" property="keySpeaker"/>
+        <!--列席人员，手动输入人员数据-->
+        <result column="column_people" jdbcType="VARCHAR" property="columnPeople"/>
+
+        <result column="Ext1" jdbcType="VARCHAR" property="ext1"/>
+        <result column="Ext2" jdbcType="VARCHAR" property="ext2"/>
+        <result column="Ext3" jdbcType="VARCHAR" property="ext3"/>
+
+    </resultMap>
+
+    <resultMap id="TopicInfo" type="java.util.HashMap">
+        <result column="MeetingName" jdbcType="VARCHAR" property="MeetingName"/>
+        <result column="OpenTime" property="OpenTime"/>
+        <collection property="topiclist" javaType="java.util.List" ofType="HashMap">
+            <result column="Title" jdbcType="VARCHAR" property="Title"/>
+            <result column="Status" jdbcType="VARCHAR" property="Status"/>
+            <result column="Sort" jdbcType="VARCHAR" property="Sort"/>
+        </collection>
+    </resultMap>
+
+    <resultMap id="TopicUserInfo" type="java.util.HashMap">
+        <result property="UserID" column="UserID"/>
+        <result property="UserLayoutPoint" column="UserLayoutPoint"/>
+        <result property="UserName" column="UserName"/>
+        <result property="UserRank" column="UserRank"/>
+        <result property="Company" column="Company"/>
+    </resultMap>
+
+    <select id="findProceedTmeetingtopic" resultMap="BaseResultMap">
+
+        SELECT t1.*
+        FROM (
+                 SELECT t1.*,
+                        CASE WHEN t1.status = 2 THEN -1 ELSE t1.status END AS sortStatus
+                 FROM tbl_meeting_topic t1
+                 WHERE t1.meeting_id = #{meetingId}
+             ) t1
+        ORDER BY t1.sortStatus ASC, t1.sort ASC Limit 1
+
+    </select>
+
+    <select id="findApiMeetingTopicByMeetingId" resultMap="BaseResultMap">
+        SELECT t1.*
+        FROM (
+                 SELECT t1.*, CASE WHEN t1.status = 2 THEN -1 ELSE t1.status END AS sortStatus
+                 FROM tbl_meeting_topic t1
+                 WHERE t1.meeting_id = #{meetingId}
+             ) t1
+        ORDER BY t1.sortStatus ASC, t1.sort ASC, t1.PKID ASC
+    </select>
+
+    <!--根据会议id查询所有议题集合以序号、id排序-->
+    <select id="findMeetingTopicSortByMeetingId" resultMap="BaseResultMap">
+        SELECT t1.*
+        FROM tbl_meeting_topic t1
+        WHERE t1.meeting_id = #{meetingId}
+        ORDER BY t1.sort ASC
+    </select>
+
+    <select id="findAllMeetingTopicByMeetingId" resultMap="BaseResultMap">
+        SELECT *,
+               CASE WHEN status = 2 THEN -1 ELSE status END AS sortStatus
+        FROM tbl_meeting_topic
+        WHERE meeting_id = #{meetingId}
+        ORDER BY sortStatus desc, sort desc, create_time asc
+    </select>
+
+
+    <select id="findMeetingTopicByParams" resultMap="BaseResultMap">
+        SELECT t1.* FROM (
+
+        SELECT t1.* ,CASE WHEN t1.status = 2 THEN -1 ELSE t1.status END AS sortStatus,  t5.assignment_id as assignmentId FROM tbl_meeting_topic t1
+        left join tbl_meeting t3 on t1.meeting_id = t3.PKID
+        left join tbl_room_meeting t4 on t4.meeting_id = t1.meeting_id
+        left join tbl_assignment_relation t5 on t5.relation_id = t1.PKID
+        WHERE 1=1
+
+        <if test="params.meetingId != null and params.meetingId != ''">
+            and t1.meeting_id=#{params.meetingId}
+        </if>
+
+        <if test="params.title != null and params.title != ''">
+            and t1.title like CONCAT('%',#{params.title},'%')
+        </if>
+
+        <if test="params.creator != null and params.creator > 0">
+            and t1.creator=#{params.creator}
+        </if>
+
+
+        )t1 group by t1.pkid ORDER BY t1.sort ASC
+    </select>
+
+
+
+    <update id="updateMeetingTopicAllStatus">
+        UPDATE tbl_meeting_topic
+        SET status = #{newStatus}
+        WHERE status = #{oldStatus}
+          and meeting_id = #{meetingId}
+    </update>
+
+    <select id="findMeetingTopicMaxSort" resultType="java.lang.Integer">
+        SELECT IFNULL(max(Sort), 0) + 1
+        FROM tbl_meeting_topic
+        WHERE meeting_id = #{meetingId}
+    </select>
+
+    <select id="getSortedMeetingTopicsByMeetingId" resultMap="BaseResultMap">
+        SELECT *
+        FROM tbl_meeting_topic
+        WHERE meeting_id = #{meetingId}
+        order by sort
+    </select>
+
+
+
+    <update id="updateSortList" parameterType="java.util.Map">
+        update tbl_meeting_topic
+        <trim prefix="set" suffixOverrides=",">
+            <trim prefix="sort =case" suffix="end,">
+                <foreach collection="list" item="cus">
+                    <if test="cus.sort!=null">
+                        when pkid=#{cus.pkid} then #{cus.sort}
+                    </if>
+                </foreach>
+            </trim>
+        </trim>
+        <where>
+            <foreach collection="list" separator="or" item="cus">
+                pkid = #{cus.pkid}
+            </foreach>
+        </where>
+    </update>
+
+
+    <update id="changeToRegular">
+        update tbl_meeting_topic
+        set status = 3
+        where meeting_id = #{meetingId}
+    </update>
+    <update id="updateMeetingTopicStatusByIds">
+        update tbl_meeting_topic set status = #{status.value} where PKID in
+        <foreach item="item" index="index" collection="meetingTopicIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </update>
+
+
+
+    <select id="findMeetingTopicByMeetingIdAndTopicIdList" resultType="com.deskmedia.business.meeting.entity.MeetingTopic">
+        select
+        pkid, meeting_id ,title, status, row_seat, content,key_speaker,column_people, update_time, sort,task_topic_id,sort,
+        CASE WHEN status = 2 THEN - 1 ELSE status END AS "sortStatus"
+        from tbl_meeting_topic
+        where meeting_id = #{meetingId}
+        <if test="null != topicIdList and topicIdList.size() > 0">
+            and pkid in
+            <foreach collection="topicIdList" item="topicId" open="(" separator="," close=")">
+                #{topicId}
+            </foreach>
+        </if>
+        order by sort asc, sortStatus asc
+    </select>
+
+    <select id="findMeetingTopicBytaskTopicId" resultType="com.deskmedia.business.meeting.entity.MeetingTopic">
+        select
+            *
+        from tbl_meeting_topic
+        where task_topic_id = #{taskTopicId}
+    </select>
+
+
+
+
+
+
+    <select id="findMeetingTopicByIds" resultType="com.deskmedia.business.meeting.entity.MeetingTopic">
+        select mtt.* from tbl_meeting_topic mtt where mtt.PKID in
+        <foreach item="item" index="index" collection="topicIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+    <select id="getRoomManagerTopicList" resultType="com.deskmedia.business.meeting.entity.MeetingTopic">
+        SELECT DISTINCT
+        t.*
+        FROM
+        tbl_meeting_topic t
+        LEFT JOIN tbl_meeting m ON t.meeting_id = m.PKID AND m.deleted = 0
+        LEFT JOIN tbl_room_meeting r ON m.PKID = r.meeting_id
+        AND r.deleted = 0
+        LEFT JOIN tbl_boardroom br ON r.room_no = br.room_no
+        AND br.deleted = 0
+        LEFT JOIN tbl_room_user_rel rel ON br.room_no = rel.room_no
+        AND rel.user_id = #{userId}
+        WHERE
+        <if test="topicIds != null and topicIds.size() > 0">
+            t.PKID IN
+            <foreach item="item" index="index" collection="topicIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        AND (
+        rel.user_id IS NOT NULL OR
+        m.creator = #{userId}
+        OR m.originator = #{userId}
+        OR t.creator = #{userId}
+        )
+    </select>
+
+    <select id="getUserAttendTopicList" resultType="com.deskmedia.business.meeting.entity.MeetingTopic">
+        SELECT
+            *
+        FROM
+            tbl_topic_user
+        WHERE
+            user_id = #{userId}
+            <if test="topicIds != null and topicIds.size() > 0">
+                AND topic_id IN
+                <foreach item="item" index="index" collection="topicIds" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+          AND deleted = 0
+    </select>
+
+</mapper>

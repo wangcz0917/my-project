@@ -1,0 +1,360 @@
+<!--<?xml version="1.0" encoding="UTF-8"?>-->
+<!--<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">-->
+<!--<mapper namespace="com.deskmedia.business.meeting.mapper.MeetingAuditRecordMapper">-->
+<!--    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.MeetingAuditRecord">-->
+
+<!--        <result column="PKID" jdbcType="CHAR" property="pkid"/>-->
+<!--        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>-->
+<!--        <result column="user_id" jdbcType="CHAR" property="userId"/>-->
+<!--        <result column="status" jdbcType="INTEGER" property="status"/>-->
+<!--        <result column="remark" jdbcType="VARCHAR" property="remark"/>-->
+<!--        <result column="level" jdbcType="INTEGER" property="level"/>-->
+<!--        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>-->
+<!--        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>-->
+<!--        <result column="ext1" jdbcType="VARCHAR" property="ext1"/>-->
+<!--        <result column="ext2" jdbcType="VARCHAR" property="ext2"/>-->
+
+<!--    </resultMap>-->
+
+
+<!--    <resultMap id="findMeetingAuditRecordByUserId" type="com.deskmedia.business.meeting.entity.MeetingAuditRecord">-->
+
+<!--        <result column="PKID" jdbcType="CHAR" property="pkid"/>-->
+<!--        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>-->
+<!--        <result column="user_id" jdbcType="CHAR" property="userId"/>-->
+<!--        <result column="status" jdbcType="INTEGER" property="status"/>-->
+<!--        <result column="remark" jdbcType="VARCHAR" property="remark"/>-->
+<!--        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>-->
+<!--        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>-->
+<!--        <result column="ext1" jdbcType="VARCHAR" property="ext1"/>-->
+<!--        <result column="ext2" jdbcType="VARCHAR" property="ext2"/>-->
+
+<!--        <association property="meeting" javaType="com.deskmedia.business.meeting.entity.Meeting">-->
+<!--            <result column="mt_PKID" jdbcType="CHAR" property="pkid"/>-->
+<!--            <result column="mt_MeetingName" jdbcType="VARCHAR" property="meetingName"/>-->
+<!--            <result column="mt_OpenTime" jdbcType="TIMESTAMP" property="openTime"/>-->
+<!--            <result column="mt_CloseTime" jdbcType="TIMESTAMP" property="closeTime"/>-->
+<!--            <result column="mt_MStatus" jdbcType="INTEGER" property="status"/>-->
+<!--            <result column="mt_Originator" jdbcType="INTEGER" property="originator"/>-->
+<!--            <result column="mt_Creator" jdbcType="INTEGER" property="creator"/>-->
+<!--            <result column="mt_MType" jdbcType="INTEGER" property="type"/>-->
+<!--            <result column="mt_NavigationID" jdbcType="INTEGER" property="navigationId"/>-->
+
+<!--            <association property="originatorUser" javaType="com.deskmedia.business.user.entity.User">-->
+<!--                <result column="us_PKID" jdbcType="CHAR" property="pkid"/>-->
+<!--                <result column="us_Nickname" jdbcType="VARCHAR" property="nickname"/>-->
+<!--            </association>-->
+
+<!--        </association>-->
+
+
+<!--    </resultMap>-->
+
+<!--    <update id="updateMeetingAuditRecordStatusByMeetingIds">-->
+
+<!--        update tbl_meeting_audit_record set `Status` = #{auditRecordStatus} where meeting_id in-->
+<!--        <foreach collection="meetingIds" item="meetingId" open="(" separator="," close=")">-->
+<!--            #{meetingId}-->
+<!--        </foreach>-->
+
+<!--    </update>-->
+
+<!--    <delete id="deleteMeetingAuditRecordByMeetingIds">-->
+
+<!--        delete from tbl_meeting_audit_record where meeting_id in-->
+<!--        <foreach collection="meetingIds" item="meetingId" open="(" separator="," close=")">-->
+<!--            #{meetingId}-->
+<!--        </foreach>-->
+
+<!--    </delete>-->
+<!--    <delete id="deleteSameLevelOtherAuditRecord">-->
+<!--        delete from tbl_meeting_audit_record where meeting_id = #{meetingId} and `Level` = #{level} and PKID != #{currentAuditRecordId}-->
+<!--    </delete>-->
+
+<!--    <delete id="deleteOtherAuditRecord">-->
+<!--        delete from tbl_meeting_audit_record where meeting_id = #{meetingId}  and PKID != #{pkid}-->
+<!--    </delete>-->
+
+<!--    <delete id="deleteMeetingAuditRecordByAuditIds">-->
+<!--        delete from tbl_meeting_audit_record where PKID in-->
+<!--        <foreach collection="auditIds" item="auditId" open="(" separator="," close=")">-->
+<!--            #{auditId}-->
+<!--        </foreach>-->
+<!--    </delete>-->
+
+<!--    <select id="findMeetingAuditRecordByUserId" resultMap="findMeetingAuditRecordByUserId">-->
+
+<!--        SELECT-->
+<!--            mar.*,-->
+<!--            mt.PKID as mt_PKID,-->
+<!--            mt.meeting_name as mt_MeetingName,-->
+<!--            mt.open_time as mt_OpenTime,-->
+<!--            mt.close_time as mt_CloseTime,-->
+<!--            mt.status as mt_MStatus,-->
+<!--            mt.Originator as mt_Originator,-->
+<!--            mt.Creator as mt_Creator,-->
+<!--            mt.type as mt_MType,-->
+<!--            mt.navigation_id as mt_NavigationID,-->
+<!--            mtap.PKID as mtap_PKID,-->
+<!--            mtap.create_time as mtap_CreateTime,-->
+<!--            us.PKID as us_PKID,-->
+<!--            us.Nickname as us_Nickname-->
+
+<!--        FROM-->
+<!--            tbl_meeting_audit_record mar-->
+<!--        inner join tbl_meeting mt on mt.PKID = mar.meeting_id-->
+<!--        inner join tbl_meeting_appoint mtap on mtap.meeting_id = mt.PKID-->
+<!--        inner join tbl_room_meeting rmmt on rmmt.meeting_id = mt.PKID-->
+<!--        left join tbl_user us on us.PKID = mt.originator-->
+
+<!--        where rmmt.room_no = #{roomNo} and mar.user_id = #{userId}-->
+
+<!--        <if test="optionalConditions.meetingName != null">-->
+<!--            and (-->
+<!--                mt.meeting_name like CONCAT('%',#{optionalConditions.meetingName},'%')-->
+<!--                or us.user_name like CONCAT('%',#{optionalConditions.meetingName},'%')-->
+<!--            )-->
+<!--        </if>-->
+
+<!--        <if test="optionalConditions.meetingStartDate != null and optionalConditions.meetingEndDate != null">-->
+<!--            and DATE_FORMAT(mt.open_time, '%Y-%m-%d') between #{optionalConditions.meetingStartDate} and #{optionalConditions.meetingEndDate}-->
+<!--        </if>-->
+
+<!--        <if test="optionalConditions.auditStatus != null">-->
+<!--            and mar.Status = #{optionalConditions.auditStatus}-->
+<!--        </if>-->
+<!--        <if test="optionalConditions.notStatus != null">-->
+<!--            and mt.status not in-->
+<!--            <foreach item="item" index="index" collection="optionalConditions.notStatus" open="(" separator="," close=")">-->
+<!--                #{item}-->
+<!--            </foreach>-->
+<!--        </if>-->
+
+<!--        order by mar.Status asc, mt.PKID desc-->
+
+<!--    </select>-->
+
+<!--    <select id="findMeetingAuditRecordByMeetingId" resultType="com.deskmedia.business.meeting.entity.MeetingAuditRecord">-->
+<!--        select mtar.* from tbl_meeting_audit_record mtar where mtar.meeting_id = #{meetingID} ORDER BY mtar.PKID asc-->
+<!--    </select>-->
+
+<!--    <resultMap id="findMeetingAuditRecordMap" type="com.deskmedia.business.meeting.entity.MeetingAuditRecord">-->
+
+<!--        <result column="PKID" jdbcType="CHAR" property="pkid"/>-->
+<!--        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>-->
+<!--        <result column="user_id" jdbcType="CHAR" property="userId"/>-->
+<!--        <result column="status" jdbcType="INTEGER" property="status"/>-->
+<!--        <result column="remark" jdbcType="VARCHAR" property="remark"/>-->
+<!--        <result column="level" jdbcType="INTEGER" property="level"/>-->
+<!--        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>-->
+<!--        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>-->
+<!--        <result column="ext1" jdbcType="VARCHAR" property="ext1"/>-->
+<!--        <result column="ext2" jdbcType="VARCHAR" property="ext2"/>-->
+<!--        <result column="auditNickname" jdbcType="VARCHAR" property="auditNickname"/>-->
+
+<!--    </resultMap>-->
+
+<!--    <select id="findMeetingAuditRecord" resultMap="findMeetingAuditRecordMap">-->
+
+<!--        SELECT-->
+<!--            mtar.*,-->
+<!--            us.Nickname as auditNickname-->
+<!--        FROM-->
+<!--            tbl_meeting_audit_record mtar-->
+<!--        inner join tbl_user us on us.PKID = mtar.user_id-->
+
+<!--        where mtar.meeting_id = #{meetingId}-->
+
+<!--        <if test="optionalConditions != null">-->
+
+<!--            <if test="optionalConditions.status != null">-->
+<!--                and mtar.Status = #{optionalConditions.status}-->
+<!--            </if>-->
+
+<!--        </if>-->
+
+
+<!--        ORDER BY mtar.Level asc-->
+
+<!--    </select>-->
+
+
+<!--    <resultMap id="findMeetingAuditDetailMap" type="com.deskmedia.business.meeting.entity.Meeting">-->
+
+<!--        <id column="PKID" jdbcType="CHAR" property="pkid"/>-->
+<!--        <result column="external_key" jdbcType="VARCHAR" property="externalKey"/>-->
+<!--        <result column="room_no" jdbcType="VARCHAR" property="roomNo"/>-->
+<!--        <result column="meeting_temp_id" jdbcType="CHAR" property="meetingTemplateId"/>-->
+<!--        <result column="navigation_id" jdbcType="CHAR" property="navigationId"/>-->
+<!--        <result column="meeting_name" jdbcType="VARCHAR" property="meetingName"/>-->
+<!--        <result column="meeting_schedule" jdbcType="VARCHAR" property="meetingSchedule"/>-->
+<!--        <result column="open_time" property="openTime"/>-->
+<!--        <result column="close_time" property="closeTime"/>-->
+<!--        <result column="real_open_time" property="realOpenTime"/>-->
+<!--        <result column="real_close_time" property="realCloseTime"/>-->
+<!--        <result column="Introduction" jdbcType="VARCHAR" property="introduction"/>-->
+<!--        &lt;!&ndash;大屏欢迎词，用于预开始会议大屏显示的内容&ndash;&gt;-->
+<!--        <result column="secretLevel" jdbcType="INTEGER" property="secretLevel"/>-->
+<!--        <result column="status" jdbcType="INTEGER" property="status"/>-->
+<!--        <result column="type" jdbcType="INTEGER" property="type"/>-->
+<!--        <result column="creator" jdbcType="INTEGER" property="creator"/>-->
+<!--        <result column="create_time" property="createTime"/>-->
+<!--        <result column="sort" jdbcType="INTEGER" property="sort"/>-->
+<!--        <result column="encrypt_level" jdbcType="INTEGER" property="encryptLevel"/>-->
+<!--        <result column="meeting_password" jdbcType="VARCHAR" property="meetingPassword"/>-->
+<!--        <result column="ext1" jdbcType="VARCHAR" property="ext1"/>-->
+<!--        <result column="ext2" jdbcType="VARCHAR" property="ext2"/>-->
+<!--        <result column="ext3" jdbcType="VARCHAR" property="ext3"/>-->
+<!--        <result column="remind_type" jdbcType="INTEGER" property="remindType"/>-->
+
+<!--        <association property="createUser" javaType="com.deskmedia.business.user.entity.User">-->
+<!--            <id column="create_us_PKID" jdbcType="INTEGER" property="pkid"/>-->
+<!--            <result column="create_us_Nickname" jdbcType="VARCHAR" property="nickname"/>-->
+<!--        </association>-->
+
+<!--        <association property="originatorUser" javaType="com.deskmedia.business.user.entity.User">-->
+<!--            <id column="originator_us_PKID" jdbcType="INTEGER" property="pkid"/>-->
+<!--            <result column="originator_us_Nickname" jdbcType="VARCHAR" property="nickname"/>-->
+<!--        </association>-->
+
+
+<!--        <association property="boardroom" javaType="com.deskmedia.business.room.entity.Boardroom">-->
+
+<!--            <id column="bdrm_PKID" jdbcType="INTEGER" property="pkid"/>-->
+<!--            <result column="bdrm_RoomNo" jdbcType="VARCHAR" property="roomNo"/>-->
+<!--            <result column="bdrm_RoomName" jdbcType="VARCHAR" property="roomName"/>-->
+<!--            <result column="bdrm_DirectionForUse" jdbcType="VARCHAR" property="directionForUse"/>-->
+<!--            <result column="bdrm_RType" jdbcType="INTEGER" property="type"/>-->
+<!--            <result column="bdrm_RStatus" jdbcType="INTEGER" property="status"/>-->
+<!--            <result column="bdrm_Sort" jdbcType="INTEGER" property="sort"/>-->
+<!--            <result column="bdrm_Ext1" jdbcType="VARCHAR" property="ext1"/>-->
+<!--            <result column="bdrm_Ext2" jdbcType="VARCHAR" property="ext2"/>-->
+<!--            <result column="bdrm_Ext3" jdbcType="VARCHAR" property="ext3"/>-->
+<!--            <result column="bdrm_LayoutChart" jdbcType="INTEGER" property="layoutChart"/>-->
+<!--            <result column="bdrm_externalKey" jdbcType="VARCHAR" property="externalKey"/>-->
+
+<!--        </association>-->
+
+<!--    </resultMap>-->
+
+<!--    <select id="findMeetingAuditDetail" resultMap="findMeetingAuditDetailMap">-->
+
+<!--        SELECT-->
+<!--            mt.*,-->
+<!--            create_us.PKID as create_us_PKID,-->
+<!--            create_us.Nickname as create_us_Nickname,-->
+<!--            originator_us.PKID as originator_us_PKID,-->
+<!--            originator_us.Nickname as originator_us_Nickname,-->
+<!--            mtap.PKID as mtap_PKID,-->
+<!--            mtap.meeting_id as mtap_MeetingID,-->
+<!--            mtap.Status as mtap_Status,-->
+<!--            mtap.create_time as mtap_CreateTime,-->
+<!--            mtap.update_time as mtap_UpdateTime,-->
+<!--            mtap.Creator as mtap_Creator,-->
+<!--            mtap.Ext1 as mtap_Ext1,-->
+<!--            mtap.Ext2 as mtap_Ext2,-->
+<!--            bdrm.PKID as bdrm_PKID,-->
+<!--            bdrm.room_no as bdrm_RoomNo,-->
+<!--            bdrm.room_name as bdrm_RoomName,-->
+<!--            bdrm.direction_for_use as bdrm_DirectionForUse,-->
+<!--            bdrm.type as bdrm_RType,-->
+<!--            bdrm.status as bdrm_RStatus,-->
+<!--            bdrm.Sort as bdrm_Sort,-->
+<!--            bdrm.Ext1 as bdrm_Ext1,-->
+<!--            bdrm.Ext2 as bdrm_Ext2,-->
+<!--            bdrm.Ext3 as bdrm_Ext3,-->
+<!--            bdrm.layout_chart as bdrm_LayoutChart,-->
+<!--            bdrm.external_key as bdrm_externalKey-->
+
+<!--        FROM-->
+<!--            tbl_meeting mt-->
+<!--        left join tbl_user create_us on create_us.PKID = mt.Creator-->
+<!--        LEFT JOIN tbl_user originator_us on originator_us.PKID = mt.Originator-->
+<!--        left join tbl_meeting_appoint mtap on mtap.meeting_id = mt.PKID-->
+<!--        left join tbl_room_meeting rmmt on rmmt.meeting_id = mt.PKID-->
+<!--        left join tbl_boardroom bdrm on bdrm.room_no = rmmt.room_no-->
+
+<!--        where mt.PKID = #{meetingId}-->
+
+<!--    </select>-->
+
+
+<!--    <select id="findAuditUsers" resultType="com.deskmedia.business.user.entity.User" resultMap="com.deskmedia.business.user.mapper.UserMapper.userContainDetailMap">-->
+
+<!--        SELECT-->
+<!--            us.*,-->
+<!--            usd.PKID as usd_PKID,-->
+<!--            usd.user_id as usd_user_id,-->
+<!--            usd.ding_user_id as usd_ding_user_id,-->
+<!--            usd.wechat_user_id as usd_wechat_user_id,-->
+<!--            usd.wechat_public_open_id as usd_wechat_public_open_id,-->
+<!--            usd.wechat_mini_open_id as usd_wechat_mini_open_id,-->
+<!--            usd.wechat_union_id as usd_wechat_union_id,-->
+<!--            usd.wecom_user_id as usd_wecom_user_id,-->
+<!--            usd.mac_check_click as usd_mac_check_click,-->
+<!--            usd.mac_check_usb as usd_mac_check_usb,-->
+<!--            usd.create_time as usd_create_time,-->
+<!--            usd.creator as usd_creator,-->
+<!--            usd.update_time as usd_update_time,-->
+<!--            usd.updater as usd_updater,-->
+<!--            usd.deleted as usd_deleted-->
+
+<!--        FROM-->
+<!--            tbl_meeting_audit_record mtrd-->
+<!--        left join tbl_user us ON mtrd.user_id = us.PKID-->
+<!--        left join tbl_user_detail usd on usd.user_id = us.PKID-->
+
+<!--        where mtrd.meeting_id = #{meetingId}-->
+
+<!--        <if test="auditStatus != null">-->
+<!--            and mtrd.Status = #{auditStatus}-->
+<!--        </if>-->
+
+<!--        order by mtrd.Level asc-->
+
+<!--    </select>-->
+
+<!--    <select id="queryCountEffective" resultType="java.lang.Integer">-->
+<!--        SELECT-->
+<!--        count( 1 )-->
+<!--        FROM-->
+<!--        tbl_meeting_audit_record mar-->
+<!--        inner join tbl_meeting mt on mt.PKID = mar.meeting_id-->
+<!--        inner join tbl_meeting_appoint mtap on mtap.meeting_id = mt.PKID-->
+<!--        inner join tbl_room_meeting rmmt on rmmt.meeting_id = mt.PKID-->
+
+<!--        where 1=1-->
+
+<!--        <if test="@com.deskmedia.base.BaseEntity@validPrimaryKey(userId)">-->
+<!--            and mar.user_id = #{userId}-->
+<!--        </if>-->
+
+<!--        <if test="status !=null">-->
+<!--            and mar.status = #{status}-->
+<!--        </if>-->
+<!--          &lt;!&ndash; 会议状态不等于未完成的状态&ndash;&gt;-->
+<!--        and mt.status !=8-->
+<!--    </select>-->
+
+<!--    &lt;!&ndash;根据审批记录查询对应的会议室信息集合&ndash;&gt;-->
+<!--    <select id="findMeetingRoomListByAuditRecord" resultType="com.deskmedia.business.room.entity.RoomMeeting">-->
+<!--        SELECT rmmt.* FROM tbl_meeting_audit_record mar-->
+<!--        inner join tbl_meeting mt on mt.PKID = mar.meeting_id-->
+<!--        inner join tbl_meeting_appoint mtap on mtap.meeting_id = mt.PKID-->
+<!--        inner join tbl_room_meeting rmmt on rmmt.meeting_id = mt.PKID-->
+<!--        where 1=1-->
+<!--        <if test="@com.deskmedia.base.BaseEntity@validPrimaryKey(userId)">-->
+<!--            and mar.user_id = #{userId}-->
+<!--        </if>-->
+<!--        <if test="status !=null">-->
+<!--            and mar.status = #{status}-->
+<!--        </if>-->
+<!--        &lt;!&ndash; 会议状态是在审核中的&ndash;&gt;-->
+<!--        and mt.status = 9-->
+<!--    </select>-->
+
+<!--    <select id="findAuditRecordByMeetingId" resultMap="BaseResultMap">-->
+<!--        select * from tbl_meeting_audit_record where meeting_id = #{meetingId} limit 1-->
+<!--    </select>-->
+
+<!--</mapper>-->

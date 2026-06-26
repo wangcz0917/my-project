@@ -1,0 +1,324 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#sysConfig {
+    width: 100%;
+    overflow:hidden;
+    overflow-y: auto;
+
+    .sysConfigHeader {
+        width: 100%;
+        height: 1.5rem;
+        line-height: 1.5rem;
+        padding-bottom: 0.5rem;
+        text-align: left;
+        font-size: var(--font-size-x24);
+        .box();
+        .boxVCenter();
+
+        &::before {
+            content: "";
+            width: 1rem;
+            height: 1rem;
+            display: block;
+            .contain();
+            margin-right: 0.5rem;
+        }
+    }
+
+    .sysConfigMain {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        .sysConfigItem {
+            width: calc(100% / 4 - 0.75rem);
+            margin-right: 1rem;
+            margin-bottom: 1rem;
+            padding: 0.8rem 0;
+            .box();
+            .boxV();
+            .boxVCenter();
+            font-size: var(--font-size-x22);
+            // background: fade(#fff, 7%);
+            border-radius: var(--box-small-radius);
+
+            &:nth-child(4n) {
+                margin-right: 0;
+            }
+
+            &>div {
+                width: 100%;
+                height: 1.5rem;
+                line-height: 1.5rem;
+                text-align: center;
+
+                &:first-child {
+                    font-size: var(--font-size-x22);
+                }
+
+                &:last-child {
+                    font-size: var(--font-size-x20);
+                    // opacity: 0.5;
+                }
+            }
+        }
+
+        .sysConfigBox {
+            width: calc(100% / 2 - 0.5rem);
+            box-sizing: border-box;
+            margin: 0 1rem 1rem 0;
+            padding: 0.8rem 0;
+            .box();
+            .boxVCenter();
+            font-size: var(--font-size-x22);
+            position: relative;
+            // background: fade(#fff, 7%);
+            border-radius: var(--box-small-radius);
+
+            &:nth-child(2n) {
+                margin-right: 0;
+            }
+
+            &>div:first-child {
+                width: 100%;
+                height: 100%;
+                padding: 0 1rem;
+                .boxNum();
+                text-align: left;
+
+                &>div:first-child {
+                    font-size: var(--font-size-x22);
+                    height: 1.8rem;
+                    line-height: 1.8rem;
+                }
+
+                &>div:last-child {
+                    font-size: var(--font-size-x18);
+                    height: 1rem;
+                    // opacity: 0.5;
+                }
+            }
+
+            &>div:last-child {
+                width: 5rem;
+                height: 100%;
+                padding: 0 1rem;
+                .box();
+                .boxVCenter();
+                .boxCenter(flex-end);
+
+                span {
+                    .box();
+                    .boxVCenter();
+                    .boxCenter(flex-end);
+                    font-size: var(--font-size-x24);
+
+                    &::after {
+                        content: "";
+                        width: 1.2rem;
+                        height: 1.2rem;
+                        display: block;
+                        // background: url("../theme/artblue/images/icon-right.png") no-repeat;
+                        .contain();
+                        margin-left: 0.5rem;
+                    }
+                }
+            }
+        }
+    }
+}
+
+#configFontSize {
+    width: 25rem;
+    height: auto;
+    top: calc(50% - 9rem);
+    left: calc(50% - 12.5rem);
+
+    ul {
+        padding: 0 1.5rem;
+
+        li {
+            width: auto;
+            height: 2.4rem;
+            // border: 1px fade(#999, 30%) solid;
+            margin-bottom: 1rem;
+            border-radius: var(--box-small-radius);
+            font-size: var(--font-size-x22);
+            // color: #333;
+            padding: 0 0.5rem;
+            .box();
+            .boxVCenter();
+            justify-content: space-between;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            &::after {
+                content: "";
+                width: 1.2rem;
+                height: 1.2rem;
+                display: block;
+                // background: url("../theme/artblue/images/icon-select.png") no-repeat;
+                .contain();
+            }
+
+            &.active {
+                // color: #2D87F0;
+                // border: 1px #2D87F0 solid;
+
+                &::after {
+                    // background: url("../theme/artblue/images/icon-select-active.png") no-repeat;
+                }
+            }
+        }
+    }
+}
+
+#configClickAnimte,
+#configLangChange,
+#configFlipAnimte {
+    width: 25rem;
+    height: auto;
+    top: calc(50% - 5rem);
+    left: calc(50% - 12.5rem);
+
+    ul {
+        padding: 0 1.5rem;
+
+        li {
+            width: auto;
+            height: 2.4rem;
+            // border: 1px fade(#999, 30%) solid;
+            margin-bottom: 1rem;
+            border-radius: var(--box-small-radius);
+            font-size: var(--font-size-x22);
+            // color: #333;
+            padding: 0 0.5rem;
+            .box();
+            .boxVCenter();
+            justify-content: space-between;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            &::after {
+                content: "";
+                width: 1.2rem;
+                height: 1.2rem;
+                display: block;
+                // background: url("../theme/artblue/images/icon-select.png") no-repeat;
+                .contain();
+            }
+
+            &.active {
+                // color: #2D87F0;
+                // border: 1px #2D87F0 solid;
+
+                &::after {
+                    // background: url("../theme/artblue/images/icon-select-active.png") no-repeat;
+                }
+            }
+        }
+    }
+}
+
+#configThemeChange {
+    width: 25rem;
+    height: 15rem;
+    top: calc(50% - 7.5rem);
+    left: calc(50% - 12.5rem);
+
+    .formBoxMainTxt {
+        height: 100%;
+        overflow: hidden;
+        overflow-x: auto;
+        margin-left: 1rem;
+        margin-right: 1rem;
+
+        ul {
+            .box();
+            .boxVCenter();
+            .boxCenter();
+
+            li {
+                width: 9rem;
+                height: calc(9rem / 16 * 9);
+                font-size: var(--font-size-x24);
+                text-align: center;
+                padding: 0.5rem;
+                // border: 1px fade(#999, 30%) solid;
+                border-radius: var(--box-radius);
+                margin-right: 1rem;
+
+                &:last-child {
+                    margin-right: 0;
+                }
+
+                &::after {
+                    content: "";
+                    width: 1.2rem;
+                    height: 1.2rem;
+                    display: block;
+                    // background: url("../theme/artblue/images/icon-select.png") no-repeat;
+                    .contain();
+                    margin: 0 auto;
+                }
+
+                div {
+                    width: 100%;
+                    height: 100%;
+                    .contain();
+
+                    &.red {
+                        background: url("../images/red.png") no-repeat;
+                    }
+
+                    &.artblue {
+                        background: url("../images/artblue.png") no-repeat;
+                    }
+                }
+
+                span {
+                    height: 2.4rem;
+                    line-height: 2.8rem;
+                    text-align: center;
+                    // color: #333;
+                    display: block;
+                }
+
+                &.active {
+                    // border: 1px #2D87F0 solid;
+
+                    &::after {
+                        // background: url("../theme/artblue/images/icon-select-active.png") no-repeat;
+                    }
+
+                    div {}
+
+                    span {
+                        // color: #2D87F0;
+                    }
+
+                }
+            }
+        }
+    }
+}

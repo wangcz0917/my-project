@@ -1,0 +1,395 @@
+// 加载主题样式
+.loadThemeLess() {
+  & when (@doorLoadThemeBlue =true) {
+      @import "../theme/artblue/css.less";
+  }
+
+  & when (@doorLoadThemeRed =true) {
+      @import "../theme/red/css.less";
+  }
+
+  & when (@doorLoadThemeBlack =true) {
+      @import "../theme/black/css.less";
+  }
+}
+
+.loadThemeLess();
+
+#roomDetails {
+  padding: 1.3rem 3.48rem 0 3.48rem;
+
+  .roomBrief {
+    height: 14.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      transform: translate(0, -50%);
+      width: 100%;
+      height: 0.09rem;
+      // background: fade(#000,40%);
+      bottom: 0.09rem;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 0.09rem;
+      // background: fade(#fff,40%);
+      opacity: 0.3;
+      bottom: 0;
+    }
+
+
+    .roomNameBox {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+
+      .roomName {
+        font-size: 2.78rem;
+        // color: #fff;
+        margin-bottom: 1.22rem;
+      }
+
+      .roomTemperature {
+        width: 24.39rem;
+        height: 2.61rem;
+        // background: fade(#000,50%);
+        border-radius: 2.96rem;
+        display: flex;
+        align-items: center;
+        padding: 0 1.22rem;
+        box-sizing: border-box;
+        opacity: 0.5;
+
+        &>div {
+          position: relative;
+
+          &::after {
+            content: "";
+            display: inline-block;
+            // background-color: #FFFFFF;
+            width: 0.09rem;
+            height: 1.04rem;
+            opacity: 0.2;
+            margin: 0 0.5rem 0 0.5rem;
+            vertical-align: middle;
+          }
+        }
+
+        &>div:nth-child(3) {
+          margin-right: 0;
+
+          &::after {
+            content: none;
+          }
+        }
+
+        &>div>span {
+          color: #FFFFFF;
+          font-size: 1.04rem;
+        }
+
+        &>div>span:nth-child(2) {
+          color: #00C850;
+        }
+      }
+    }
+
+    .roomDevice {
+      display: flex;
+
+      .roomDeviceList {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1.74rem;
+
+        // img{
+        //   width: 2.78rem;
+        //   height: 2.78rem;
+        //   margin-bottom: 0.35rem;
+        // }
+
+        .deviceImg {
+          width: 2.78rem;
+          height: 2.78rem;
+          margin-bottom: 0.35rem;
+          background-size: 100% !important;
+        }
+
+        .haveDevice1 {
+          // .background("@{imgurlNew}/haveDevice1.png");
+        }
+
+        .noDevice2 {
+          // .background("@{imgurlNew}/noDevice2.png");
+        }
+
+        .noDevice3 {
+          // .background("@{imgurlNew}/noDevice3.png");
+        }
+
+        .noDevice4 {
+          // .background("@{imgurlNew}/noDevice4.png");
+        }
+
+        .noDevice5 {
+          // .background("@{imgurlNew}/noDevice5.png");
+        }
+
+        .noDevice6 {
+          // .background("@{imgurlNew}/noDevice6.png");
+        }
+
+        .roomDeviceText {
+          // color: #FFFFFF;
+          font-size: 1.04rem;
+          opacity: 0.5;
+        }
+
+        .roomDeviceTextActive {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  .roomDate {
+    margin-top: 2.61rem;
+
+    .roomDateTitleBox {
+      display: flex;
+      align-items: center;
+
+      // &>img{
+      //   width: 1.39rem;
+      //   height: 1.39rem;
+      //   margin-right: 0.78rem;
+      // }
+      .reservationDateIcon {
+        width: 1.39rem;
+        height: 1.39rem;
+        margin-right: 0.78rem;
+        //   .background("@{imgurlNew}/reservationDateIcon.png");
+        background-size: 100%;
+      }
+
+      .roomTimeTitle {
+        // color: #FFFFFF;
+        font-size: 1.39rem;
+        margin-right: 1.39rem;
+      }
+
+      .timeTitle {
+        margin-right: 0.2rem;
+      }
+
+      .switchBox {
+        width: 5.22rem;
+        height: 2.61rem;
+        // border: 0.06rem solid fade(#fff,20%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 0.87rem;
+        border-radius: 0.52rem;
+
+        .switchRingth,
+        .switchLeft {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          height: 100%;
+
+          .arrow {
+            width: 0.7rem;
+            height: 0.7rem;
+            //   .background("@{imgurlNew}/arrow.png");
+            background-size: 100%;
+          }
+        }
+
+        .switchLeftActive {
+          opacity: 0.3;
+        }
+
+        .switchRingthActive {
+          opacity: 0.3;
+        }
+
+        .switchLeftLine,
+        .switchRingthLine {
+          width: 2px;
+          height: 1.13rem;
+          // background: fade(#000,40%);
+          vertical-align: middle;
+        }
+
+        .switchRingthLine {
+          // background: fade(#fff,40%);
+          opacity: 0.3;
+        }
+
+        .switchRingth {
+          transform: rotate(180deg);
+        }
+
+
+
+      }
+
+    }
+
+    .timeDay {
+      font-size: 1.22rem;
+      // color: #FFA200;
+    }
+
+
+    .roomTimeBox {
+      margin-top: 1.74rem;
+      display: flex;
+      flex-wrap: wrap;
+      margin-left: 2.17rem;
+
+      .roomTimeList {
+        width: 4.35rem;
+        height: 4.35rem;
+        // background: fade(#fff, 10%);
+        border-radius: 0.7rem;
+        margin-right: 0.87rem;
+        margin-bottom: 0.87rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        // color: #fff;
+        flex-shrink: 0;
+
+        .roomTime {
+          font-size: 1.22rem;
+          margin-bottom: 0.2rem;
+        }
+
+        .roomTimePM {
+          font-size: 0.87rem;
+        }
+
+      }
+
+      .expiration {
+        // color: fade(#fff, 30%);
+        border: none !important;
+      }
+
+      .selectedLi {
+        // background: linear-gradient(180deg, fade(#372300, 10%) 0%, fade(#2e1d00, 13%) 100%);
+        // box-shadow: inset 0rem 0rem 1.3rem 0rem fade(#ffa200, 60%);
+        // border: 1px solid fade(#ffa200, 60%);
+        // color: #FFA200;
+        box-sizing: border-box;
+      }
+
+      .occupied {
+        // color: #FFA200;
+        // background: fade(#ffa200,10%);
+      }
+    }
+  }
+
+  .roomBottom {
+    position: absolute;
+    bottom: 0;
+    height: 6.13rem;
+    width: 100%;
+    left: 0;
+    // background-color: fade(#000,30%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.87rem 0 1.74rem;
+    box-sizing: border-box;
+
+    .roomReservatBtn {
+      display: flex;
+      width: 16.66rem;
+
+      .reservationBtn,
+      .fastReservationBtn {
+        height: 4.35rem;
+        width: 100%;
+      }
+
+      .fastReservationBtn {
+        flex-direction: column;
+        font-size: 1.39rem;
+        // color: #00C850;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        // .background("@{imgurlNew}/fastIBg.png");
+        background-size: 100% 100%;
+        margin-left: 1rem;
+
+        .fastReservationBtnImg {
+          width: 1.04rem;
+          height: 1.04rem;
+          // .background("@{imgurlNew}/fastIcon.png");
+          background-size: 100%;
+          display: inline-block;
+        }
+
+        span {
+          font-size: 1.22rem;
+        }
+
+        .fastText {
+          font-size: 1.04rem;
+        }
+      }
+
+      .reservationBtn {
+        font-size: 1.39rem;
+        // color: #FFA200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        // .background("@{imgurlNew}/minReservationBg.png");
+        background-size: 100% 100%;
+
+        .reservationBtnImg {
+          width: 1.22rem;
+          height: 1.22rem;
+          margin-right: 1.04rem;
+          // .background("@{imgurlNew}/reservationIcon.png");
+          background-size: 100%;
+          vertical-align: middle;
+        }
+      }
+    }
+
+    .reservationNum {
+
+      .reservationNumText,
+      .rNum {
+        font-size: 1.22rem;
+        // color: #FFFFFF;
+        opacity: 0.5;
+      }
+
+      .rNum {
+        opacity: 1;
+      }
+    }
+  }
+}

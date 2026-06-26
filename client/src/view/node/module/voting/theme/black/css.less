@@ -1,0 +1,116 @@
+.black {
+    #votingDiv {
+        .votingDivMain {
+
+            .itemTop {
+
+                // 标题
+                span {
+                    &::before {
+                        background: url("./images/tagt.png") no-repeat center;
+                    }
+                }
+            }
+
+            .itemMainTitle {
+                background: fade(#000,5%);
+
+                &::before {
+                    background-image: -moz-linear-gradient(to right, fade(#fff,0%) 0%, fade(#fff,5%) 50%, fade(#fff,0%) 100%); // FF 3.6+
+                    background-image: -webkit-linear-gradient(to right, fade(#fff,0%) 0%, fade(#fff,5%) 50%, fade(#fff,0%) 100%); // Safari 4+, Chrome 2+
+                    background-image: -webkit-linear-gradient(to right, fade(#fff,0%) 0%, fade(#fff,5%) 50%, fade(#fff,0%) 100%); // Safari 5.1+, Chrome 10+
+                    background-image: -o-linear-gradient(to right, fade(#fff,0%) 0%, fade(#fff,5%) 50%, fade(#fff,0%) 100%); // Opera 11.10
+                    background-image: linear-gradient(to right, fade(#fff,0%) 0%, fade(#fff,5%) 50%, fade(#fff,0%) 100%); // Standard, IE10
+                }
+            }
+
+            // 投票列表外框
+            .itemMainF {
+                background: fade(#000,5%);
+
+                .itemMainFT::before {
+                    background: url("./images/resulttag.png") no-repeat center;
+                }
+
+                // 投票列表
+                ul {
+
+                    li {
+                        color: #fff;
+
+                        &::before {
+                            // background-color: #fff;
+                            border:1px #fff solid;
+                        }
+
+                        &.active {
+                            color: #00d2ff;
+
+                            &::before {
+                                background: #00d2ff url("./images/tagyes.png") no-repeat center;
+                                border:1px #00d2ff solid;
+                            }
+                        }
+                    }
+                }
+
+                // 同意反对
+                .itemMainFC {
+
+                    dl {
+                        box-shadow: 0 0.05em 0.1em fade(#000,20%);
+
+                        &:active {
+                            opacity: 0.8;
+                            transform: translateY(2px);
+                        }
+
+                        &.voteBtn1 {
+                            background: var(--btn-ok-bgcolor);
+
+                            dd {
+                                background: #fff url("./images/tag1.png") no-repeat center;
+                            }
+                        }
+
+                        &.voteBtn2 {
+                            background: var(--btn-danger-bgcolor);
+
+                            dd {
+                                background: #fff url("./images/tag2.png") no-repeat center;
+                            }
+                        }
+
+                        &.voteBtn3 {
+                            background: var(--btn-warning-bgcolor);
+
+                            dd {
+                                background: #fff url("./images/tag3.png") no-repeat center;
+                            }
+                        }
+
+                        dd {}
+
+                        dt {}
+                    }
+                }
+
+                .itemMainFB {
+                    border-top: 1px fade(#fff,5%) solid;
+
+                    .itemMainFBTxt {
+                        &::before {
+                            background: url("./images/tagb.png") no-repeat center;
+                        }
+
+                        span {
+                            color: #00d2ff;
+                        }
+                    }
+
+                    .itemMainFBBtn {}
+                }
+            }
+        }
+    }
+}

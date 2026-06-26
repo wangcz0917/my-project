@@ -1,0 +1,79 @@
+.black {
+    #userCenter {
+
+        .userCenterContent {
+            .userCenterMenu {
+
+                ul {
+
+                    li {
+
+                        &.active {
+                            span {
+                                color: #2DD2FC;
+                            }
+                        }
+
+                        &[data-type="userInfo"] {
+                            &::before {
+                                background-image: url("./images/icon00.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon01.png");
+                            }
+                        }
+
+                        &[data-type="userMeeting"] {
+                            &::before {
+                                background-image: url("./images/icon10.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon11.png");
+                            }
+                        }
+
+                        &[data-type="userFiles"] {
+                            &::before {
+                                background-image: url("./images/icon20.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon21.png");
+                            }
+                        }
+
+                        &[data-type="userTask"] {
+                            &::before {
+                                background-image: url("./images/icon30.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon31.png");
+                            }
+                        }
+
+                        &[data-type="userApprove"] {
+                            &::before {
+                                background-image: url("./images/icon40.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon41.png");
+                            }
+                        }
+
+                        &::after {
+                            background: linear-gradient(to right, fade(#fff,0%), fade(#fff,30%), fade(#fff,0%));
+                        }
+                    }
+
+                    &>i {
+                        background: fade(#2bd3fc, 15%);
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,56 @@
+.artblue {
+    #loginType {
+
+        &>div.loginTypeMain {
+            // .bgcolorS(#005ba7, #004b91);
+            background:#fff;
+            box-shadow: 0 0.5em 1em fade(#000,30%);
+
+            div.loginTypeMaintag {
+
+                i {
+                    background: url("./images/tag.png") no-repeat center;
+                }
+            }
+
+
+
+            div.loginTypeMainBtn {
+
+                li {
+                    background: #fff;
+                    color: #2a5082;
+                    border:1px #0192ff solid;
+
+                    &.card {
+                        i {
+                            background: url("./images/card.png") no-repeat center;
+                        }
+                    }
+
+                    &.face {
+                        i {
+                            background: url("./images/face.png") no-repeat center;
+                        }
+                    }
+
+                    &.hand {
+                        i {
+                            background: url("./images/hand.png") no-repeat center;
+                        }
+                    }
+
+                    &:active {
+                        // .bgcolorS(#00bffa, #015fea);
+                        background:#0192ff;
+                        color: #fff;
+                    }
+                }
+            }
+        }
+
+        &>div.loginTypeBg {
+            background: fade(#000,25%);
+        }
+    }
+}

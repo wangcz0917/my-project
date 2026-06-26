@@ -1,0 +1,174 @@
+.black {
+
+    #summaryBox {
+        background-color: #F2F4F4;
+        color: #333;
+
+        .summaryBoxTop {
+            background-color: #fff;
+            border-bottom: 1px #F2F4F4 solid;
+
+            .summaryBoxTopStatus {
+                &::before {
+                    opacity: 0.2;
+                }
+            }
+
+            .summaryBoxTopTitle {
+
+                .summaryBoxTopTitleText {
+                     &.show-decoration {
+                         position: relative; // 通常需要为伪元素设置position
+
+                    &::after {
+                        background: url("./images/more.png") no-repeat center;
+                    }
+                  }
+                }
+            }
+        }
+
+        .topBtn {
+            .topBarClose {
+                background: fade(#000,5%) url("./images/close.png") no-repeat center;
+            }
+        }
+
+        .summaryBoxMain {
+
+            &>div {
+                background-color: #fff;
+
+                .summaryBoxMainItem {
+                    border-bottom: 1px fade(#333333,10%) solid;
+
+                    .summaryBoxMainItemTop {
+
+                        .summaryBoxMainItemUser {
+
+                            &::before {
+                                background-image: linear-gradient(to bottom, #2dd2fc, #2d98fc);
+                                color: #fff;
+                            }
+
+                            span {
+                                color: #666666;
+                            }
+                        }
+
+                        .summaryBoxMainItemEdit {
+
+                            span {
+
+                                &.summaryBoxMainItemEditUser {
+                                    &::before {
+                                        background: url("./images/info.png") no-repeat center;
+                                    }
+                                }
+
+                                &.summaryBoxMainItemEditAdd {
+                                    &::before {
+                                        background: url("./images/add.png") no-repeat center;
+                                    }
+
+                                    &::after {
+                                        background-color: fade(#333333,20%);
+                                    }
+
+                                }
+
+                                &.summaryBoxMainItemEditDel {
+                                    &::before {
+                                        background: url("./images/del.png") no-repeat center;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                }
+            }
+        }
+
+        .summaryBoxPlay {
+            background-color: #fff;
+            box-shadow: 0 0 1rem fade(#000,10%);
+
+            .summaryBoxPlayTool {
+
+                .audio-player {
+
+                    #playPauseBtn {
+                        box-shadow: 0 0 0 1px fade(#2a86f0, 70%);
+                        background: url("./images/play.png") no-repeat 0.6rem center;
+
+                        &.play {
+                            background: url("./images/pause.png") no-repeat center center;
+                        }
+                    }
+
+                    #timeSlider {
+                        background: linear-gradient(fade(#2a86f0, 70%), fade(#2a86f0, 70%)) no-repeat;
+                    }
+
+                    input[type=range]::-ms-thumb,
+                    input[type=range]::-moz-range-thumb,
+                    input[type=range]::-webkit-slider-thumb,
+                    input[type=range]::-ms-fill-lower,
+                    input[type=range]::-ms-fill-upper {
+                        background: #fff;
+                        box-shadow: inset 0 0 0 0.3rem var(--btn-default-bgcolor), 0 0 0.5rem var(--btn-default-bgcolor);
+                    }
+
+                    input[type=range]::-ms-track,
+                    input[type=range]::-moz-range-track,
+                    input[type=range]::-webkit-slider-runnable-track {
+                        background-color: fade(#000,5%);
+                    }
+                }
+            }
+
+            .summaryBoxPlayBtn {
+                background: #fff url("./images/hide.png") no-repeat center;
+                box-shadow: 0 -0.3rem 0.3rem fade(#000,10%);
+
+                &.hide {
+                    box-shadow: 0 0.3rem 0.3rem fade(#000,10%);
+                }
+
+            }
+
+            .summaryBoxPlayMin {
+                background-color: #fff;
+                box-shadow: 0 0 0.3rem fade(#000,10%);
+
+                #summaryBoxPlayMinBtn {
+                    box-shadow: 0 0 0 1px fade(#2a86f0, 70%);
+                    background: url("./images/play.png") no-repeat 0.6rem center;
+
+                    &.play {
+                        background: url("./images/pause.png") no-repeat center center;
+                    }
+
+                    &::after {
+                        border: 0.5rem #fff solid;
+                    }
+                }
+            }
+        }
+
+        .summaryBoxTopic {
+            background-color: #F2F4F4;
+
+            .itemLi {
+                background-color: #fff;
+
+                div {
+                    &:nth-child(n+2) {
+                        color: #999;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,86 @@
+.red {
+    #resultDiv {
+        .resultDivMain {
+            color: #333;
+
+            .itemTop {
+                border-bottom: 1px #F1DBDB solid;
+
+                &::after {
+                    background: url("./images/tag.png") no-repeat center right;
+                }
+
+                // 标题
+                .itemTopTitle {
+
+                    &::before {
+                        background: url("./images/tagt.png") no-repeat center;
+                    }
+                }
+
+                .itemTopMain {
+                    li {
+                        color: #333;
+
+                        &::after {
+                            background-color: fade(#333, 20%);
+                        }
+
+                        span {
+                            color: #C73333;
+                        }
+                    }
+                }
+            }
+
+            // 投票列表外框
+            .itemMainF {
+                .boxNum();
+
+                .itemMainFTxt {
+                    color: #333;
+                }
+
+                ul {
+
+                    li {
+
+                        &:last-child {}
+
+                        .itemT {
+                            .itemTxt {
+                                span {}
+                            }
+
+                            .itemLen {
+
+                                span {
+                                    background: fade(#000, 10%);
+
+                                    i {
+                                        background: fade(#999, 50%);
+                                    }
+                                }
+
+                                label {}
+                            }
+                        }
+
+                        &:first-child .itemLen i {
+                            background: #31ed13 !important;
+                        }
+
+                        &:nth-child(2) .itemLen i {
+                            background: #FF5B5B !important;
+                        }
+
+                        &:nth-child(3) .itemLen i {
+                            background: #ffc000 !important;
+                        }
+                    }
+                }
+            }
+
+        }
+    }
+}

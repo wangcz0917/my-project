@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.voice.mapper.VoiceHotWordMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.voice.entity.VoiceHotWord">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="title" jdbcType="VARCHAR" property="title"/>
+        <result column="text" jdbcType="VARCHAR" property="text"/>
+        <result column="mark" jdbcType="VARCHAR" property="mark"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result column="create_time" jdbcType="INTEGER" property="createTime"/>
+
+    </resultMap>
+
+    <update id="updateVoiceHotWordDisable">
+
+        update tbl_voice_hotword set status = #{disableStatus} where status = #{enableStatus}
+
+    </update>
+
+
+    <select id="findVoiceHotWordPage" resultType="com.deskmedia.business.voice.entity.VoiceHotWord">
+
+        select vhw.* from tbl_voice_hotword vhw where 1=1
+
+        <if test="search != null and search != ''">
+            and (vhw.title like concat('%',#{search},'%') or vhw.text like concat('%',#{search},'%'))
+        </if>
+
+    </select>
+
+
+    <select id="findHotWordRealidByids" resultType="java.lang.String">
+
+        select vhw.mark from tbl_voice_hotword vhw where 1=1
+
+        <if test="ids != null and ids.size() > 0">
+            and vhw.pkid in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        </if>
+
+    </select>
+
+</mapper>

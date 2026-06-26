@@ -1,0 +1,103 @@
+.artblue {
+    #applyDiv {
+
+        .applyDivMain {
+            background-color: #fff;
+
+            .applyDivMainBox {
+
+                li {
+                    color: #5a5a5a;
+                    border-bottom: 1px fade(#000, 7%) solid;
+
+
+                    div {
+                        border: 1px #1684D4 solid;
+                    }
+
+                    &>span {
+                        &.listF {
+                            label {
+                                span.applyType {
+                                    color: #2A86F0;
+                                }
+
+                                span.applyStatus {
+
+                                    &.applyTagYes {
+                                        color: #19D300;
+                                        box-shadow: inset 0 0 1px 1px #19D300;
+                                    }
+
+                                    &.applyTagNo {
+                                        color: #FF5B5B;
+                                        box-shadow: inset 0 0 1px 1px #FF5B5B;
+                                    }
+                                }
+
+                                &:last-child {
+                                    color: #999;
+
+                                    &::before {
+                                        background: url("./images/time.png") no-repeat center;
+                                    }
+                                }
+                            }
+                        }
+
+                        &.listB {
+                            label {
+
+                                &.applyYes {
+                                    background: #2A86F0;
+                                    box-shadow: 0 0.1rem 0.3rem fade(#2A86F0, 30%);
+
+                                    &::before {
+                                        background: url("./images/yes.png") no-repeat center;
+                                    }
+                                }
+
+                                &.applyNo {
+                                    background: #E84F50;
+                                    box-shadow: 0 0.1rem 0.3rem fade(#E84F50, 30%);
+
+                                    &::before {
+                                        background: url("./images/no.png") no-repeat center;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .applyDivBottom {
+
+                &>span {
+                    color: #999;
+
+                    &::before {
+                        background: url("./images/num.png") no-repeat center;
+                    }
+
+                    span {
+                        color: #2A86F0;
+                    }
+                }
+            }
+
+            .applyDivMainFooter {
+
+                span {
+                    color: #fff;
+                    background: #df5858;
+                    box-shadow: 0 0.1rem 0.3rem fade(#E84F50, 30%);
+
+                    &::before {
+                        background: url("./images/no.png") no-repeat center;
+                    }
+                }
+            }
+        }
+    }
+}

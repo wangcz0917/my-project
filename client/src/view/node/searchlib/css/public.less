@@ -1,0 +1,711 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#searchLib {
+    width: 62%;
+    min-width: 500px;
+    height: 74%;
+    position: absolute;
+    top: 13%;
+    left: 19%;
+    border-radius: var(--box-radius);
+    box-shadow: var(--box-shadow);
+    .box();
+    .boxV();
+    overflow: hidden;
+
+    div.searchLibHeader {
+        width: auto;
+        height: var(--box-top-height);
+        line-height: var(--box-top-height);
+        .box();
+        .boxVCenter();
+        flex-shrink: 0;
+        background: var(--box-top-bgcolor);
+
+        .searchLibHeaderTxt {
+            .boxNum();
+            font-size: var(--font-size-x22);
+            color: #fff;
+            display: block;
+            margin-left: 1rem;
+        }
+
+        .searchLibHeaderClose {
+            .formBoxClose("../../../../assets/");
+        }
+    }
+
+    &>div.searchLibMain {
+        .box();
+        .boxNum();
+        height: 100%;
+        overflow: hidden;
+
+        .searchLibMainMenu {
+            width: 4.5rem;
+            height: 100%;
+            overflow: hidden;
+            overflow-y: auto;
+            position: relative;
+            flex-shrink: 0;
+
+            &::before {
+                content: "";
+                width: 1px;
+                height: 100%;
+                position: absolute;
+                top: 0;
+                right: 0;
+            }
+
+
+            ul {
+                // height: 100%;
+                padding: 1rem 0.25rem 0;
+                .box();
+                .boxV();
+                box-sizing: border-box;
+
+                li {
+                    width: 3rem;
+                    height: 3.5rem;
+                    text-align: center;
+                    margin: 0 0.5rem 0.6rem;
+                    position: relative;
+                    display: -webkit-flex;
+                    flex-direction: column;
+                    align-items: center;
+
+
+                    &::before {
+                        content: "";
+                        width: 1.5rem;
+                        height: 1.5rem;
+                        display: block;
+                        text-align: center;
+                        margin: 0.75rem auto 0;
+                        background-position: center !important;
+                        background-repeat: no-repeat !important;
+                        background-size: contain !important;
+                    }
+
+                    &::after {
+                        content: "";
+                        width: 100%;
+                        height: 1px;
+                        position: absolute;
+                        bottom: -0.5rem;
+                        left: 0;
+                        display: block;
+                    }
+
+                    &:last-child::after {
+                        display: none;
+                    }
+
+                    span {
+                        width: 4em;
+                        height: 1em;
+                        display: block;
+                        font-size: var(--font-size-x36);
+                        transform: scale(0.5);
+                    }
+
+                    &.active {
+                        span {
+                            // color: #2DD2FC;
+                        }
+                    }
+                }
+
+                &>i {
+                    width: 3.5rem;
+                    height: 3.8rem;
+                    position: absolute;
+                    left: 0.5rem;
+                    transform: translateY(0%);
+                    border-radius: var(--box-big-radius);
+                    transition: top @animteTimeSmall*0.75 ease, transform @animteTimeSmall*0.75 ease;
+                    margin: 0.5rem 0;
+                    // background: fade(#2bd3fc, 15%);
+
+                    &.pos0 {
+                        top: 0.45rem;
+                        transform: translateY(0%);
+                    }
+
+                    &.pos1 {
+                        top: 0.85rem;
+                        transform: translateY(100%);
+                    }
+
+                    &.pos2 {
+                        top: 1.15rem;
+                        transform: translateY(200%);
+                    }
+
+                    &.pos3 {
+                        top: 1.4rem;
+                        transform: translateY(300%);
+                    }
+
+                    &.pos4 {
+                        top: 1.75rem;
+                        transform: translateY(400%);
+                    }
+
+                    &.pos5 {
+                        top: 2.05rem;
+                        transform: translateY(500%);
+                    }
+                }
+            }
+        }
+
+        .searchLibMainMain {
+            .boxNum();
+            .box();
+            // background: fade(#1269af,50%);
+            position: relative;
+            overflow: hidden;
+
+            #searchMain {
+                .box();
+                .boxV();
+                .boxNum();
+
+                .searchMainSearch {
+                    padding: 0.8rem;
+                    // border-bottom: 1px #EBEBEB solid;
+                    .box();
+                    .boxVCenter();
+                    flex-shrink: 0;
+
+                    .searchInputBox {
+
+                        label {
+                            width: 100%;
+                            .box();
+                            .boxNum();
+                            .boxVCenter();
+                        }
+
+                        width: 100%;
+                        .box();
+                        .boxNum();
+                        .boxVCenter();
+                        // box-shadow: inset 0 0 0 1px #DFDFDF;
+                        padding: 0.4rem 0.8rem;
+                        border-radius: var(--box-radius);
+
+
+                        input {
+                            width: 100%;
+                            overflow: hidden;
+                            .boxNum();
+                            border: none;
+                            font-size: var(--font-size-x20);
+                            display: block;
+
+                            &::placeholder {
+                                // color: fade(#999,60%)
+                            }
+                        }
+                    }
+
+                    .searchtag {
+                        // content: "";
+                        width: 1rem;
+                        height: 1rem;
+                        display: block;
+                        // background: url("../theme/artblue/images/searchtag.png") no-repeat center center;
+                        .contain();
+                        margin-left: 0.5rem;
+                    }
+
+                    div {
+                        width: 100%;
+                        .boxNum();
+                        .box();
+                        .boxVCenter();
+                        .boxCenter(flex-end);
+
+                        &>span {
+                            font-size: var(--font-size-x20);
+                            // color: #999;
+                            margin-left: 0.5rem;
+                            .box();
+                            .boxVCenter();
+                            .boxCenter(flex-end);
+
+                            &::before {
+                                content: "";
+                                width: 1rem;
+                                height: 1rem;
+                                display: block;
+                                // background: url("../theme/artblue/images/iconsize.png") no-repeat center center;
+                                .contain();
+                                margin-right: 0.3rem;
+                            }
+
+                            span {
+                                // color: var(--btn-default-bgcolor);
+                            }
+                        }
+                    }
+                }
+
+                .searchMainContent {
+                    .boxNum();
+                    height: 100%;
+                    overflow: hidden;
+                    overflow-y: auto;
+
+                    .searchMainContentMain {
+                        width: 100%;
+                        font-size: 0;
+
+                        .searchMainContentMainTop {
+                            .box();
+                            .boxVCenter();
+                            margin: 0.8rem 0.8rem 0 0.8rem;
+
+                            span {
+                                // color: #333333;
+                                font-size: var(--font-size-x20);
+                                display: block;
+                                .boxNum();
+                                position: relative;
+                                z-index: 1;
+
+                                &::before {
+                                    content: "";
+                                    width: 3rem;
+                                    height: 0.6rem;
+                                    position: absolute;
+                                    bottom: 0;
+                                    left: 0;
+                                    // background: linear-gradient(to right, fade(#2dd2fc,20%), fade(#2dd2fc,0%));
+                                    z-index: -1;
+                                }
+                            }
+
+                            div {
+                                width: auto;
+                                height: 1rem;
+                                // color: var(--btn-default-bgcolor);
+                                .box();
+                                .boxVCenter();
+                                font-size: var(--font-size-x18);
+
+                                &::after {
+                                    content: ">";
+                                    width: 1rem;
+                                    height: 1rem;
+                                    // color: var(--btn-default-bgcolor);
+                                    margin-left: 0.3rem;
+                                }
+                            }
+                        }
+
+                        .searchMainContentMainList {
+                            display: block;
+                        }
+                    }
+
+                    .dataLoading,
+                    .dataEnd {
+                        width: 100%;
+                        height: 1rem;
+                        line-height: 1rem;
+                        text-align: center;
+                        display: block;
+                        // color: #ccc;
+                        font-size: 0.7rem;
+                        margin: 0.5rem 0;
+                    }
+
+                    &.searchResult {
+                        .searchListDiv {
+                            position: relative;
+                            height: auto;
+                            padding: 0.5rem 0.5rem 0.5rem 0.8rem;
+                            box-sizing: border-box;
+                            .box();
+                            .boxVCenter();
+
+                            &:active {
+                                // background-color: fade(#187fd7,5%);
+                            }
+
+                            &::after {
+                                content: "";
+                                width: calc(100% - 2.5rem);
+                                height: 1px;
+                                position: absolute;
+                                bottom: 0;
+                                left: calc(2.5rem + 0.8rem);
+                                display: block;
+                                // background-color: #F2F2F2;
+                            }
+
+                            &:last-child::after {
+                                display: none;
+                            }
+
+                            .searchListDivImg {
+                                margin-right: 0.5rem;
+
+                                span {
+                                    width: 1.8rem;
+                                    height: 1.8rem;
+                                    display: block;
+                                    background-position: center !important;
+                                    background-repeat: no-repeat !important;
+                                    background-size: contain !important;
+                                }
+                            }
+
+                            .searchListDivMain {
+                                .boxNum();
+                                margin: 0.5rem 0;
+
+                                div {
+                                    .box();
+                                    .boxVCenter();
+
+                                    &.searchListDivTitle {
+                                        width: 100%;
+                                        .boxNum();
+                                        margin-bottom: 0.5rem;
+                                        font-size: var(--font-size-x24);
+                                        text-align: left;
+                                        display: block;
+                                        // color: #333333;
+                                        .librmore(1);
+                                        line-height: 1.2rem;
+                                        font-weight: bold;
+                                    }
+
+                                    &.searchListDivInfo {
+                                        &>span {
+                                            font-size: var(--font-size-x20);
+                                            // color: #999;
+                                            .box();
+                                            .boxVCenter();
+
+                                            &::before {
+                                                content: "";
+                                                width: 0.75rem;
+                                                height: 0.75rem;
+                                                .contain();
+                                                display: block;
+                                                margin-right: 0.3rem;
+                                            }
+                                        }
+
+                                        i {
+                                            width: 1px;
+                                            height: 0.8rem;
+                                            // background-color: fade(#000,10%);
+                                            display: block;
+                                        }
+
+                                        .fileEncryptLevel{
+                                            padding-right: 1rem;
+                                        }
+                                    }
+                                }
+                            }
+
+                            .fileStatus {
+                                font-size: var(--font-size-x20);
+                                padding-right: 1em;
+                                text-align: right;
+
+                                span {
+                                    display: block;
+                                    width: 100%;
+                                    height: 100%;
+
+                                    &.noload,
+                                    &.loadend,
+                                    &.error,
+                                    &.croping {
+                                        .box();
+                                        .boxVCenter();
+                                        .boxCenter(flex-end);
+
+                                        &::before {
+                                            content: "";
+                                            width: 0.9rem;
+                                            height: 0.75rem;
+                                            display: block;
+                                            margin-right: 0.1rem;
+                                            background-repeat: no-repeat;
+                                            background-repeat: center !important;
+                                            background-size: contain !important;
+                                            display: block;
+                                        }
+                                    }
+
+                                    &.loading,
+                                    &.ziping {
+                                        // background: fade(#000,10%);
+                                        height: 6px;
+                                        border-radius: var(--box-radius);
+                                        .boxNum();
+                                        margin-right: 0.3rem;
+                                        width: 2.5rem;
+
+                                        i {
+                                            height: 100%;
+                                            border-radius: var(--box-radius);
+                                            // background-color: #2a86f0;
+                                            display: block;
+                                        }
+                                    }
+                                }
+
+                                label {
+                                    display: block;
+                                    flex-shrink: 0;
+                                }
+                            }
+                        }
+
+                        .searchSummary {
+                            .summaryDiv {
+                                .searchListDivImg {
+                                    span {
+                                        &.status0 {
+                                            // background: url('../theme/artblue/images/summary.png');
+                                        }
+
+                                        &.status1 {
+                                            // background: url('../theme/artblue/images/summary1.png');
+                                        }
+                                    }
+                                }
+
+                                .searchListDivMain {
+
+                                    div {
+
+                                        &.searchListDivInfo {
+                                            span {
+                                                &.time::before {
+                                                    // background: url('../theme/artblue/images/icontime.png');
+                                                }
+
+                                                &.user::before {
+                                                    // background: url('../theme/artblue/images/iconuser.png');
+                                                }
+                                            }
+                                            .fileEncryptLevel{
+                                                padding-right: 1rem;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        .searchFile {
+                            .searchFileDiv {
+                                touch-action: auto;
+
+                                .searchListDivImg {
+
+                                    span.fileExt {}
+                                }
+
+                                .searchListDivMain {
+
+                                    div {
+
+                                        &.searchListDivInfo {
+                                            span {
+                                                &.time::before {
+                                                    // background: url('../theme/artblue/images/icontime.png');
+                                                }
+
+                                                &.size::before {
+                                                    // background: url('../theme/artblue/images/iconsize.png');
+                                                }
+                                            }
+
+                                            .fileEncryptLevel{
+                                                padding-right: 1rem;
+                                            }
+
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        .searchVote {
+                            .voteDiv {
+
+                                .searchListDivImg {
+
+                                    span {}
+                                }
+
+                                .searchListDivMain {
+
+                                    div {
+
+                                        &.searchListDivInfo {
+                                            span {
+                                                &.time::before {
+                                                    // background: url('../theme/artblue/images/icontime.png');
+                                                }
+                                            }
+                                            .fileEncryptLevel{
+                                                padding-right: 1rem;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        .searchUser {
+                            .userDiv {
+                                .searchListDivImg {
+                                    span {
+                                        border-radius: 50%;
+                                        // box-shadow: 0 0 0 1px #1684D4;
+                                        background-position: center !important;
+                                    }
+                                }
+
+                                .searchListDivMain {
+
+                                    div {
+                                        &.searchListDivInfo {
+                                            span {
+                                                &.company::before {
+                                                    // background: url('../theme/artblue/images/iconcompany.png');
+                                                }
+
+                                                &.rank::before {
+                                                    // background: url('../theme/artblue/images/iconrank.png');
+                                                }
+                                            }
+                                            .fileEncryptLevel{
+                                                padding-right: 1rem;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        .searchTask {
+                            .taskDiv {
+
+                                .searchListDivImg {
+
+                                    span {
+                                        &.status0 {
+                                            // background: url('../theme/artblue/images/task0.png');
+                                        }
+
+                                        &.status1 {
+                                            // background: url('../theme/artblue/images/task1.png');
+                                        }
+                                    }
+                                }
+
+                                .searchListDivMain {
+
+                                    div {
+
+                                        &.searchListDivInfo {
+                                            &>span {
+
+                                                &.time::before {
+                                                    // background: url('../theme/artblue/images/icontime.png');
+                                                }
+
+                                                &.user::before {
+                                                    // background: url('../theme/artblue/images/iconuser.png');
+                                                }
+
+                                                span.status0 {
+                                                    // color: var(--btn-default-bgcolor);
+                                                }
+
+                                                span.status1 {
+                                                    // color: #19D300;
+                                                }
+                                            }
+                                            .fileEncryptLevel{
+                                                padding-right: 1rem;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        .searchAnnotations {
+                            .searchFileDiv {
+                                touch-action: auto;
+
+                                .searchListDivImg {
+
+                                    span.fileExt {}
+                                }
+
+                                .searchListDivMain {
+
+                                    div {
+
+                                        &.searchListDivInfo {
+                                            span {
+                                                &.time::before {
+                                                    // background: url('../theme/artblue/images/icontime.png');
+                                                }
+
+                                                &.size::before {
+                                                    // background: url('../theme/artblue/images/iconsize.png');
+                                                }
+                                            }
+                                            .fileEncryptLevel{
+                                                padding-right: 1rem;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        .searchNull {
+                            font-size: var(--font-size-x20);
+                            margin-top: 8em;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

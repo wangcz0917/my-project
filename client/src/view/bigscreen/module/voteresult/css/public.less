@@ -1,0 +1,186 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#resultDiv {
+    .size(100%, 100%);
+    .box();
+
+    .resultDivMain {
+        .boxNum();
+        .box();
+        .boxV();
+        transform: translateY(1rem);
+        opacity: 0;
+        transition-duration: 0ms;
+
+        &.active {
+            transform: translateY(0rem);
+            opacity: 1;
+            transition-duration: @animteTime;
+        }
+
+        .itemTop {
+
+            .box();
+            .boxV();
+            .boxCenter();
+            .boxVCenter();
+            position: relative;
+
+            &::after {
+                content: "";
+                .size(100%, 70%);
+                position: absolute;
+                right: 3.5rem;
+                top: 15%;
+                display: block;
+                // background: url("../images/tagt.png") no-repeat center;
+                .contain();
+                z-index: -1;
+            }
+
+            // 标题
+            .itemTopTitle {
+                width: 90%;
+                font-size: 1.5rem;
+                line-height: 1.5;
+                position: relative;
+                .box();
+                .boxVCenter();
+                .boxCenter();
+                .boxNum();
+                letter-spacing: 2px;
+                padding: 1rem;
+                text-align: center;
+
+                // .libr();
+
+                &::before {
+                    content: "";
+                    .size(1.4rem, 1.4rem);
+                    margin-right: 0.5rem;
+                    display: block;
+                    // background: url("../images/tagt.png") no-repeat center;
+                    .contain();
+                }
+            }
+
+            .itemTopMain {
+                .box();
+                .boxVCenter();
+                margin-bottom: 1.2rem;
+
+                li {
+                    margin: 0 1rem;
+                    font-size: var(--font-size-x20);
+                    position: relative;
+
+                    &::after {
+                        content: "";
+                        width: 1px;
+                        height: 1rem;
+                        position: absolute;
+                        right: -1rem;
+                        top: 50%;
+                        margin-top: -0.5rem;
+                        display: block;
+                    }
+
+                    &:last-child::after {
+                        display: none;
+                    }
+
+                    span {}
+                }
+            }
+        }
+
+        // 投票列表外框
+        .itemMainF {
+            width: 100%;
+            height: 100%;
+            .boxNum();
+            .box();
+            .boxV();
+            margin-bottom: 1rem;
+            overflow: hidden;
+
+            ul {
+                .size(auto, auto);
+                .boxNum();
+                font-size: 0;
+                overflow-y: auto;
+                padding: 0 @paddingLen*3;
+
+                li {
+                    width: 100%;
+                    margin-top: 1.5rem;
+                    transition: transform @animteTimeSmall;
+                    position: relative;
+
+                    &:last-child {
+                        margin-bottom: 1.5rem;
+                    }
+
+                    .itemT {
+                        .itemTxt {
+                            font-size: var(--font-size-x28);
+                            letter-spacing: 1px;
+                            line-height: 1.5;
+                            .librmore(2);
+                            position: relative;
+
+                            span {}
+                        }
+
+                        .itemLen {
+                            margin-top: 0.5rem;
+                            .box();
+                            .boxVCenter();
+
+                            span {
+                                .boxNum();
+                                width: 100%;
+                                height: 0.8rem;
+                                display: block;
+                                margin-right: 0.8rem;
+                                border-radius: 0.4rem;
+
+                                i {
+                                    height: 0.8rem;
+                                    border-radius: 0.4rem;
+                                    min-width: 0.8rem;
+                                    // background: #8683ab;
+                                    display: inline-block;
+                                    margin-right: 0.8rem;
+                                }
+                            }
+
+                            label {
+                                display: block;
+                                font-size: var(--font-size-x24);
+                                flex-shrink: 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+
+    }
+}

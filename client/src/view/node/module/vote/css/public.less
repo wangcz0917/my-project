@@ -1,0 +1,65 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#voteDiv {
+    transform: translateY(1rem);
+    opacity: 0;
+    transition-duration: 0ms;
+
+    // 显示动画
+    &.active {
+        transform: translateY(0rem);
+        opacity: 1;
+        transition-duration: @animteTime;
+    }
+
+    .topTag {}
+
+    p.isJudge {
+        text-align: center;
+        border-radius: var(--box-radius);
+        min-width: 4em;
+        transform: scale(0.65);
+        transform-origin: left center;
+        display: block;
+        padding: 0.3rem;
+        box-sizing: border-box;
+        line-height: 0.8rem;
+        font-size: var(--font-size-x22);
+        padding: 0.3rem;
+        box-sizing: border-box;
+        line-height: 0.8rem;
+        font-size: var(--font-size-x22);
+    }
+
+    .infoBoxDiv {
+
+        // 列表
+        ul {
+            max-height: 20rem;
+        }
+    }
+
+    .noData {
+        height: 100% !important;
+        font-size: var(--font-size-x20);
+        .box();
+        .boxV();
+        .boxCenter();
+        margin-top: -3em;
+    }
+}

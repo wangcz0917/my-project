@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.room.mapper.BoardroomMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.room.entity.Boardroom">
+        <id property="pkid" column="PKID" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="tenant_id" property="tenantId" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="external_key" property="externalKey" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="room_no" property="roomNo" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="room_name" property="roomName" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="type" property="type" jdbcType="INTEGER" javaType="java.lang.Integer"/>
+        <result column="status" property="status" jdbcType="INTEGER" javaType="java.lang.Integer"/>
+        <result column="sort" property="sort" jdbcType="INTEGER" javaType="java.lang.Integer"/>
+        <result column="layout_chart" property="layoutChart" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="area_id" property="areaId" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="address" property="address" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="detailed_address" property="detailedAddress" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="max_user_num" property="maxUserNum" jdbcType="INTEGER" javaType="java.lang.Integer"/>
+        <result column="can_audit" property="canAudit" jdbcType="BOOLEAN" javaType="java.lang.Boolean"/>
+        <result column="layout_background_path" property="layoutBackgroundPath" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="creator" property="creator" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="updater" property="updater" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="deleted" property="deleted" jdbcType="BOOLEAN" javaType="java.lang.Boolean"/>
+        <result column="ext1" property="ext1" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="ext2" property="ext2" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="ext3" property="ext3" jdbcType="VARCHAR" javaType="java.lang.String"/>
+    </resultMap>
+
+
+
+
+
+    <select id="findBoardroomListByParams" resultType="com.deskmedia.business.room.entity.Boardroom" parameterType="java.util.Map">
+
+        SELECT bdm.* FROM tbl_boardroom bdm WHERE 1=1
+
+        <if test="params.search != null">
+            and bdm.room_name like concat('%',#{params.search},'%')
+        </if>
+
+        <if test="params.areaIds != null">
+            and bdm.area_id in
+            <foreach item="item" index="index" collection="params.areaIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.inStatus != null">
+            and bdm.status in
+            <foreach item="item" index="index" collection="params.inStatus" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.areaId != null">
+            and bdm.area_id = #{params.areaId}
+        </if>
+
+
+        order by bdm.sort asc, bdm.create_time
+    </select>
+
+    <select id="findInitBoardroom" resultType="com.deskmedia.business.room.entity.Boardroom">
+
+        SELECT bdm.* FROM tbl_boardroom bdm WHERE 1=1
+
+        <if test="inStatus != null">
+            and bdm.status in
+            <foreach item="item" index="index" collection="inStatus" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="isAll != true">
+            <if test="roomNos != null and roomNos.length>0">
+                and bdm.room_no in
+                <foreach item="item" index="index" collection="roomNos" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="roomNos == null or roomNos.length==0">
+                and bdm.room_no = ''
+            </if>
+        </if>
+
+        ORDER BY bdm.sort asc, bdm.pkid asc LIMIT 1
+
+    </select>
+
+    
+    <select id="findBoardroomByMeetingId" resultType="com.deskmedia.business.room.entity.Boardroom">
+        SELECT t2.* from tbl_meeting t1 left join tbl_boardroom t2 on t2.room_no = t1.room_no WHERE t1.PKID = #{meetingId}
+    </select>
+
+    <!--查询是否有这个会议室-->
+    <select id="getWhetherConferenceRoom"  resultType="com.deskmedia.business.room.entity.Boardroom">
+        select * from tbl_boardroom where room_no=#{roomNo}
+        <if test="array != null">
+            and status in
+            <foreach item="item" index="index" collection="array" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+    <select id="findBoardroomsByMeetingId"  resultType="com.deskmedia.business.room.entity.Boardroom">
+        SELECT
+        *
+        FROM tbl_boardroom b
+        LEFT JOIN tbl_room_meeting rm on b.room_no = rm.room_no
+        WHERE rm.meeting_id = #{meetingId}
+    </select>
+
+
+
+    <select id="findBoardroomByRoomNo" resultMap="BaseResultMap">
+        select * from tbl_boardroom where room_no = #{roomNo} and status = 1
+    </select>
+
+
+
+    <select id="findBoardroomList" resultType="com.deskmedia.business.room.entity.Boardroom">
+
+
+        SELECT * FROM tbl_boardroom
+        WHERE
+        status in
+        <foreach item="item" index="index" collection="statuses" open="(" separator="," close=")">
+            ${item.getValue}
+        </foreach>
+        and room_no in
+        <foreach item="item" index="index" collection="roomNos" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+
+    </select>
+
+
+
+</mapper>

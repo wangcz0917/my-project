@@ -1,0 +1,32 @@
+.artblue {
+    #signalBox {
+
+        #signalSelect {
+
+            .signalDiv {
+                border: 1px solid fade(#999, 30%);
+
+                &::before {
+                    background: url("./images/screen.png") no-repeat center;
+                }
+
+                &::after {
+                    background: url("./images/check.png") no-repeat center;
+                }
+
+                .roomName {
+                    color: #333;
+                }
+
+                &.active {
+                    background-color: fade(#2A86F0, 10%);
+                    border: 1px solid #2A86F0;
+
+                    &::after {
+                        background: url("./images/checked.png") no-repeat center;
+                    }
+                }
+            }
+        }
+    }
+}

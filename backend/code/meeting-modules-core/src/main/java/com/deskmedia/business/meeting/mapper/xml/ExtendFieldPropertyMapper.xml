@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.ExtendFieldPropertyMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.ExtendFieldProperty">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="group_id" jdbcType="CHAR" property="groupId"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="code" jdbcType="VARCHAR" property="code"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+        <result column="source_data" jdbcType="VARCHAR" property="sourceData"/>
+        <result column="across_line_num" jdbcType="INTEGER" property="acrossLineNum"/>
+        <result column="across_column_num" jdbcType="INTEGER" property="acrossColumnNum"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+    </resultMap>
+
+
+
+
+    <select id="findListByParams" resultType="com.deskmedia.business.meeting.entity.ExtendFieldProperty">
+
+        select efg.* from tbl_extend_field_property efg where 1=1
+
+        <if test="params.ids != null and params.ids.size() > 0">
+            and efg.PKID in
+            <foreach item="item" index="index" collection="params.ids" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.groupId != null and params.groupId != ''">
+            and efg.group_id = #{params.groupId}
+        </if>
+
+        <if test="params.groupIds != null and params.groupIds.size() > 0">
+            and efg.group_id in
+            <foreach item="item" index="index" collection="params.groupIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.search != null and params.search != ''">
+            and efg.name like concat('%',#{sqlCondition.search},'%')
+        </if>
+
+        order by sort asc
+
+    </select>
+
+</mapper>

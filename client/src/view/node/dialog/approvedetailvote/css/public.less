@@ -1,0 +1,162 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#voteInfo {
+
+    .formBoxMain {
+        padding: 0;
+    }
+
+    .voteListHead {
+        margin-bottom: 0.5rem;
+        box-sizing: border-box;
+        .box();
+        .boxVCenter();
+
+        .voteListTop {
+            .boxNum();
+
+            .voteListTitle {
+                // color: #222;
+                font-size: var(--font-size-x24);
+
+                &>div {
+                    display: -webkit-box;
+                    -webkit-box-orient: vertical;
+                    -webkit-line-clamp: 2;
+                    overflow: hidden;
+                    line-height: 1.5;
+                    margin: 0.5rem 0;
+                }
+            }
+
+            .voteBrief {
+                display: flex;
+                align-items: center;
+                height: 1rem;
+                line-height: 1rem;
+
+                .voteBriefIcon {
+                    width: 0.8rem;
+                    height: 0.8rem;
+                    margin-right: 0.3rem;
+                    background-size: 100% 100% !important;
+                }
+
+                &>div {
+                    margin-right: 1.5rem;
+                    // color: #999999;
+                    font-size: var(--font-size-x20);
+
+                    &>span:nth-child(2) {
+                        // color: #2A86F0;
+                    }
+                }
+            }
+        }
+
+        .userBriefRight {
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+
+            .dropDownImg {
+                display: inline-block;
+                width: 2rem;
+                height: 2rem;
+                margin-left: 0.5rem;
+                background-size: 60% !important;
+                transform: rotate(0deg);
+            }
+        }
+    }
+
+    .voteListBox {
+        margin: 0 1.5rem;
+        box-sizing: border-box;
+
+        .itemLi {
+            // border-bottom: 1px solid fade(#999,30%);
+        }
+
+        .voteContent {
+            padding: 1rem 1rem 0 1rem;
+            padding-bottom: 0;
+            // background-color: fade(#000, 4%);
+
+            .voteOptionTitle {
+                // color: #999999;
+                font-size: var(--font-size-x20);
+                display: flex;
+                align-items: center;
+
+                &>span {
+                    &>span {
+                        // color: #2A86F0;
+                    }
+                }
+            }
+        }
+
+        .voteList {
+            display: flex;
+            align-items: center;
+            // border-bottom: 1px solid #F2F2F2;
+            font-size: var(--font-size-x22);
+            min-height: 2.4rem;
+            padding: 0.7rem 0;
+            box-sizing: border-box;
+            // border-bottom: 1px solid fade(#000, 5%);
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            &>span {
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 2;
+                overflow: hidden;
+
+                &>span {
+                    // color: #2A86F0;
+                }
+            }
+        }
+    }
+
+    .active {
+        .dropDownImg {
+            transform: rotate(90deg) !important;
+        }
+    }
+
+    .notData {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 9rem;
+        // color: #ccc;
+
+        .notDataImg {
+            width: 5rem;
+            height: 5rem;
+            margin-bottom: 1rem;
+            background-size: 100% 100%;
+        }
+    }
+}

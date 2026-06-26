@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.room.mapper.RoomMeetingMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.room.entity.RoomMeeting">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="room_no" jdbcType="VARCHAR" property="roomNo"/>
+        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>
+    </resultMap>
+
+
+    <!--根据会议id删除多会议室的中间表-->
+    <delete id="removeRoomMeetingByMeetingID">
+        delete from tbl_room_meeting WHERE meeting_id in (#{meetingIdStringArray})
+    </delete>
+    <!--根据开始会议之前会id与之后会议id查询会议中的会议室编号，用于刷新客户端-->
+    <select id="getRoomNosByBeforeAndLaterMeetingId" resultType="java.lang.String">
+        select distinct room_no from tbl_room_meeting where meeting_id = #{laterMeetingId}
+        <if test="beforeMeetingId != null">
+            or meeting_id = #{beforeMeetingId}
+        </if>
+    </select>
+    <select id="getRoomNosByMeetingId" resultType="java.lang.String">
+        SELECT
+        room_no
+        FROM
+        tbl_room_meeting
+        WHERE
+        meeting_id = #{meetingId}
+    </select>
+    <select id="getMeetingsByRoomNo" resultType="com.deskmedia.business.meeting.entity.Meeting">
+        SELECT
+        m.*
+        FROM tbl_room_meeting rm
+        LEFT JOIN tbl_meeting m on rm.meeting_id = m.pkid
+        WHERE
+        rm.room_no = #{roomNo}
+        AND m.status = 1
+        LIMIT 1
+    </select>
+    <select id="findRoomMeetingListByMeetingIds" resultType="com.deskmedia.business.room.entity.RoomMeeting">
+        select * from tbl_room_meeting where meeting_id in
+        <foreach item="item" index="index" collection="meetingIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+    <select id="findRoomMeetingListByRoomNos" resultType="com.deskmedia.business.room.entity.RoomMeeting">
+        select * from tbl_room_meeting where room_no in
+        <foreach item="item" index="index" collection="roomNos" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+</mapper>

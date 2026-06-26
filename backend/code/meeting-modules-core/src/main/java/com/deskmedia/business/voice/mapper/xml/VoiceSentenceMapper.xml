@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.voice.mapper.VoiceSentenceMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.voice.entity.VoiceSentence">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="paragraph_id" jdbcType="CHAR" property="paragraphId"/>
+        <result column="text" jdbcType="VARCHAR" property="text"/>
+        <result column="mark" jdbcType="VARCHAR" property="mark"/>
+        <result column="voice_begin_timestamp" jdbcType="INTEGER" property="voiceBeginTimestamp"/>
+        <result column="voice_end_timestamp" jdbcType="INTEGER" property="voiceEndTimestamp"/>
+        <result column="voice_path" jdbcType="VARCHAR" property="voicePath"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+
+    </resultMap>
+
+    <delete id="deleteVoiceSentenceIds">
+
+        delete from tbl_voice_sentence where pkid in
+
+        <foreach collection="ids" open="(" close=")" item="id" separator=",">
+            #{id}
+        </foreach>
+
+    </delete>
+
+
+    <delete id="deleteVoiceSentenceNotIds">
+
+        delete from tbl_voice_sentence where paragraph_id = #{paragraphId} and pkid not in
+
+        <foreach collection="ids" open="(" close=")" item="id" separator=",">
+            #{id}
+        </foreach>
+
+    </delete>
+
+
+    <select id="findVoiceSentenceIds" resultType="com.deskmedia.business.voice.entity.VoiceSentence">
+
+        select * from tbl_voice_sentence where pkid in
+
+        <foreach collection="ids" open="(" close=")" item="id" separator=",">
+            #{id}
+        </foreach>
+
+        order by Sort
+
+    </select>
+
+    <select id="findVoiceSentenceMarks" resultType="com.deskmedia.business.voice.entity.VoiceSentence">
+
+        select * from tbl_voice_sentence where mark in
+
+        <foreach collection="marks" open="(" close=")" item="id" separator=",">
+            #{id}
+        </foreach>
+        and paragraph_id = #{paragraphId}
+
+        order by Sort
+
+    </select>
+
+    <select id="findVoiceSentenceByParagraphId" resultType="com.deskmedia.business.voice.entity.VoiceSentence">
+        SELECT vst.* from tbl_voice_sentence vst where vst.paragraph_id = #{paragraphId} ORDER BY vst.Sort asc
+    </select>
+    <select id="findVoiceSentenceByParagraphIds" resultType="com.deskmedia.business.voice.entity.VoiceSentence">
+        SELECT vst.* from tbl_voice_sentence vst where vst.paragraph_id in
+        <foreach collection="ids" open="(" close=")" item="id" separator=",">
+            #{id}
+        </foreach>
+        ORDER BY vst.create_time DESC
+    </select>
+
+
+    <select id="findVoiceSentenceByParagraphIdsAsc" resultType="com.deskmedia.business.voice.entity.VoiceSentence">
+        SELECT vst.* from tbl_voice_sentence vst where vst.paragraph_id in
+        <foreach collection="ids" open="(" close=")" item="id" separator=",">
+            #{id}
+        </foreach>
+        ORDER BY vst.create_time ASC
+    </select>
+
+
+    <update id="updateParagraphIdByMark">
+        update tbl_voice_sentence
+            set paragraph_id= #{newParagraphId}
+        <if test="text != null">
+            ,text = #{text}
+        </if>
+        where mark = #{mark}
+          and paragraph_id = #{oldParagraphId}
+    </update>
+
+
+
+</mapper>

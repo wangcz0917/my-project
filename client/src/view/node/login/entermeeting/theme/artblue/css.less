@@ -1,0 +1,98 @@
+.artblue {
+    #enterMeeting {
+
+        .enterMeetingTitle {
+            span {
+                color: #fff;
+            }
+        }
+
+        .enterMeetingMain {
+
+            .enterMeetingMainBtn {
+                &.swiper-wrapper {
+                    .swiper-slide {
+
+                        &>div {
+
+                            background: fade(#006DBC, 100%);
+                            box-shadow: 0 0 0.3rem 0px fade(#000, 20%);
+                            border: 1px fade(#0878C8, 100%) solid;
+
+                            &>div.lTitle {
+                                color: #fff;
+                            }
+
+                            &>div.lList {
+
+                                li {
+                                    color: #f1f1f1;
+
+                                    &:first-child::before {
+                                        background: url("./images/status.png") no-repeat top center;
+                                    }
+
+                                    &:nth-child(2)::before {
+                                        background: url("./images/time.png") no-repeat top center;
+                                    }
+
+                                    &:nth-child(3)::before {
+                                        background: url("./images/room.png") no-repeat top center;
+                                    }
+                                }
+                            }
+
+                            &>div.lBtn {
+                                border-top: 1px fade(#fff, 30%) solid;
+                                background: fade(#fff, 10%);
+                                color: #fff;
+                            }
+
+                            & {
+
+                                &::after {
+                                    background: url("./images/tag2.png") no-repeat top center;
+                                }
+
+                                &>div.lList {
+                                    li:first-child span {
+                                        color: fade(#fff, 50%);
+                                    }
+                                }
+                            }
+
+                            &.status0 {
+
+                                &::after {
+                                    background: url("./images/tag0.png") no-repeat top center;
+                                }
+
+                                &>div.lList {
+                                    li:first-child span {
+                                        color: #FC912B;
+                                    }
+                                }
+                            }
+
+                            &.status1,
+                            &.status5 {
+
+                                &::after {
+                                    background: url("./images/tag1.png") no-repeat top center;
+                                }
+
+                                &>div.lList {
+                                    li:first-child span {
+                                        color: #2EE80D;
+                                    }
+                                }
+                            }
+
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+}

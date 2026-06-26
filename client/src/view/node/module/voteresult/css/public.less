@@ -1,0 +1,85 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#resultDiv {
+    .size(100%, 100%);
+    .box();
+
+    .resultDivMain {
+        .boxNum();
+        .box();
+        .boxV();
+        transform: translateY(1rem);
+        opacity: 0;
+        transition-duration: 0ms;
+
+        &.active {
+            transform: translateY(0rem);
+            opacity: 1;
+            transition-duration: @animteTime;
+        }
+
+        .itemTop {
+            min-height: 4rem;
+            padding: 0 1rem 0 1rem;
+            .box();
+            .boxVCenter();
+            // background       : fade(#000,30%);
+            // border-radius: var(--box-big-radius);
+
+            // 标题
+            span {
+                font-size: var(--font-size-x28);
+                line-height: 1.5;
+                position: relative;
+                .box();
+                .boxVCenter();
+                .boxNum();
+                padding-left: 1.6rem;
+
+                label {
+                    width: 100%;
+                    .librmore(2);
+                    .boxNum();
+                    display: block;
+                }
+
+                &::before {
+                    content: "";
+                    .size(1rem, 1rem);
+                    .positionTL(50%, 0);
+                    margin-top: -0.5rem;
+                    display: block;
+                    // background: url("../images/tagt.png") no-repeat center;
+                    .contain();
+                }
+            }
+        }
+
+        // 投票列表外框
+        .itemMainF {
+            .boxNum();
+
+            .itemMainFBTxt {
+                margin: 0;
+                padding: 0 1rem 0 1rem;
+            }
+        }
+
+
+    }
+}

@@ -1,0 +1,122 @@
+.red {
+    #topicTask {
+        color: #333;
+
+        .topicTaskDiv {
+
+            .topicTaskDivMain {
+                .topicTaskDivMainLeft {
+                    color: #333333;
+
+                    &:after {
+                        background-color: fade(#C73333, 15%);
+                    }
+
+                    .topicTaskDivMainLeftTop {
+                        border-bottom: 1px fade(#C73333, 5%) solid;
+
+                        div {
+                            &::before {
+                                background: url("./images/tag.png") no-repeat center;
+                            }
+                        }
+                    }
+
+                    .topicTaskDivMainLeftList {
+                        li {
+                            color: #333;
+                            border-bottom: 1px #FDEDED solid;
+
+                            &.active {
+                                color: #C73333;
+                                .bgcolorH(fade(#C73333, 20%), fade(#C73333, 0));
+
+                                &::before {
+                                    background-color: #C73333;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .topicTaskDivMainBtn {
+                    background: url("./images/btn.png") no-repeat center;
+                }
+
+                .topicTaskDivMainBox {
+                    .topicTaskDivMainBoxTop {
+                        div:first-child {
+                            background: url("./images/zoom.png") no-repeat center;
+                        }
+
+                        div:last-child {
+                            color: #C73333;
+
+                            &::before {
+                                background: url("./images/add.png") no-repeat center;
+                            }
+                        }
+
+                    }
+
+                    .topicTaskDivMainBoxList {
+
+                        .itemDiv {
+                            background-color: fade(#FCE1E1, 30%);
+                            box-shadow: inset 0 0 0 1px #FCE1E1;
+                            border-radius: 0;
+
+                            .itemDivImg {
+
+                                span {
+                                    &.load0 {
+                                        background: url('./images/task0.png');
+                                    }
+
+                                    &.load1 {
+                                        background: url('./images/task1.png');
+                                    }
+                                }
+                            }
+
+                            .itemDivTitle {
+                                color: #333;
+                            }
+
+                            .itemDivInfo {
+                                color: #999;
+
+                                &>span {
+
+                                    &.time::before {
+                                        background: url('./images/icontime.png');
+                                    }
+
+                                    &.user::before {
+                                        background: url('./images/iconuser.png');
+                                    }
+
+                                    &.size::before {
+                                        background: url('./images/iconsize.png');
+                                    }
+
+                                    span.load0 {
+                                        color: #C73333;
+                                    }
+
+                                    span.load1 {
+                                        color: #19D300;
+                                    }
+                                }
+
+                                i {
+                                    background-color: fade(#000, 10%);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

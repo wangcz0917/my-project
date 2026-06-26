@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.navigation.mapper.NavigationSettingMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.navigation.entity.NavigationSetting">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="navigation_id" jdbcType="CHAR" property="navigationId"/>
+        <result column="navigation_item_id" jdbcType="CHAR" property="navigationItemId"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+    </resultMap>
+
+
+    <select id="findJoinNavigationSettingListByNavigationId" resultMap="BaseResultMap">
+        SELECT * FROM tbl_navigation_setting WHERE navigation_id = #{navigationId}
+    </select>
+
+    <select id="findNavigationSettingByNavigationIdOrderByItemID" resultMap="BaseResultMap">
+        SELECT * FROM tbl_navigation_setting WHERE navigation_id = #{navigationId} ORDER  BY navigation_item_id ASC
+    </select>
+
+
+</mapper>

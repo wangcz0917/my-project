@@ -1,0 +1,81 @@
+.artblue {
+    #resultDiv {
+        .resultDivMain {
+
+            .itemTop {
+                border-bottom: 1px fade(#fff,10%) solid;
+
+                &::after {
+                    background: url("./images/tag.png") no-repeat center right;
+                }
+
+                // 标题
+                .itemTopTitle {
+
+                    &::before {
+                        background: url("./images/tagt.png") no-repeat center;
+                    }
+                }
+
+                .itemTopMain {
+                    li {
+                        color: fade(#fff,50%);
+
+                        &::after {
+                            background-color: fade(#fff,20%);
+                        }
+
+                        span {
+                            color: #2DD2FC;
+                        }
+                    }
+                }
+            }
+
+            // 投票列表外框
+            .itemMainF {
+                .boxNum();
+
+                ul {
+
+                    li {
+
+                        &:last-child {}
+
+                        .itemT {
+                            .itemTxt {
+                                span {}
+                            }
+
+                            .itemLen {
+
+                                span {
+                                    background: fade(#000,10%);
+
+                                    i {
+                                        background: #8683ab;
+                                    }
+                                }
+
+                                label {}
+                            }
+                        }
+
+                        &:first-child .itemLen i {
+                            background: #31ed13 !important;
+                        }
+
+                        &:nth-child(2) .itemLen i {
+                            background: #ec4b4b !important;
+                        }
+
+                        &:nth-child(3) .itemLen i {
+                            background: #ffc000 !important;
+                        }
+                    }
+                }
+            }
+
+        }
+    }
+}

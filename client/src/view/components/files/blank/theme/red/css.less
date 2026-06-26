@@ -1,0 +1,49 @@
+.red {
+    #blankPage {
+
+        .topBarClose i {
+            background-image: url("./images/close.png");
+        }
+
+        .filePageBtn {
+
+            // 批注用户
+            .filePageBtnRC {
+
+                &>ul {
+
+                    &>li {
+                        color: #333;
+                        box-shadow: 0 0 0.5rem fade(#000, 10%);
+
+                        &::before {
+                            background: #fff;
+                        }
+
+                        .name {
+                            color: #333;
+                        }
+                    }
+                }
+            }
+
+            .filePageBtnBR {
+
+                &>div {
+
+                    &.fPenBtn {
+                        i {
+                            background-image: url("./images/iconpen.png");
+                        }
+                    }
+
+                    &.fShareBtn {
+                        i {
+                            background-image: url("./images/iconshare.png");
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

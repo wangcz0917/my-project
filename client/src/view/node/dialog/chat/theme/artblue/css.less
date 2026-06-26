@@ -1,0 +1,102 @@
+.artblue {
+    #chatDiv {
+        background: #e8ecef;
+
+        .chatDivTop {
+
+            span {
+                color: #fff;
+            }
+        }
+
+        .chatDivMain {
+
+            p {
+                color: #666;
+            }
+
+            li {
+
+                label {}
+
+                div {
+                    background: #fff;
+                    color: #333;
+
+                    &::before {
+                        border: 0.4rem transparent solid;
+                    }
+                }
+
+                &.boxL {
+                    label {
+                        box-shadow: 0 0 0 1px #1684D4;
+                    }
+
+                    div {
+
+                        &::before {
+                            border-right-color: #fff;
+                        }
+                    }
+                }
+
+                &.boxR {
+
+                    label {
+                        box-shadow: 0 0 0 1px #1684D4;
+                    }
+
+                    div {
+                        background: #C4E2FC;
+                        box-shadow: 0 0 1px 1px #C4D9EB;
+
+                        &::before {
+                            border-left-color: #c4e2fc;
+                        }
+                    }
+                }
+            }
+        }
+
+        .callIconBox {
+
+            &>div {
+
+                div {
+
+                    &:active {
+                        background: fade(#3c5365, 7%);
+                    }
+
+                    span {
+                        color: #666;
+                    }
+                }
+            }
+        }
+
+        .chatDivBottom {
+            border-top: 1px #d6dee5 solid;
+
+            textarea::placeholder {
+                color: fade(#999, 50%);
+            }
+
+            .chatDivBottomBtn {
+
+                &>div {
+
+                    &.sendBtn {
+                        background: var(--btn-default-bgcolor);
+                        color: #fff;
+
+                        i {
+                            background: url("./images/btagsend.png") no-repeat center;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

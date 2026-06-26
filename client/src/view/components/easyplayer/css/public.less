@@ -1,0 +1,61 @@
+#easyPlayerShare {
+    position: absolute;
+    .size(100%, 100%);
+    top: 0;
+    left: 0;
+    z-index: 19;
+    background: #000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    &.active {
+        display: block;
+    }
+
+    .easyPlayerShareClose {
+        width: 2.2rem;
+        height: 2.2rem;
+        position: absolute;
+        top: calc(var(--topBarHeight) / 2 - 2.2rem / 2);
+        right: 1rem;
+        z-index: 2;
+        border-radius: 50%;
+        .box();
+        .boxVCenter();
+        .boxCenter();
+        // background: fade(#00257A, 30%);
+
+        i {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: block;
+            background: url("../images/close.png") no-repeat center;
+            background-size: contain !important;
+        }
+    }
+
+    #playerBox {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        left: 0;
+
+        .easyplayer-controls {
+            display: none !important;
+        }
+    }
+}
+
+.artblue {
+    .easyPlayerShareClose {
+        // background: fade(#00257A, 40%);
+    }
+}
+
+.red {
+    .easyPlayerShareClose {
+        // background: fade(#C90000, 40%);
+    }
+}

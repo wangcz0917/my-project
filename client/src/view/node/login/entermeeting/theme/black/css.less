@@ -1,0 +1,103 @@
+.black {
+    #enterMeeting {
+
+        .enterMeetingTitle {
+
+            &::before {
+                .bgcolorH3(fade(#fff,0%), fade(#fff,60%), fade(#fff,0%));
+            }
+
+
+            span {
+                text-shadow: 0 0.05em 0.1em fade(#000,20%);
+                color: #fff;
+            }
+        }
+
+        .enterMeetingMain {
+
+            .enterMeetingMainBtn {
+
+                &.swiper-wrapper {
+                    .swiper-slide {
+
+                        &>div {
+                            background: #2f2e40;
+                            box-shadow: 0px 0.1em 0.2em 0px fade(#000,40%);
+
+                            &::before {
+                                border: 1px #41415e solid;
+                            }
+
+                            &>div.lTitle {
+                                color: #f7f7f7;
+                            }
+
+                            &>div.lList {
+
+                                li {
+                                    color: #d7d7d7;
+
+                                    &:first-child::before {
+                                        background: url("./images/status.png") no-repeat top center;
+                                    }
+
+                                    &:nth-child(2)::before {
+                                        background: url("./images/time.png") no-repeat top center;
+                                    }
+
+                                    &:nth-child(3)::before {
+                                        background: url("./images/room.png") no-repeat top center;
+                                    }
+                                }
+                            }
+                            
+                            &>div.lBtn {
+                                background-color: #008aff;
+                                color: #fff;
+                            }
+
+                            & {
+
+                                &::after {
+                                    background: url("./images/tag2.png") no-repeat top center;
+                                }
+
+                                &>div.lList {
+                                    li:first-child span {
+                                        color: #999;
+                                    }
+                                }
+                            }
+
+                            &.status0 {
+
+                                &::after {
+                                    background: url("./images/tag0.png") no-repeat top center;
+                                }
+                                &>div.lList {
+                                    li:first-child span {
+                                        color: #0072ff;
+                                    }
+                                }
+                            }
+
+                            &.status1,
+                            &.status5 {
+
+                                &::after {
+                                    background: url("./images/tag1.png") no-repeat top center;
+                                }
+                                &>div.lList {
+                                    li:first-child span {
+                                        color: #ff9000;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

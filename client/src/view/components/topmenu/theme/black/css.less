@@ -1,0 +1,109 @@
+.black {
+    .line {
+        background-image: -moz-linear-gradient(to bottom, fade(#fff, 0%) 0%, fade(#fff, 24%) 50%, fade(#fff, 0%) 100%); // FF 3.6+
+        background-image: -webkit-linear-gradient(to bottom, fade(#fff, 0%) 0%, fade(#fff, 24%) 50%, fade(#fff, 0%) 100%); // Safari 4+, Chrome 2+
+        background-image: -webkit-linear-gradient(to bottom, fade(#fff, 0%) 0%, fade(#fff, 24%) 50%, fade(#fff, 0%) 100%); // Safari 5.1+, Chrome 10+
+        background-image: -o-linear-gradient(to bottom, fade(#fff, 0%) 0%, fade(#fff, 24%) 50%, fade(#fff, 0%) 100%); // Opera 11.10
+        background-image: linear-gradient(to bottom, fade(#fff, 0%) 0%, fade(#fff, 24%) 50%, fade(#fff, 0%) 100%); // Standard, IE10
+    }
+
+    #topMenu {
+        &>div {
+            background: fade(#2a2a36, 90%);
+            color: #fff;
+
+            li {
+                color: #fff;
+
+                &:before {
+                    .line();
+                }
+
+                &.topMenuUser {
+
+                    label {
+                        border: 2px #6b6b80 solid;
+                    }
+                }
+
+                &.topMenuShare {
+                    label {
+                        background: url("./images/tag1.png") no-repeat center;
+                    }
+                }
+
+                &.topMenuShareBack {
+                    label {
+                        background: url("./images/tag1-1.png") no-repeat center;
+                    }
+                }
+
+                &.topMenuShareClose {
+                    label {
+                        background: url("./images/tag1-1.png") no-repeat center;
+                    }
+                }
+
+                &.topMenuScreen {
+                    label {
+                        background: url("./images/tag2.png") no-repeat center;
+                    }
+                }
+
+                &.topMenuScreenClose {
+                    label {
+                        background: url("./images/tag2-1.png") no-repeat center;
+                    }
+                }
+
+                &.topMenuVideo {
+                    label {
+                        background: url("./images/tag3.png") no-repeat center;
+                    }
+                }
+
+                &.disable {
+                    color: fade(#fff, 20%);
+
+                    &.topMenuShare label,
+                    &.topMenuShareBack label,
+                    &.topMenuShareClose label {
+                        background: url("./images/tag1-2.png") no-repeat center;
+                    }
+
+                    &.topMenuScreen label,
+                    &.topMenuScreenClose label {
+                        background: url("./images/tag2-2.png") no-repeat center;
+                    }
+
+                    &.topMenuVideo label {
+                        background: url("./images/tag3-2.png") no-repeat center;
+                    }
+                }
+
+                &.highLight,
+                &.time[data-num] {
+                    color: #2DD2FC;
+                }
+            }
+        }
+
+        &.lineStyle {
+            div {
+                background: fade(#000, 10%);
+                box-shadow: 0 0 2rem fade(#000, 10%);
+
+                li {
+                    &.disable {
+                        background: fade(#fff, 20%);
+                    }
+
+                    &.highLight,
+                    &.time[data-num] {
+                        background: #2DD2FC;
+                    }
+                }
+            }
+        }
+    }
+}

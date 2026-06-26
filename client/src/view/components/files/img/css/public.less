@@ -1,0 +1,304 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#imgPage {
+    .size(100%, 100%);
+    .positionTL();
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0ms;
+    z-index: 12;
+
+    &.active {
+        visibility: visible;
+        opacity: 1;
+        transition: opacity @animteTimeSmall/2;
+    }
+
+    .imgDiv {
+        .size(100%, 100%);
+
+        .imgDivItem {
+            .size(100%, 100%);
+            .positionTL();
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity @animteTime;
+
+            &.active {
+                visibility: visible;
+                opacity: 1;
+            }
+
+            // .imgDivItemT {
+            //     .size(100%, 2.5rem);
+            //     .positionTL();
+            //     // opacity   : 0.5;
+            //     z-index: 2;
+
+            //     span {
+            //         width: 100%;
+            //         height: 2rem;
+            //         line-height: 2rem;
+            //         // color      : #fff;
+            //         font-size: 0.9rem;
+            //         // background: none;
+            //         // .bgcolorS(fade(#000,50%), fade(#000,0%));
+            //         .libr();
+            //         display: inline-block;
+            //         text-indent: 1rem;
+            //     }
+            // }
+
+            .imgDivItemP {
+                .size(100%, 100%);
+                background: #000;
+
+                &>div {
+                    // .size(100%, 100%);
+
+                    &>div {
+                        // .size(100%, 100%);
+                        width: 100%;
+                        height: 100%;
+                        background-repeat: no-repeat;
+                        background-position: center;
+                        background-size: contain;
+                    }
+                }
+            }
+        }
+
+    }
+
+    .imgDivPos {
+        .size(100%, 2em);
+        .positionBL(1em, 0);
+        text-align: center;
+        .box();
+        .boxVCenter();
+        .boxCenter();
+
+        li {
+            .size(0.6rem, 0.6rem);
+            margin: 0 0.5rem;
+            border-radius: 50%;
+            // background-color: fade(#666666,50%) !important;
+            transition: transform @animteTimeSmall;
+
+            &.active {
+                // background-color: #15afff !important;
+                transform: scale(1.2);
+                // box-shadow      : 0 0 0.5rem fade(#15adff, 50%);
+            }
+        }
+    }
+
+    /*大图查看*/
+    #highPixelImgShowDiv {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+
+        .imgD {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            .imgDiv {
+                width: 100%;
+                height: 100%;
+
+                .imgDivItem {
+                    width: 100%;
+                    height: 100%;
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    visibility: hidden;
+                    opacity: 0;
+                    transition: opacity @animteTimeSmall*2;
+
+                    &.active {
+                        visibility: visible;
+                        opacity: 1;
+                    }
+
+                    .imgDivItemP {
+                        width: 100%;
+                        height: 100%;
+
+                        &>div>div {
+                            width: 100%;
+                            height: 100%;
+                        }
+                    }
+                }
+            }
+
+        }
+
+        .pen {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            display: none;
+        }
+
+        .penCanvas {
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .imgDivItemT {
+        width: 60%;
+        height: var(--topBarHeight);
+        line-height: var(--topBarHeight);
+        position: absolute;
+        top: 0;
+        left: 50%;
+        text-align: center;
+        transform: translateX(-50%);
+        z-index: 1;
+
+        span {
+            min-width: 30%;
+            max-width: 100%;
+            margin: 0 auto;
+            // color: #999;
+            // text-shadow: 0 0.1rem 0.3rem fade(#000, 10%);
+            font-size: var(--font-size-x28);
+            display: inline-block;
+            .libr();
+        }
+    }
+
+
+    .filePageBtnBRS {
+        position: absolute;
+        bottom: 1rem;
+        right: 1rem;
+        z-index: 100;
+
+        &>div {
+            margin-top: 0.5rem;
+
+            &#zoom-in i {
+                // background-image: url("../images/zoomjia.png");
+            }
+
+            &#zoom-out i {
+                // background-image: url("../images/zoomjian.png");
+            }
+
+            &#home i {
+                // background-image: url("../images/zoom2.png");
+            }
+
+            &#rotate-left i {
+                // background-image: url("../images/rotate1.png");
+            }
+
+            &#rotate-right i {
+                // background-image: url("../images/rotate2.png");
+            }
+
+            &.fPrevBtn i {
+                // background-image: url("../images/rotate2.png");
+            }
+
+            &.fNextBtn {
+                i {
+                    -webkit-transform: rotateX(180deg);
+                    transform: rotateX(180deg);
+                }
+
+                &.active i,
+                &:active i {
+                    -webkit-transform: rotateX(180deg);
+                    transform: rotateX(180deg);
+                }
+            }
+
+            &.fPenBtn i {
+                // background-image: url("../images/rotate2.png");
+            }
+
+            &.fShareBtn i {
+                // background-image: url("../images/rotate2.png");
+            }
+
+            &.toolBtn {
+                display: none !important;
+
+                &.show {
+                    .box();
+                    // display: -webkit-box !important;
+                    // display: box !important;
+                }
+            }
+        }
+    }
+
+    // 选择框
+    .fBox {
+        height: auto;
+        position: absolute;
+        // background: #fff;
+        // box-shadow: 0px 0.15em 0.2em 0px fade(#000,50%);
+        border-radius: var(--box-radius);
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    .imgCloseBtn {
+        width: 2.2rem;
+        height: 2.2rem;
+        position: absolute;
+        top: calc(var(--topBarHeight) / 2 - 2.2rem / 2);
+        right: 1rem;
+        z-index: 5;
+        border-radius: 50%;
+        .box();
+        .boxVCenter();
+        .boxCenter();
+
+        i {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: block;
+            background-size: contain !important;
+        }
+    }
+
+    .imgShade {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 3;
+        display: none;
+    }
+}

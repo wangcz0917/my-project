@@ -1,0 +1,88 @@
+.artblue {
+    #enterUser {
+
+        .enterUserTitle {
+
+            &::before {
+                opacity: 0.2;
+                .bgcolorH3(fade(#fff, 0%), fade(#fff, 60%), fade(#fff, 0%));
+            }
+
+
+            span {
+                text-shadow: 0 0.05em 0.1em fade(#000, 20%);
+                color: #fff;
+            }
+        }
+
+        .enterUserMain {
+
+            .enterUserMainBtn {
+
+                .swiper-slide {
+
+                    &>div {
+
+                        background: #0181DE;
+                        box-shadow: 0px 0.15rem 0.3rem 0px fade(#000, 10%), inset 0px 0 0 1px fade(#fff, 10%);
+
+                        &::before {
+                            border: 1px fade(#fff, 10%) solid;
+                        }
+
+                        &.status1::after {
+                            color: #fff;
+                            background-color: #ff9000;
+                        }
+
+                        &.status2::after {
+                            color: #fff;
+                            background-color: #19d300;
+                        }
+
+                        &:active {
+                            .bgcolorS(#00B7FF, #017EE7);
+                            box-shadow: 0px 0.1em 0.2em 0px fade(#000, 40%);
+
+                            // background: #11aad9;
+                            // box-shadow: 0 0 0.5rem fade(#d6d6d6,20%);
+
+                            // &::before {
+                            //     border: 1px #11aad9 solid;
+                            // }
+                        }
+
+                        &>div {
+
+                            &.userImg {
+                                box-shadow: 0 0 0 1px #1684D4;
+
+                                span{
+                                    border: 0.04rem solid #FFFFFF;
+                                    background-color: #CFE6FF;
+                                    color: #2A86F0;
+                                }
+                            }
+
+                            &.lGroup {
+                                opacity: 0.5;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .enterUserMainTag {
+                color: #f7f7f7;
+
+                i {
+                    background: url("./images/usernum.png") no-repeat center;
+                }
+
+                span.enterUserMainTagNum {
+                    color: #00d2ff;
+                }
+            }
+        }
+    }
+}

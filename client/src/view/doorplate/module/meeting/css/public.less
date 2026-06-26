@@ -1,0 +1,582 @@
+// 加载主题样式
+.loadThemeLess() {
+  & when (@doorLoadThemeBlue =true) {
+    @import "../theme/artblue/css.less";
+  }
+
+  & when (@doorLoadThemeRed =true) {
+    @import "../theme/red/css.less";
+  }
+
+  & when (@doorLoadThemeBlack =true) {
+    @import "../theme/black/css.less";
+  }
+}
+
+.loadThemeLess();
+
+#contentHome {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  .blueBg {
+    display: none;
+  }
+
+  .imageContainer,
+  .videoContainer {
+    display: none;
+    position: absolute;
+    width: 24.7rem;
+    height: 13.95rem;
+    right: 3.96rem;
+    top: 9.87rem;
+    // background: fade(#fff,20%);
+    padding: 0.48rem;
+    z-index: 2;
+    border-radius: 0.5rem;
+
+    .meeting-video {
+      width: 24.7rem;
+      height: 13.95rem;
+    }
+  }
+
+  .imageContainer {
+    overflow: hidden;
+
+    .swiper-pagination-bullet-active {
+      // background-color: #ffa200;
+    }
+
+    .swiper-pagination-bullets {
+      bottom: 0.5rem !important;
+    }
+  }
+
+  .meetingBox {
+    padding-top: 3.48rem;
+    padding-left: 3.48rem;
+
+    .swiper {
+      width: 24.7rem;
+      height: 13.95rem;
+      overflow: hidden;
+    }
+
+    .meetingNameTitle {
+      font-size: 3.5rem;
+      // color: #fff;
+      margin-bottom: 2.61rem;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+
+    .meetingTime,
+    .createUserName {
+      display: flex;
+      align-items: center;
+
+      .meetingTimeImg,
+      .meetingUser {
+        width: 3.48rem;
+        height: 3.48rem;
+        margin-right: 1.22rem;
+        background-size: 100% !important;
+      }
+
+      .meetingTimeImg {
+        // .background("@{imgurlNew}/meetingTime.png");
+      }
+
+      .meetingUser {
+        // .background("@{imgurlNew}/introductionIcon.png");
+      }
+    }
+
+    .meetingTime {
+      margin-bottom: 2.09rem;
+    }
+
+    .timeText,
+    .nameText {
+      font-size: 1.91rem;
+      // color: #fff;
+      width: 35rem;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      overflow: hidden;
+    }
+  }
+
+  .idleMeeting {
+    flex: 1;
+    display: none;
+    align-items: center;
+    margin-left: 7%;
+
+    .swiper {
+      width: 46rem;
+      height: 26rem;
+      overflow: hidden;
+    }
+
+    .idleCode {
+      // color: #FFFFFF;
+      font-size: 1.39rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 13.52rem;
+      margin-top: 7rem;
+
+      span {
+        opacity: 0.7;
+        margin-bottom: 1rem;
+      }
+
+      .reservationCode {
+        padding: 1rem;
+        // background-color: #fff;
+        margin-bottom: 1.5rem;
+        border-radius: 0.8rem;
+
+        #reservationCode {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 10.52rem;
+          height: 10.52rem;
+        }
+      }
+    }
+
+    .videoContainer,
+    .imageContainer {
+      padding: 0.87rem;
+      background-color: fade(#fff, 20%);
+      width: 46rem;
+      height: 26rem;
+      position: absolute;
+      top: 6.35rem;
+      right: 3.48rem;
+
+      video {
+        width: 46rem;
+        height: 26rem;
+      }
+    }
+
+  }
+
+  .idleNotMeetingBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-left: 4rem;
+    margin-top: 10rem;
+
+    &>span {
+      font-size: 1.22rem;
+      color: #FFFFFF;
+      margin-top: 0.7rem;
+      opacity: 0.7;
+    }
+
+    .idleNotMeetingBg {
+      width: 9.21rem;
+      height: 7.21rem;
+      // .background("@{imgurlNew}/notMeeting.png");
+      background-size: 100% 100%;
+    }
+  }
+
+  .nextBox {
+    .nextMeetingBox {
+
+      padding-top: 3.48rem;
+      padding-left: 3.48rem;
+
+      .nextImgBox {
+        // color: #FFA200;
+        font-size: 1.39rem;
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.7rem;
+
+        img {
+          width: 1.39rem;
+          height: 1.39rem;
+          margin-left: 0.35rem;
+        }
+
+        .nextImg,
+        .nextIcon {
+          width: 1.39rem;
+          height: 1.39rem;
+          margin-left: 0.35rem;
+          background-size: 100%;
+          background-repeat: no-repeat;
+        }
+
+        .nextIcon {
+          // .background("@{imgurlNew}/nextIcon.png");
+        }
+
+        .nextImg {
+          width: 3.57rem;
+          height: 1rem;
+          // .background("@{imgurlNew}/NEXT.png");
+        }
+      }
+
+      .nextMeeting {
+        display: flex;
+        align-items: center;
+
+        &>div {
+          font-size: 1.57rem;
+          // color: #FFFFFF;
+        }
+
+        .nextMeetingName {
+          width: 30rem;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .nextTime {
+          margin-right: 1.83rem;
+          position: relative;
+
+          &::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -0.87rem;
+            transform: translate(0, -50%);
+            width: 0.09rem;
+            height: 1.04rem;
+            // background-color: #FFFFFF;
+            opacity: 0.5;
+          }
+        }
+      }
+
+      .scanCodeBox {
+        position: absolute;
+        right: 3.26rem;
+        bottom: 8.35rem;
+        display: flex;
+        align-items: center;
+
+        .scanCode {
+          // background-color: #fff;
+          border-radius: 0.52rem;
+          padding: 0.5rem;
+
+          #scanCode {
+            width: 6.46rem;
+            height: 6.46rem;
+          }
+        }
+
+        .scanCodeImg {
+          width: 0.52rem;
+          height: 0.96rem;
+          margin: 0 0.87rem;
+          // .background("@{imgurlNew}/scanCode.png");
+          background-size: 100%;
+        }
+
+        .scanCodeText {
+          width: 1rem;
+          // color: #FFA200;
+          font-size: 1.39rem;
+        }
+      }
+
+    }
+
+    .signInBtn {
+      width: 7.04rem;
+      height: 7.04rem;
+      // .background("@{imgurlNew}/signinBtnImg.png");
+      background-size: 100% 100%;
+      position: absolute;
+      right: 3.43rem;
+      bottom: 8.17rem;
+    }
+
+    .meetingTimeAxis {
+      margin-top: 2.26rem;
+      height: 6.13rem;
+      // background: fade(#fff, 30%);
+      padding: 0.91rem 0.87rem 0.91rem 0.91rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+
+      .meetingBtn {
+        width: 14.78rem;
+        height: 4.35rem;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        margin-left: 1.96rem;
+
+        .reservationBtn,
+        .fastReservationBtn {
+          height: 4.35rem;
+          width: 100%;
+        }
+
+        .fastReservationBtn {
+          flex-direction: column;
+          font-size: 1.39rem;
+          // color: #00C850;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          // .background("@{imgurlNew}/fastIBg.png");
+          background-size: 100% 100%;
+          margin-left: 1rem;
+
+          .fastReservationBtnImg {
+            width: 1.04rem;
+            height: 1.04rem;
+            // .background("@{imgurlNew}/fastIcon.png");
+            background-size: 100%;
+            display: inline-block;
+          }
+
+          span {
+            font-size: 1.22rem;
+          }
+
+          .fastText {
+            font-size: 1.04rem;
+          }
+        }
+
+        .reservationBtn {
+          font-size: 1.39rem;
+          // color: #FFA200;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          // .background("@{imgurlNew}/minReservationBg.png");
+          background-size: 100% 100%;
+
+          .reservationBtnImg {
+            width: 1.22rem;
+            height: 1.22rem;
+            margin-right: 1.04rem;
+            // .background("@{imgurlNew}/reservationIcon.png");
+            background-size: 100%;
+            vertical-align: middle;
+          }
+        }
+      }
+
+
+      #timelineBox {
+        position: relative;
+        flex: 1;
+        height: 100%;
+      }
+
+      // 时间轴
+      #timeLine {
+        min-width: 400px;
+        height: 2.52rem;
+        margin: 0.4rem 0;
+        position: absolute;
+        left: 1.3rem;
+        right: 1.3rem;
+
+        &::before {
+          content: "";
+          width: 100%;
+          height: 2px;
+          position: absolute;
+          bottom: 0;
+          // background: #00C850;
+        }
+
+        .hourTip {
+          width: 100%;
+          height: 0.4rem;
+          position: absolute;
+          bottom: 0;
+          z-index: 2;
+
+          display: -webkit-box;
+          display: -webkit-flex;
+          display: -ms-flexbox;
+          display: flex;
+          -webkit-box-pack: justify;
+          -webkit-justify-content: space-between;
+          -ms-flex-pack: justify;
+          justify-content: space-between;
+
+          span {
+            width: 1px;
+            height: 100%;
+            // background-color: fade(#fff,30%);
+            display: block;
+            position: relative;
+
+            &::before {
+              content: attr(data-hour);
+              font-size: 0.8rem;
+              // color: #fff;
+              position: absolute;
+              bottom: -1.6rem;
+              margin-left: -1rem;
+              opacity: 0.4;
+              font-weight: 300;
+            }
+          }
+        }
+
+        .colorTip {
+          width: 100%;
+          height: 2.52rem;
+          line-height: 2.52rem;
+          font-size: 0.8rem;
+          position: relative;
+          z-index: 1;
+          display: -webkit-box;
+          display: -webkit-flex;
+          display: -ms-flexbox;
+          display: flex;
+          -webkit-box-pack: justify;
+          -ms-flex-pack: justify;
+
+          span {
+            width: 100px;
+            height: 100%;
+            display: block;
+            text-align: center;
+            position: absolute;
+
+            &::before {
+              content: attr(data-title);
+              width: 100%;
+              text-align: center;
+            }
+
+            &::after {
+              content: "";
+              width: 100%;
+              height: 2px;
+              position: absolute;
+              left: 0;
+              bottom: 0;
+            }
+
+            &.old {
+              // color: fade(#fff,30%);
+              // background: fade(#fff,5%);
+
+              &::after {
+                // background-color: #535353;
+              }
+            }
+
+            &.no {
+              // color: #00C850;
+              // background: fade(#00c750,10%);
+
+              &::after {
+                // background-color: #00C850;
+              }
+            }
+
+            &.yes {
+              // color: #FFA200;
+              // background: fade(#ffa200,10%);
+
+              &::after {
+                // background-color: #FFA200;
+              }
+            }
+
+            &.ownYes {
+              // color: #1e89e5;
+              // background: fade(#ffa200,10%);
+
+              &::after {
+                // background-color: #1e89e5;
+              }
+            }
+          }
+        }
+
+        #nowtime {
+          width: 0.78rem;
+          height: 0.96rem;
+          position: absolute;
+          bottom: 0.4rem;
+          z-index: 3;
+          -webkit-transform: translateX(-50%);
+          transform: translateX(-50%);
+          // .background("@{imgurlNew}/currentIcon.png");
+          background-size: contain;
+        }
+      }
+
+    }
+  }
+
+  .swiperScreen {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    z-index: 9;
+    align-items: center;
+    // background-image: url("@{imgurlNew}/verticalBg.png");
+    background-size: 100% 100%;
+
+    .swiperExit {
+      position: absolute;
+      width: 2.78rem;
+      height: 2.78rem;
+      margin-left: 0.87rem;
+      border-radius: 50%;
+
+      // background-image: url("@{imgurlNew}/rightExitBtn.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 50%;
+      right: 1rem;
+      top: 1rem;
+      z-index: 9;
+    }
+
+    .swiper-pagination-bullets {
+      bottom: 1rem !important;
+    }
+
+    .swiperScreenBox {
+      width: 100%;
+      height: 100%;
+
+      .screenSwiper {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+
+}

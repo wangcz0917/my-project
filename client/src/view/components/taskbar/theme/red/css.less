@@ -1,0 +1,338 @@
+.red {
+
+    &.hideLogo {
+        #taskBarLogo {
+            background: none !important;
+        }
+    }
+
+    .line {
+        background-image: -moz-linear-gradient(to bottom, fade(#fff, 0%) 0%, fade(#fff, 24%) 50%, fade(#fff, 0%) 100%); // FF 3.6+
+        background-image: -webkit-linear-gradient(to bottom, fade(#fff, 0%) 0%, fade(#fff, 24%) 50%, fade(#fff, 0%) 100%); // Safari 4+, Chrome 2+
+        background-image: -webkit-linear-gradient(to bottom, fade(#fff, 0%) 0%, fade(#fff, 24%) 50%, fade(#fff, 0%) 100%); // Safari 5.1+, Chrome 10+
+        background-image: -o-linear-gradient(to bottom, fade(#fff, 0%) 0%, fade(#fff, 24%) 50%, fade(#fff, 0%) 100%); // Opera 11.10
+        background-image: linear-gradient(to bottom, fade(#fff, 0%) 0%, fade(#fff, 24%) 50%, fade(#fff, 0%) 100%); // Standard, IE10
+    }
+
+    #taskBar {
+        &.barStyle {
+            background-color: #B00000;
+            border-top: 1px #fff solid;
+            box-shadow: 0 0 0 1px #CF4343;
+
+            #taskBarLogo {
+                background: url("../../../../../assets/theme/red/images/logo2.png") no-repeat center;
+                opacity: 0.25 !important;
+            }
+
+            #taskBarMenu {
+
+                i {
+                    background: url("./images/menu.png") no-repeat center;
+                }
+
+                &.active i {
+                    background: url("./images/menuactive.png") no-repeat center;
+                }
+
+                &::after {
+                    .line();
+                }
+            }
+
+            #taskBarSearch {
+
+                i {
+                    background: url("./images/search.png") no-repeat center;
+                }
+
+                &.active i {
+                    background: url("./images/search.png") no-repeat center;
+                }
+            }
+
+
+            #taskBarFile {
+
+                &>div {
+                    li {
+
+                        background: none;
+                        color: #fff;
+
+                        &::after {
+                            border: 1px fade(#fff, 24%) solid;
+                            background: none;
+                        }
+
+                        &.fileLi {
+
+                            &.active {
+                                color: #fff;
+
+                                &::after {
+                                    border: none;
+                                    background: fade(#000, 15%);
+                                    z-index: -1;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .fileMoreShow {
+
+                    &::after {
+                        .line();
+                    }
+
+                    .tgl-skewed+.tgl-btn {
+                        background: #bf3636;
+
+                        &:after,
+                        &:before {
+                            color: #fff;
+                            text-shadow: 0 1px 0 fade(#000, 40%);
+                        }
+
+                        &:active {
+                            background: #888;
+                        }
+                    }
+
+                    .tgl-skewed:checked+.tgl-btn {
+                        background: #fff000;
+
+                        &:after,
+                        &:before {
+                            color: #bf3636 !important;
+                        }
+                    }
+                }
+            }
+
+            #taskBarQuick {
+                li {
+
+                    span {
+                        &.icon {
+                            &USB {
+                                background: url("../../../../../assets/theme/red/images/iconmenu/iconusb.png") no-repeat center;
+                            }
+
+                            &JLTS {
+                                background: url("../../../../../assets/theme/red/images/iconmenu/iconchat.png") no-repeat center;
+                            }
+
+                            &LWZT {
+                                background: url("../../../../../assets/theme/red/images/iconmenu/iconvlan.png") no-repeat center;
+                            }
+
+                            &HJFW {
+                                background: url("../../../../../assets/theme/red/images/iconmenu/iconcall.png") no-repeat center;
+                            }
+
+                            &HYTP {
+                                background: url("../../../../../assets/theme/red/images/iconmenu/iconvote.png") no-repeat center;
+                            }
+
+                            &SQ {
+                                background: url("../../../../../assets/theme/red/images/iconmenu/iconapply.png") no-repeat center;
+                            }
+                        }
+                    }
+
+                    &.differ {
+                        span.iconLWZT {
+                            background: url("../../../../../assets/theme/artblue/images/iconmenu/iconvlanno.png") no-repeat center;
+                        }
+                    }
+                }
+            }
+
+            #taskBarTime {
+
+                span {
+                    color: #ffd0d0;
+                }
+
+                &::before {
+                    .line();
+                }
+            }
+
+            #taskBarPc {
+                span {
+                    background: url("./images/pc.png") no-repeat center;
+
+                    &:active {
+                        background: url("./images/pcactive.png") no-repeat center;
+                    }
+                }
+
+                &::before {
+                    .line();
+                }
+            }
+        }
+
+        &.btnStyle {
+
+            #taskBarSearch.show {
+                background-color: fade(#000, 60%);
+                border: 0.3rem solid fade(#000, 10%);
+                box-shadow: 0 0 0 0.4rem fade(#000, 30%);
+
+                i {
+                    text-shadow: 0 0 2px #df5858;
+                }
+
+                &:hover,
+                &.active {
+                    background-color: #df5858;
+                    border: 5px solid fade(#750000, 10%);
+                    box-shadow: 0 0 0 0.3rem fade(#890000, 30%);
+
+                    i {
+                        color: #fff;
+                        text-shadow: 0 0 0.2rem #df5858;
+                    }
+                }
+
+                &:hover {
+                    &:before {
+                        border: 1px dotted fade(#e44f4f, 30%);
+                    }
+
+                    &:after {
+                        border: 1rem dashed fade(#e44f4f, 10%);
+                    }
+
+                    i {
+                        &:before {
+                            border: 0.5rem dashed fade(#e44f4f, 30%);
+                        }
+
+                        &:after {
+                            border: 0.2rem dashed fade(#e44f4f, 30%);
+                        }
+                    }
+                }
+            }
+
+            #taskBarFileBtn {
+                color: #fff;
+                background: fade(#e44f4f, 80%);
+                box-shadow: 0 0 0.1em 0px fade(#000, 30%);
+
+                i {
+                    background: url("./images/file.png") no-repeat center;
+                }
+
+                &.active {
+                    box-shadow: 0 0 0.1em 0px fade(#ff5858, 30%);
+                    background: fade(#ee2c2c, 80%);
+
+                    color: #fff600;
+
+                    i {
+                        background: url("./images/fileactive.png") no-repeat center;
+                    }
+                }
+            }
+
+            #taskBarFile {
+
+                &>div {
+                    &#taskBarFileList {
+
+                        &::before {
+                            background: url("./images/filetag.png") no-repeat center;
+                        }
+
+                        &::after {
+                            color: #333;
+                        }
+
+                        &>div {
+
+                            &::before {
+                                background-color: #F2F2F2;
+                            }
+
+                            li {
+
+                                background: none;
+                                color: #222;
+
+                                &.fileLi {
+
+                                    &::after {
+                                        background: #F2F2F2;
+                                    }
+
+                                    span {
+                                        i {
+                                            color: #FC912B;
+                                            box-shadow: inset 0 0 0 1px #FC912B;
+                                        }
+                                    }
+
+                                    &.active {
+                                        background: fade(#df5858, 8%);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .fileMoreShow {
+
+                    &::after {
+                        .line();
+                    }
+
+                    .tgl-skewed+.tgl-btn {
+                        background: #bf3636;
+
+                        &:after,
+                        &:before {
+                            color: #fff;
+                            text-shadow: 0 1px 0 fade(#000, 40%);
+                        }
+
+                        &:active {
+                            background: #888;
+                        }
+                    }
+
+                    .tgl-skewed:checked+.tgl-btn {
+                        background: #fff000;
+
+                        &:after,
+                        &:before {
+                            color: #bf3636 !important;
+                        }
+                    }
+                }
+            }
+
+            #taskBarQuick {
+                li {
+                    &::before {
+                        background-color: rgba(0, 37, 122, 0.2);
+                        border: 0.04rem solid rgba(255, 255, 255, 0.09);
+                    }
+                    span {
+                        &.icon {
+                            &LWZT {
+                                background-image: url("../../../../../assets/theme/artblue/images/iconmenu/iconvlanno.png");
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

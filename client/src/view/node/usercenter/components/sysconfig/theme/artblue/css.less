@@ -1,0 +1,134 @@
+.artblue {
+    #sysConfig {
+        width: 100%;
+
+        .sysConfigHeader {
+
+            &.sysConfigInfoTitle::before {
+                background: url("./images/icon-info.png") no-repeat;
+            }
+
+            &.sysConfigEditTitle::before {
+                background: url("./images/icon-config.png") no-repeat;
+            }
+        }
+
+        .sysConfigMain {
+
+            .sysConfigItem {
+                background: fade(#fff, 7%);
+
+                &>div {
+                    &:last-child {
+                        opacity: 0.5;
+                    }
+                }
+            }
+
+            .sysConfigBox {
+                background: fade(#fff, 7%);
+
+                &>div:first-child {
+
+                    &>div:last-child {
+                        opacity: 0.5;
+                    }
+                }
+
+                &>div:last-child {
+
+                    span {
+
+                        &::after {
+                            background: url("./images/icon-right.png") no-repeat;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #configFontSize {
+
+        ul {
+
+            li {
+                border: 1px fade(#999, 30%) solid;
+                color: #333;
+
+                &::after {
+                    background: url("./images/icon-select.png") no-repeat;
+                }
+
+                &.active {
+                    color: #2D87F0;
+                    border: 1px #2D87F0 solid;
+
+                    &::after {
+                        background: url("./images/icon-select-active.png") no-repeat;
+                    }
+                }
+            }
+        }
+    }
+
+    #configClickAnimte,
+    #configLangChange,
+    #configFlipAnimte {
+
+        ul {
+
+            li {
+                border: 1px fade(#999, 30%) solid;
+                color: #333;
+
+                &::after {
+                    background: url("./images/icon-select.png") no-repeat;
+                }
+
+                &.active {
+                    color: #2D87F0;
+                    border: 1px #2D87F0 solid;
+
+                    &::after {
+                        background: url("./images/icon-select-active.png") no-repeat;
+                    }
+                }
+            }
+        }
+    }
+
+    #configThemeChange {
+
+        .formBoxMainTxt {
+
+            ul {
+
+                li {
+                    border: 1px fade(#999, 30%) solid;
+
+                    &::after {
+                        background: url("./images/icon-select.png") no-repeat;
+                    }
+
+                    span {
+                        color: #333;
+                    }
+
+                    &.active {
+                        border: 1px #2D87F0 solid;
+
+                        &::after {
+                            background: url("./images/icon-select-active.png") no-repeat;
+                        }
+
+                        span {
+                            color: #2D87F0;
+                        }
+
+                    }
+                }
+            }
+        }
+    }
+}

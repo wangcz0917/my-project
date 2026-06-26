@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.system.mapper.FileFormatMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.system.entity.FileFormat">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="extension" jdbcType="VARCHAR" property="extension"/>
+        <result column="big_icon" jdbcType="VARCHAR" property="bigIcon"/>
+        <result column="small_icon" jdbcType="VARCHAR" property="smallIcon"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result column="model" jdbcType="INTEGER" property="model"/>
+        <result column="max_size" jdbcType="BIGINT" property="maxSize"/>
+        <result column="limit_operate" jdbcType="INTEGER" property="limitOperate"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+
+    </resultMap>
+
+    <select id="findFileFormatByParams" resultMap="BaseResultMap">
+
+        SELECT t1.* FROM tbl_file_format t1 where 1=1
+
+        <if test="params.fileFormatSearch != null and params.fileFormatSearch != ''">
+            AND t1.name LIKE concat('%',#{params.fileFormatSearch},'%')
+        </if>
+
+        order by Sort asc
+    </select>
+    
+    <select id="findFileFormatByModel" resultMap="BaseResultMap">
+
+        SELECT * FROM tbl_file_format  where 1=1
+            AND `model` in
+        <foreach collection="list" item="model" index="index" open="(" close=")" separator=",">
+             #{model}
+        </foreach>
+        order by Sort asc
+    </select>
+    
+
+    <select id="findFileFormatByExtension" resultMap="BaseResultMap">
+        SELECT * FROM tbl_file_format WHERE LOWER(Extension) = LOWER(#{extension}) limit 1
+    </select>
+
+    <select id="findFileFormatMap" resultType="com.deskmedia.business.system.entity.FileFormat">
+        SELECT * FROM tbl_file_format
+    </select>
+    <select id="findByIds" resultType="com.deskmedia.business.system.entity.FileFormat">
+        SELECT * FROM tbl_file_format  where pkid in
+        <foreach collection="ids" item="item" index="index" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

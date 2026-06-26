@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.screenlayout.mapper.LayoutTempDetailMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.screenlayout.entity.LayoutTemplateDetail">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="template_id" jdbcType="CHAR" property="templateId"/>
+        <result column="scheme_id" jdbcType="CHAR" property="schemeId"/>
+        <result column="element_type" jdbcType="INTEGER" property="elementType"/>
+        <result column="element_start_point" jdbcType="VARCHAR" property="elementStartPoint"/>
+        <result column="element_width" jdbcType="NUMERIC" property="elementWidth"/>
+        <result column="element_height" jdbcType="NUMERIC" property="elementHeight"/>
+        <result column="text_size" jdbcType="NUMERIC" property="textSize"/>
+        <result column="text_color" jdbcType="VARCHAR" property="textColor"/>
+        <result column="row_pitch" jdbcType="DOUBLE" property="rowPitch"/>
+        <result column="word_space" jdbcType="DOUBLE" property="wordSpace"/>
+        <result column="horizontal_align" jdbcType="INTEGER" property="horizontalAlign"/>
+        <result column="vertical_align" jdbcType="INTEGER" property="verticalAlign"/>
+        <result column="element_default_value" jdbcType="VARCHAR" property="elementDefaultValue"/>
+        <result column="text_content" jdbcType="LONGVARCHAR" property="textContent"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+
+    </resultMap>
+    <update id="updateFieldSystemFontIdToNull">
+        update tbl_layout_template_detail set system_font_id = null where system_font_id in
+        <foreach item="item" index="index" collection="systemFontIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </update>
+
+    <select id="findTempDetailByID" resultMap="BaseResultMap">
+        SELECT t1.* FROM tbl_layout_template_detail t1 WHERE t1.template_id = #{tempId}
+    </select>
+
+    <select id="TempDetailExceptName" resultMap="BaseResultMap">
+               SELECT
+            td.*
+        FROM
+            tbl_layout_template_scheme ts
+            LEFT JOIN tbl_layout_template_detail td ON ts.template_id = td.template_id
+            AND ts.PKID = td.scheme_id
+        WHERE
+            ts.template_id = #{tempId}
+            and ts.is_default=1
+            AND td.element_type <![CDATA[ <> ]]> 2
+    </select>
+
+    <select id="findTempDetailByschemeid" resultMap="BaseResultMap">
+           SELECT
+        td.*
+    FROM
+        tbl_layout_template_scheme ts
+        LEFT JOIN tbl_layout_template_detail td ON ts.template_id = td.template_id
+        AND ts.PKID = td.scheme_id
+    WHERE
+        ts.PKID = #{schemeID}
+    </select>
+
+    <select id="tempDetailCreating" resultMap="BaseResultMap">
+        SELECT
+        td.*
+        FROM
+        tbl_layout_template_scheme ts
+        LEFT JOIN tbl_layout_template_detail td ON ts.template_id = td.template_id
+        AND ts.PKID = td.scheme_id
+        WHERE
+        ts.template_id = #{tempId}
+        <if test="IsDefault != null">
+            and ts.is_default=1
+        </if>
+        AND td.element_type = 2
+        <if test="sort != null">
+            and ts.element_num=#{sort}
+        </if>
+
+    </select>
+    <select id="findLayoutTempDetailBySchemeIds" resultType="com.deskmedia.business.screenlayout.entity.LayoutTemplateDetail">
+        select * from tbl_layout_template_detail where scheme_id in
+        <foreach item="item" index="index" collection="schemeIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        order by sort asc
+    </select>
+
+    <delete id="deleteBytempId">
+        delete from tbl_layout_template_detail where template_id=#{tempId}
+    </delete>
+
+</mapper>

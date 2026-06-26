@@ -1,0 +1,51 @@
+.red {
+    #zoneDiv {
+
+        &::before {
+            background-color: fade(#000, 30%);
+        }
+
+        .zoneDivTop {
+            background: #FC912B;
+        }
+
+        .zoneDivMain {
+            background-color: #fff;
+
+            .zoneDivMainLeft {
+                background: url("./images/tag.png") no-repeat center;
+            }
+
+            .zoneDivMainRight {
+                .zoneTitle {
+                    color: #FC912B;
+                }
+
+                .zoneTxt {
+                    color: fade(#999, 80%);
+
+                    i {
+                        color: #FC912B;
+                    }
+                }
+
+                .zoneInfo {
+                    background-color: fade(#000, 4%);
+
+                    label {
+                        color: fade(#999, 80%);
+
+                        &::before {
+                            background: url("./images/info.png") no-repeat center;
+                        }
+                    }
+
+                    span {
+                        color: #333;
+                    }
+                }
+
+            }
+        }
+    }
+}

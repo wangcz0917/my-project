@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.UserFaceDiscernMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.user.entity.UserFaceDiscern">
+
+        <result column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="user_id" jdbcType="CHAR" property="userId"/>
+        <result column="img_path" jdbcType="VARCHAR" property="imgPath"/>
+        <result column="face_token" jdbcType="VARCHAR" property="faceToken"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="creator" property="creator" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="updater" property="updater" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="deleted" property="deleted" jdbcType="BOOLEAN" javaType="java.lang.Boolean"/>
+
+    </resultMap>
+
+    <delete id="deleteByIds">
+        delete FROM tbl_user_face_discern WHERE PKID in
+        <foreach collection="ids" open="(" close=")" item="id" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="findUserFaceDiscernByUserIds" resultType="com.deskmedia.business.user.entity.UserFaceDiscern">
+        SELECT * from tbl_user_face_discern WHERE  user_id in
+        <foreach collection="userIds" item="userId" open="(" close=")" separator=",">
+            #{userId}
+        </foreach>
+
+    </select>
+
+    <select id="findUserFaceDiscernByIds" resultType="com.deskmedia.business.user.entity.UserFaceDiscern">
+        SELECT * from tbl_user_face_discern WHERE  PKID in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
+
+
+</mapper>

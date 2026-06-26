@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.RoleRoomRelMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.user.entity.RoleRoomRel">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+
+        <result column="role_id" jdbcType="CHAR" property="roleId"/>
+        <result column="room_ids" jdbcType="CHAR" property="roomIds"/>
+        <result column="user_id" jdbcType="CHAR" property="userId"/>
+    </resultMap>
+
+    <!--根据角色id集合查询集合数据-->
+    <select id="findRoleRoomRelByRoleIds" resultMap="BaseResultMap">
+        SELECT * FROM tbl_role_room_rel WHERE role_id in
+        <foreach collection="roleIds" item="roleId" open="(" separator="," close=")" index="index">
+            #{roleId}
+        </foreach>
+        <if test="userId != null and userId != ''">
+            AND user_id = #{userId}
+        </if>
+    </select>
+    <!--批量删除-->
+    <delete id="delUserIdAll">
+        delete from tbl_role_room_rel WHERE user_id IN
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+    </delete>
+</mapper>

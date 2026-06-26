@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.MeetingMinutesMapper">
+
+    <resultMap type="com.deskmedia.business.meeting.entity.MeetingMinutes" id="BaseResultMap">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result property="tenantId" column="tenant_id" jdbcType="VARCHAR"/>
+        <result property="topicId" column="topic_id" jdbcType="VARCHAR"/>
+        <result property="meetingId" column="meeting_id" jdbcType="VARCHAR"/>
+        <result property="userId" column="user_id" jdbcType="VARCHAR"/>
+        <result property="templateId" column="template_id" jdbcType="VARCHAR"/>
+        <result property="minutes_content" column="minutes_content" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="creator" column="creator" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="updater" column="updater" jdbcType="VARCHAR"/>
+        <result property="deleted" column="deleted" jdbcType="INTEGER"/>
+        <result property="ext1" column="ext1" jdbcType="VARCHAR"/>
+        <result property="ext2" column="ext2" jdbcType="VARCHAR"/>
+        <result property="ext3" column="ext3" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <select id="getMeetingMinutesByMeetingId"  resultType="com.deskmedia.business.meeting.entity.MeetingMinutes">
+        SELECT
+            mm.*,
+            u.nickname
+        FROM
+            tbl_meeting_minutes mm
+                LEFT JOIN tbl_user u ON mm.user_id = u.PKID
+        WHERE
+            mm.meeting_id = #{meetingId}
+
+    </select>
+
+</mapper>
+

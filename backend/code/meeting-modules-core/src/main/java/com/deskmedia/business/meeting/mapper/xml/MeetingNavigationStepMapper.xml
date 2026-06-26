@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.MeetingNavigationStepMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.MeetingNavigationStep">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>
+        <result column="navigation_setting_id" jdbcType="CHAR" property="navigationSettingId"/>
+    </resultMap>
+
+    <!--返回完善信息-->
+    <resultMap id="meetingNavPstPerfect" type="com.deskmedia.business.meeting.entity.MeetingNavigationStep">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>
+        <result column="navigation_setting_id" jdbcType="CHAR" property="navigationSettingId"/>
+        <result column="navigation_item_id" jdbcType="CHAR" property="navigationItemId"/>
+    </resultMap>
+
+
+    <select id="findMeetingNavPst" resultMap="BaseResultMap">
+        SELECT * FROM tbl_meeting_navigation_step WHERE meeting_id = #{meetingId}
+    </select>
+
+    <select id="findNavigationItemIdPstBymeetingId" resultMap="meetingNavPstPerfect">
+        SELECT t1.*,t2.navigation_item_id FROM tbl_meeting_navigation_step t1 inner join tbl_navigation_setting t2 on t1.navigation_setting_id = t2.PKID
+        WHERE  t1.meeting_id = #{meetingId} AND t1.deleted = 0
+    </select>
+
+    <delete id="delAll" parameterType="java.util.Map">
+        delete from tbl_meeting_navigation_step
+        <where>
+            <foreach collection="list" item="cus" separator="or">
+                meeting_id = #{cus.pkid}
+            </foreach>
+        </where>
+    </delete>
+</mapper>

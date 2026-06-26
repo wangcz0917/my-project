@@ -1,0 +1,35 @@
+@import "../theme/black/css.less";
+@import "../theme/red/css.less";
+@import "../theme/artblue/css.less";
+
+#annotateImage {
+    .size(100%, 100%);
+    background: #000;
+
+    .imgCloseBtn {
+        width: 2.2rem;
+        height: 2.2rem;
+        position: absolute;
+        top: calc(var(--topBarHeight) / 2 - 2.2rem / 2);
+        right: 1rem;
+        z-index: 2;
+        border-radius: 50%;
+        .box();
+        .boxVCenter();
+        .boxCenter();
+
+        i {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: block;
+            background-size: contain !important;
+        }
+    }
+
+    .imgDivItemPImg{
+        .size(100%, 100%);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+    }
+}

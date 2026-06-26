@@ -1,0 +1,151 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#userMeetBg {
+    .size(100%, 100%);
+    background: fade(#333333, 40%);
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    z-index: -1;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+        // z-index: 50;
+    }
+
+    .userMeetBgCon {
+        .size(60%, 75%);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        .box();
+        .boxV();
+
+        .userMeetBgConT {
+            width: 100%;
+            height: var(--box-top-height);
+            line-height: var(--box-top-height);
+            border-radius: var(--box-radius) var(--box-radius) 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--box-top-bgcolor);
+
+            .userMeetBgConTL {
+                padding-left: 1rem;
+                display: flex;
+                align-items: center;
+
+                // .userMeetBgConTLI {
+                //     .size(0.96rem, 0.96rem);
+                //     margin-right: 0.41rem;
+                // }
+
+                .userMeetBgConTLT {
+                    font-size: var(--font-size-x22);
+                    color: #FFFFFF;
+                }
+            }
+
+            .userMeetBgConTR {
+                .formBoxClose("../../../../../assets/");
+            }
+        }
+
+        .userMeetBgConB {
+            .box();
+            .boxV();
+            .boxNum();
+            background: #fff;
+            border-radius: 0 0 var(--box-radius) var(--box-radius);
+            height: 100%;
+
+            .userMeetBgConBt {
+                .boxNum();
+                height: 100%;
+                overflow: hidden;
+                overflow-y: auto;
+            }
+
+            .userMeetBgConBtn {
+                width: 100%;
+                height: 4rem;
+                .box();
+                .boxVCenter();
+                .boxCenter();
+
+                .userMeetBgConBtnB {
+                    .size(7rem, 2.3rem);
+                    background: var(--btn-default-bgcolor);
+                    box-shadow: 0 0.1rem 0.3rem fade(#2A86F0, 30%);
+                    border-radius: var(--box-radius);
+                    .box();
+                    .boxVCenter();
+                    .boxCenter();
+                    font-size: var(--font-size-x24);
+                    color: #FFFFFF;
+
+                    .userMeetBgConBtnBI {
+                        .size(0.8rem, 0.8rem);
+                        margin-right: 0.5rem;
+                        .contain();
+                    }
+
+                }
+
+            }
+
+            .meetType {
+                &>div {
+                    .size(100%, 3.2rem);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    line-height: 1.2;
+                    padding: 0 1rem;
+                    font-size: var(--font-size-x24);
+                    position: relative;
+                    box-sizing: border-box;
+
+                    &::after {
+                        content: "";
+                        height: 1px;
+                        position: absolute;
+                        left:1rem;
+                        right: 1rem;
+                        bottom: 1px;
+                        // background-color: fade(#000, 7%);
+                    }
+                }
+
+                .meetTypeIndex {
+                    width: 2rem
+                }
+
+                .meetTypeTitle {
+                    flex: 1
+                }
+            }
+
+        }
+    }
+}

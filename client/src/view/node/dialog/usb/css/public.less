@@ -1,0 +1,288 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#usbDiv {
+    width: 60%;
+    height: 70%;
+    box-shadow: var(--box-shadow);
+    border-radius: var(--box-radius);
+    position: absolute;
+    top: 15%;
+    left: calc(20%);
+    .box();
+    .boxV();
+    letter-spacing: 1px;
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .usbDivTop {
+        width: auto;
+        height: var(--box-top-height);
+        line-height: var(--box-top-height);
+        .box();
+        .boxVCenter();
+        position: relative;
+        background: var(--box-top-bgcolor);
+        border-radius: var(--box-radius) var(--box-radius) 0 0;
+
+        div {
+            .boxNum();
+            margin-left: 0.5rem;
+            text-align: center;
+        }
+
+        label {
+            .formBoxClose("../../../../../assets/");
+        }
+    }
+
+    .usbDivMain {
+        .size(auto, 100%);
+        .boxNum();
+        .box();
+        .boxV();
+
+        .usbDivMainTop {
+            height: 2.4rem;
+            line-height: 2.4rem;
+            font-size: 0.65rem;
+            padding: 0 0.75rem;
+            // color      : #5a5a5a;
+            // background : #dbdfee;
+            // border     : 1px #cdd4ee solid;
+
+            span {
+                display: block;
+                // color      : #5a5a5a;
+                float: left;
+
+                &::before {
+                    content: "";
+                    .size(1rem, 2.4rem);
+                    // background: url("../images/right.png") no-repeat center;
+                    .contain();
+                    display: block;
+                    float: left;
+                }
+
+                &:first-child {
+
+                    &::before {
+                        width: 1rem !important;
+                        margin-right: 0.2rem;
+                        // background: url("../images/tag.png") no-repeat center;
+                        .contain();
+                    }
+                }
+            }
+        }
+
+        .usbDivMainTxt {
+            height: 1rem;
+            font-size: 0.55rem;
+            padding: 0 1rem;
+            .box();
+            .boxVCenter();
+
+            span {
+                .box();
+
+                &.listF {
+                    .boxNum();
+                }
+
+                &.listS {
+                    width: 4.2rem;
+                }
+
+                &.listE {
+                    width: 4.2rem;
+                }
+
+                &.listT {
+                    width: 8rem;
+                }
+            }
+        }
+
+        .usbDivMainBox {
+            .boxNum();
+            overflow: hidden;
+            overflow-y: auto;
+            // background: #e8ecef;
+
+            li {
+                width: auto;
+                height: 2.4rem;
+                font-size: 0.75rem;
+                padding: 0 1rem;
+                .box();
+                .boxVCenter();
+                position: relative;
+
+                span {
+                    text-align: center;
+                    // color     : #5a5a5a;
+                    line-height: 1rem;
+                    .box();
+                    font-size: 0.55rem;
+                    letter-spacing: 0;
+
+                    i.fileExt {
+                        width: 1.2rem;
+                        height: 1.2rem;
+                        display: block;
+                        .contain();
+                        margin-right: 0.5rem;
+                    }
+
+                    &.listF {
+                        .boxNum();
+                        text-align: left;
+                        .libr();
+                        .box();
+                        .boxVCenter();
+                        font-size: 0.65rem;
+
+                        label {
+                            .boxNum();
+                            letter-spacing: 1px;
+                            width: 20rem;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            white-space: nowrap;
+                        }
+                    }
+
+                    &.listS {
+                        width: 4.2rem;
+                        text-align: right;
+                    }
+
+                    &.listE {
+                        width: 4.2rem;
+                        text-align: left;
+                    }
+
+                    &.listT {
+                        width: 8rem;
+                        text-align: left;
+                    }
+                }
+
+                &::before {
+                    content: "";
+                    .size(100%, 100%);
+                    .positionTL(-1px, -1px);
+                }
+
+                &.active,
+                &:active {
+
+                    &:before {
+                        // border    : 1px fade(#3e5092,12%) solid;
+                        // background: fade(#3e5092,12%);
+                    }
+                }
+            }
+
+            &.noFile {
+                height: 100% !important;
+                font-size: var(--font-size-x20);
+                .box();
+                .boxV();
+                .boxCenter();
+                margin-top: -4em;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .usbNullStyle{
+                flex: 1;
+            }
+        }
+
+        .usbDivMainBtn {
+            height: 3rem;
+            // background: #e8ecef;
+            .box();
+            .boxVCenter();
+            .boxCenter();
+            padding-bottom: 0.3rem;
+
+            &>span {
+                .size(7rem, 2.3rem);
+                line-height: 2.3rem;
+                margin: 0;
+                margin-right: 1rem;
+
+                i {
+                    .size(1rem, 1rem);
+                    margin-right: 0.5rem;
+                }
+
+                span {
+                    font-size: var(--font-size-x24);
+                }
+
+                &.usbDivMainBtnRefesh {
+
+                    i {
+                        // background: url("../images/refash.png") no-repeat center;
+                    }
+                }
+
+                &.usbDivMainBtnUp {
+
+                    i {
+                        // background: url("../images/up.png") no-repeat center;
+                    }
+                }
+            }
+        }
+    }
+
+    .usbDivBottom {
+        height: 1.5rem;
+        line-height: 1.5rem;
+        padding: 0 0.5rem;
+        font-size: 0.5rem;
+        // color        : #5a5a5a;
+        // border-top   : 1px #cdd4ee solid;
+        // background   : #e8ecef;
+        border-radius: 0 0 var(--box-radius) var(--box-radius);
+
+        span {
+            margin-right: 0.5rem;
+
+            &.userDivBottomTag::before {
+                content: "";
+                .size(1rem, 1.5rem);
+                // background: url("../images/fold.png") no-repeat center;
+                background-size: 80% !Important;
+                display: block;
+                float: left;
+            }
+        }
+    }
+}

@@ -1,0 +1,229 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#userDiv {
+    @pLen: 1rem;
+
+    .size(100%, 100%);
+    .box();
+    .boxV();
+
+    .userDivMain {
+        .size(100%, 100%);
+        text-align: center;
+        .boxNum();
+        .box();
+        .boxV();
+        transform: translateY(1rem);
+        opacity: 0;
+        transition-duration: 0ms;
+        margin-top: var(--topBarHeight);
+
+        &.active {
+            transform: translateY(0rem);
+            opacity: 1;
+            transition-duration: @animteTime;
+        }
+
+        .userDivMainDiv {
+            .size(100%, 100%);
+            .boxNum();
+
+            .swiper-slide {
+                height: auto;
+                .box();
+                flex-wrap: wrap;
+                padding: 1.5rem 2rem 1rem;
+                align-content: flex-start;
+                .boxNum();
+                margin-bottom: 3rem;
+                box-sizing: border-box;
+
+                li {
+                    .box();
+                    flex: calc(33.33% - 1rem) 0 0;
+                    .boxCenter();
+                    .boxVCenter();
+                    height: calc(25% - 1rem);
+                    margin: 0 0.5rem 1rem 0.5rem;
+                    position: relative;
+                    border-radius: var(--box-radius);
+                    // background       : #2f2e40;
+                    // box-shadow       : 0px 0.1em 0.2em 0px fade(#000,40%), inset 0 0 0 1px #41415e;
+                    cursor: pointer;
+                    overflow: hidden;
+
+                    &>div {
+
+                        &:first-child {
+                            .size(4rem, 4rem);
+                            // box-shadow   : 0 0 0 5px fade(#fff,15%);
+                            margin: 0 1.5rem;
+                            border-radius: 50%;
+                            background-position: center bottom !important;
+                            .cover();
+                            position: relative;
+
+                            div{
+                                display: inline-block;
+                                position: absolute;
+                                width: 1.35rem;
+                                height: 0.82rem;
+                                border-radius: 0.15rem;
+                                font-size: 0.42rem;
+                                bottom: -0.3rem;
+                                right: -0.2rem;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                            }
+                        }
+
+                        &:nth-child(2) {
+                            width: 1px;
+                            .box();
+                            .boxV();
+                            .boxNum();
+
+                            &>span {
+                                width: auto;
+                                display: block;
+                                .boxNum();
+                                .libr();
+                                font-size: var(--font-size-x20);
+                                text-align: left;
+
+                                .tag {
+                                    // color: #ff9000;
+                                    font-size: 0.8rem;
+                                }
+
+                                &.userName {
+                                    font-size: var(--font-size-x32);
+                                    // color: #333;
+                                    height: 1.8rem;
+                                    line-height: 1.5rem;
+                                    font-weight: bold;
+
+                                    &>span {
+                                        float: left;
+
+                                        &:first-child {
+                                            .libr();
+                                            display: block;
+                                            max-width: 60%;
+                                        }
+                                    }
+                                }
+
+                                &.userTxt {
+                                    .box();
+
+                                    span {
+                                        margin-right: 0.5em;
+                                    }
+                                }
+
+                                .userHoster,
+                                .userRank,
+                                &.userCompany {
+                                    line-height: 1.4rem;
+                                    .box();
+                                    .boxVCenter();
+                                    .libr();
+
+                                    &::before {
+                                        content: "";
+                                        .size(0.8rem, 0.8rem);
+                                        .contain();
+                                        display: block;
+                                        margin-right: 0.3rem;
+                                        flex-shrink: 0;
+                                    }
+
+                                    span {
+                                        width: 100%;
+                                        display: block;
+                                        .boxNum();
+                                        .libr();
+                                    }
+                                }
+
+                                .userRank,
+                                &.userCompany {
+                                    .boxNum();
+                                }
+
+                                .userHoster::after {
+                                    content: "";
+                                    width: 2px;
+                                    height: 0.7rem;
+                                    display: block;
+                                    margin: 0 0.3rem;
+                                }
+
+                                .userHoster{
+                                    flex-shrink: 0;
+                                }
+                            }
+                        }
+                    }
+
+                    &::after {
+                        content: attr(data-txt);
+                        width: 7.6rem;
+                        height: 1.6rem;
+                        line-height: 1.6rem;
+                        padding: 0 3rem;
+                        position: absolute;
+                        font-size: var(--font-size-x24);
+                        transform: rotate(45deg) scale(0.8);
+                        text-align: center;
+                        transform-origin: center;
+                        top: 0;
+                        right: 0;
+                        margin: 0.6rem -5.3rem 0 0;
+                    }
+                }
+            }
+        }
+
+        .swiper-pagination {
+            margin-bottom: 1rem;
+        }
+
+        .userDivMainTag {
+            .positionBR(1.5rem, 3rem);
+            .box();
+            .boxVCenter();
+            text-align: right;
+            font-size: var(--font-size-x20);
+
+            i {
+                .size(1rem, 1rem);
+                // background:url("./images/usernum.png") no-repeat center;
+                .contain();
+                display: block;
+                margin-right: 0.5rem;
+            }
+
+            span.userDivMainTagNum {
+                // color:#00d2ff;
+            }
+        }
+    }
+}

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.PositionMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.user.entity.Position">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="tenant_id" property="tenantId" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="external_key" jdbcType="VARCHAR" property="externalKey"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="parentId" jdbcType="CHAR" property="parentId"/>
+        <result column="path" jdbcType="VARCHAR" property="path"/>
+        <result column="depth" jdbcType="INTEGER" property="depth"/>
+        <result column="description" jdbcType="VARCHAR" property="description"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+
+    </resultMap>
+
+    <select id="findDptson" resultMap="BaseResultMap">
+        SELECT * FROM tbl_position WHERE Path LIKE CONCAT('%',#{path},'%')
+    </select>
+
+
+
+    <!--根据职位名称查询职位是否存在-->
+    <select id="getPostsIsExistByDeptName" resultType="boolean">
+        SELECT count(PKID) FROM tbl_position WHERE 1=1 AND name = #{postName}
+    </select>
+
+    <select id="getByUserId" resultType="com.deskmedia.business.user.entity.Position">
+        SELECT
+            *
+        FROM
+            tbl_position
+        WHERE
+                PKID IN (
+                SELECT
+                    position_id
+                FROM
+                    tbl_user_position_rel
+                WHERE
+                    user_id = #{userId}
+            )
+    </select>
+    <select id="getPosiByUserId" resultType="com.deskmedia.business.user.entity.Position">
+        SELECT *
+        FROM tbl_position p
+                 LEFT JOIN tbl_user_position_rel up ON up.position_id = p.PKID
+        WHERE up.user_id = #{userId}
+        order by p.sort asc
+    </select>
+
+</mapper>

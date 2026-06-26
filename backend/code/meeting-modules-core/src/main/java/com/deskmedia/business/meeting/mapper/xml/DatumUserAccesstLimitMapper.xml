@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.MeetingDatumUserAccesstLimitMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.MeetingDatumUserAccessLimit">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="meeting_datum_id" jdbcType="CHAR" property="meetingDatumId"/>
+        <result column="user_id" jdbcType="CHAR" property="userId"/>
+        <result column="allowOperate" jdbcType="INTEGER" property="allowOperate"/>
+
+    </resultMap>
+
+
+    <select id="findDatumUserAccesstLimitByDatumId" resultType="java.lang.String">
+          SELECT user_id FROM tbl_meeting_datum_access_limit WHERE meeting_datum_id = #{datumId}
+    </select>
+
+
+    <select id="findDatumUserAccesstLimitMapByDatumIdList" resultType="com.deskmedia.business.meeting.entity.MeetingDatumUserAccessLimit">
+        select * from tbl_meeting_datum_access_limit where user_id = #{userId}
+        and meeting_datum_id in
+        <foreach collection="meetingDatumIdList" item="item" open="(" separator="," close=")" index="index">
+            #{item}
+        </foreach>
+    </select>
+
+</mapper>

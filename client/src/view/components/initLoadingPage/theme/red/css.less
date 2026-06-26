@@ -1,0 +1,43 @@
+.red {
+
+    &.hideLogo  {
+        .welcome {
+            background-image: url("./images/welcomeImg.png") !important;
+        }
+    }
+
+    #initLoadingPage {
+
+        .welcome {
+            background-image: url("./images/welcomeImg1.png");
+        }
+
+        .bottomTip {
+
+            .bottomTipLoading {
+                background: url("./images/loading.gif") no-repeat center;
+            }
+
+            .bottomTipTxt {
+                color: #333;
+            }
+
+            .bottomTipBtn {
+                color: #999;
+
+                &::before {
+                    opacity: 0.5;
+                    background: url("./images/btn.png") no-repeat center;
+                }
+            }
+        }
+    }
+
+    &.en {
+        #initLoadingPage {
+            .welcome {
+                background-image: url("./images/welcomeImgen.png");
+            }
+        }
+    }
+}

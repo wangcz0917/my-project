@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.vote.mapper.VoteExcludeMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.vote.entity.VoteExclude">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="vote_id" jdbcType="CHAR" property="voteId"/>
+        <result column="user_id" jdbcType="CHAR" property="userId"/>
+    </resultMap>
+    <select id="findVoteExcludeByVoteIds" resultType="com.deskmedia.business.vote.entity.VoteExclude">
+        select vte.* from tbl_vote_exclude vte where vte.vote_id in
+        <foreach item="item" index="index" collection="voteIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

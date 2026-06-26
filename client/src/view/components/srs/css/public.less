@@ -1,0 +1,89 @@
+#srsShare {
+    position: absolute;
+    .size(100%, 100%);
+    top: 0;
+    left: 0;
+    z-index: 19;
+    background: #000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    .srsShareInfo {
+        display: none;
+        align-items: center;
+        flex-direction: column;
+        .size(100%, 100%);
+        position: absolute;
+        top: 0;
+        left: 0;
+        color: #fff;
+        z-index: 20;
+        font-size: 2rem;
+        background: #2e2e37;
+
+        .srsShareInfoI {
+            .size(40%, 30%);
+            background: url(../images/srsinfo.gif) no-repeat center center;
+            margin-bottom: 1rem;
+            margin-top: 14%;
+        }
+    }
+
+    input {
+        position: absolute;
+        top: 0;
+        width: 40%;
+        font-size: 1rem;
+        display: none;
+    }
+
+    .srsShareClose {
+        width: 2.2rem;
+        height: 2.2rem;
+        position: absolute;
+        top: calc(var(--topBarHeight) / 2 - 2.2rem / 2);
+        right: 1rem;
+        z-index: 2;
+        border-radius: 50%;
+        .box();
+        .boxVCenter();
+        .boxCenter();
+        // background: fade(#00257A, 30%);
+
+        i {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: block;
+            background: url("../images/close.png") no-repeat center;
+            background-size: contain !important;
+        }
+    }
+
+
+    video {
+        display: none;
+        width: 100%;
+        max-height: 100%;
+
+        &::-webkit-media-controls-timeline {
+            display: none;
+        }
+
+        &::-webkit-media-controls-enclosure {
+            display: none;
+        }
+    }
+}
+
+.artblue {
+    .srsShareClose {
+        background: fade(#00257A, 40%);
+    }
+}
+
+.red {
+    .srsShareClose {
+        background: fade(#C90000, 40%);
+    }
+}

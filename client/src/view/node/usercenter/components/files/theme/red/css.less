@@ -1,0 +1,55 @@
+.red {
+    #userFiles {
+
+        .userFilesHeader {
+
+            .userFilesHeaderSearch {
+                border: 1px fade(#333, 20%) solid;
+
+                &::before {
+                    background: url("./images/search.png") no-repeat center center;
+                }
+
+                .userFilesHeaderSearchInput {
+                    color: #333;
+
+                    &::-webkit-input-placeholder {
+                        color: fade(#999, 70%)
+                    }
+                }
+            }
+        }
+
+        .userFilesTop {
+            // border-top: 1px fade(#fff, 10%) solid;
+            background: fade(#F3C9BD, 30%);
+            color: #666;
+        }
+
+        .userFilesMain {
+
+            .userFilesItem {
+                color: #333;
+
+                &::after {
+                    border-bottom: 1px #FDEDED solid;
+                }
+
+
+                .userFilesItemMain {
+                    color: #999;
+                }
+
+            }
+
+            .notData {
+                color: #333;
+
+                .notDataImg {
+                    background: url("./images/notDate.png") no-repeat center;
+                    background-size: 100% 100%;
+                }
+            }
+        }
+    }
+}

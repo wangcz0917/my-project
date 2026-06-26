@@ -1,0 +1,91 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#menuDiv {
+    .size(100%, 100%);
+
+    .menuDivMain {
+        width: 100%;
+        position: absolute;
+        top: 46%;
+        left: 0;
+        text-align: center;
+        transform: translateY(-50%);
+
+        .menuDivMainTime {
+            transform: translateY(1rem);
+            opacity: 0;
+            transition-duration: 0ms;
+            // text-shadow: 0 0 0.5rem fade(#000,30%);
+
+            .menuDivMainTimeH {
+                font-size: 7.2rem;
+                margin-bottom: 1rem;
+                letter-spacing: 0.15rem;
+            }
+
+            .menuDivMainTimeD {
+                font-size: var(--font-size-x36);
+                letter-spacing: 0.2rem;
+                font-weight: 300;
+            }
+        }
+
+        .menuDivMainBtn {
+            .size(70%, auto);
+            margin: 3rem auto 0;
+            .box();
+            .boxVCenter();
+
+            dl {
+                .size(100%, auto);
+                .boxNum();
+                transform: translateY(1rem);
+                opacity: 0;
+                transition-duration: 0ms;
+                transition-delay: 0ms;
+
+                dd {
+                    width: 5.5rem;
+                    height: 5.5rem;
+                    margin: 0.5rem auto 0.8rem;
+                    .contain();
+                }
+
+                dt {
+                    font-size: var(--font-size-x34);
+                    letter-spacing: 1px;
+                }
+            }
+        }
+    }
+
+    // 显示动画
+    &.active {
+        .menuDivMainTime {
+            transform: translateY(0rem);
+            opacity: 1;
+            transition-duration: @animteTime;
+        }
+
+        .menuDivMainBtn dl {
+            transform: translateY(0rem);
+            opacity: 1;
+            transition-duration: @animteTime;
+        }
+    }
+}

@@ -1,0 +1,64 @@
+.black {
+    #blankPage {
+
+        .filePageBtn {
+
+            // 批注用户
+            .filePageBtnRC {
+
+                &>ul {
+
+                    &>li {
+                        color: #fff;
+                        background: fade(#545e7c, 80%);
+                        box-shadow: 0 0 0.5rem fade(#000, 10%);
+
+                        &::before {
+                            background: url("./images/pen.png") no-repeat center;
+                            background-color: transparent;
+                        }
+
+                        span {
+                            color: #fff;
+                        }
+
+                        &:active,
+                        &.active {
+                            &::before {
+                                background: transparent;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .filePageBtnBR {
+
+                &>div {
+
+                    &.fPenBtn {
+                        i {
+                            background-image: url("./images/iconpen.png");
+                        }
+
+                        &.active i,
+                        &:active i {
+                            background-image: url("./images/iconpen1.png");
+                        }
+                    }
+
+                    &.fShareBtn {
+                        i {
+                            background-image: url("./images/iconshare.png");
+                        }
+
+                        &.active i,
+                        &:active i {
+                            background-image: url("./images/iconshare1.png");
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

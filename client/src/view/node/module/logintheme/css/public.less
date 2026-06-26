@@ -1,0 +1,150 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#loginTheme {
+    .size(100%, 100%);
+    .positionTL();
+    z-index: -1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity @animteTimeSmall;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    &>div.loginThemeMain {
+        .size(80%, auto);
+        .middle1();
+        // .bgcolorS(#3a3592, #262465);
+        // box-shadow    : 0 0.5em 1em fade(#000,30%);
+        border-radius: var(--box-radius);
+        letter-spacing: 2px;
+        overflow: hidden;
+
+
+        div.loginThemeMaintag {
+            width: auto;
+            height: var(--box-top-height);
+            line-height: var(--box-top-height);
+            padding-left: 0.8rem;
+            .box();
+            .boxVCenter();
+            background: var(--box-top-bgcolor);
+
+            i {
+                .size(1.2rem, 1.2rem);
+                // background: url("./images/tag.png") no-repeat center;
+                .contain();
+                display: block;
+                margin-right: 0.4rem;
+            }
+
+            span {
+                .boxNum();
+                font-size: 0.8rem;
+                display: block;
+            }
+
+            label {
+                .formBoxClose("../../../../../assets/");
+            }
+        }
+
+
+
+        div.loginThemeMainBtn {
+            padding: 0.8rem 0.8rem 0.6rem 0.8rem;
+            .box();
+            .boxCenter();
+
+            li {
+                .size(100%, auto);
+                .boxNum();
+                text-align: center;
+                font-size: 0.8rem;
+                margin: 1rem 0.8rem;
+                overflow: hidden;
+                position: relative;
+                // color        : #2a5082;
+
+                img {
+                    width: 100%;
+                }
+
+                span {
+                    .size(100%, 2rem);
+                    line-height: 2rem;
+                    display: block;
+                    font-weight: bold;
+                    position: absolute;
+                    bottom: 0;
+                    z-index: 1;
+                    // background: fade(#000,30%);
+                    // color: #fff;
+                }
+
+                &.nowTheme {
+
+                    // box-shadow: 0 0 1px 1px #4bb5e1, 0 0 10px 2px fade(#4bb4e1,50%);
+
+                    &::before {
+                        content: "当前主题";
+                        .size(5rem, 1.2rem);
+                        .positionTR(-1rem, -2rem);
+                        z-index: 1;
+                        line-height: 1.2rem;
+                        text-align: center;
+                        font-size: 0.65rem;
+                        // color: #fff;
+                        // background: #4bb5e1;
+                        letter-spacing: 2px;
+                        transform: rotate(45deg);
+                        transform-origin: left;
+                    }
+                }
+
+                &:active {
+                    // .bgcolorS(#00bffa, #015fea);
+                    // color    : #fff;
+                    transform: translateY(2px);
+                }
+            }
+        }
+
+        &>label {
+            width: 100%;
+            height: 2rem;
+            display: block;
+            font-size: 0.8rem;
+            color: #ccc;
+            text-align: center;
+
+            span {
+                font-weight: bold;
+            }
+        }
+    }
+
+    &>div.loginThemeBg {
+        .size(100%, 100%);
+        .positionTL();
+        // background: fade(#000,25%);
+        z-index: -1;
+    }
+}

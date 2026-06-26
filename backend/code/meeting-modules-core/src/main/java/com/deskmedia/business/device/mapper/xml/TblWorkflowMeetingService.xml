@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.device.mapper.CommandTypeMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.device.entity.CommandType">
+        <id column="id" property="pkid"/>
+        <result column="description" property="description"/>
+        <result column="mac" property="mac"/>
+        <result column="action_type" property="actionType"/>
+        <result column="command_id" property="commandId"/>
+        <result column="control_device_id" property="controlDeviceId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="boardroom_id" property="boardroomId"/>
+        <result column="image_url" property="imageUrl"/>
+        <result column="is_open" property="isOpen"/>
+    </resultMap>
+
+    <!-- 返回集合 -->
+    <resultMap id="getCommandTypeList" type="com.deskmedia.business.device.entity.CommandType">
+        <id column="id" property="pkid"/>
+        <result column="description" property="description"/>
+        <result column="mac" property="mac"/>
+        <result column="action_type" property="actionType"/>
+        <result column="command_id" property="commandId"/>
+        <result column="control_device_id" property="controlDeviceId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="is_long_connection" property="isLongConnection"></result>
+        <result column="is_hex" property="isHex"></result>
+        <result column="inputPort" property="port"></result>
+        <result column="execute_command" property="executeCommand"></result>
+        <result column="boardroom_id" property="boardroomId"></result>
+        <result column="image_url" property="imageUrl"></result>
+        <result column="device_type" property="deviceType"></result>
+        <result column="matrix_port" property="matrixPort"></result>
+        <result column="is_show" property="isShow"></result>
+        <association property="deviceProtocol" column="id" javaType="com.deskmedia.business.device.entity.DeviceProtocol">
+            <id column="id" property="pkid" />
+            <result column="device_protocol_name" property="description"/>
+            <result column="type" property="type" />
+            <result column="ip" property="ip" />
+            <result column="port" property="port" />
+            <result column="baud_rate" property="baudRate" />
+            <result column="com_type" property="serialPort" />
+            <result column="code" property="code" />
+        </association>
+        <collection property="commandTypeRels"  ofType="com.deskmedia.business.device.entity.CommandTypeRel">
+            <id column="parent_id" property="parentId" />
+            <id column="child_id" property="childId" />
+            <result column="parent_action_id" property="parentActionId" />
+            <result column="child_action_id" property="childActionId" />
+            <!--<result column="device_command_id_fk" property="deviceCommandId" />-->
+        </collection>
+        <collection property="deviceCommands"  ofType="com.deskmedia.business.device.entity.DeviceCommand">
+            <id column="device_command_id" property="pkid" />
+            <result column="device_id" property="deviceId" />
+            <result column="command_action_id" property="actionId" />
+            <result column="command" property="command" />
+            <result column="is_long_connection" property="isLongConnection"></result>
+        </collection>
+    </resultMap>
+
+    <!-- 加载设备组合数据 -->
+    <resultMap id="loadGroupDevice" type="com.deskmedia.dto.CommandTypeGroupDTO">
+        <id column="id" property="id"></id>
+        <result column="description" property="title"/>
+        <collection  property="childrenNodes" ofType="com.deskmedia.dto.CommandTypeGroupDTO">
+            <id column="child_id" property="id"/>
+            <id column="child_description" property="title"/>
+            <collection column="c_action_id" property="deviceActionIds" ofType="Long">
+                <result column="c_action_id" />
+            </collection>
+        </collection>
+        <collection column="action_id" property="deviceActionIds" ofType="Long">
+            <result column="action_id" />
+        </collection>
+    </resultMap>
+
+    <!-- 加载设备动作 -->
+    <resultMap id="loadDeviceAction" type="com.deskmedia.business.device.entity.CommandType">
+        <id column="id" property="pkid"></id>
+        <result column="description" property="description"></result>
+        <collection column="action_name" property="deviceActionAlias" ofType="String">
+                <result column="action_name"></result>
+        </collection>
+    </resultMap>
+
+
+    <!-- 返回集合 -->
+    <resultMap id="getGroupDevceOption" type="com.deskmedia.dto.GroupDeviceOptionDTO">
+        <id column="id" property="id"/>
+        <result column="description" property="title"/>
+        <result column="control_device_id" property="controlDeviceId"/>
+        <collection property="deviceCommandDTOList"  ofType="com.deskmedia.dto.DeviceCommandDTO">
+            <id column="device_command_id" property="id" />
+            <result column="action_id" property="actionId" />
+        </collection>
+    </resultMap>
+
+    <resultMap id="executeCommandResult" type="com.deskmedia.dto.ExecuteCommandDTO">
+        <id column="id" property="id"/>
+        <result column="description" property="description" />
+        <result column="mac" property="mac" />
+        <result column="control_device_id" property="controlDeviceId" />
+        <result column="device_command_id" property="deviceCommandId" />
+        <result column="ip" property="ip" />
+        <result column="code" property="code" />
+        <result column="port" property="port" />
+        <result column="execute_command" property="executeCommand"/>
+    </resultMap>
+
+    <select id="getCommandTypesPage" resultMap="getCommandTypeList">
+        select ct.pkid,ct.description,ct.mac,ct.command_id,ct.control_device_id,action_type,
+            dp.description device_protocol_name,dp.type,dp.ip,dp.port,dp.baud_rate,dp.serial_port,dp.code,
+            dc.command,dc.action_id command_action_id,dc.device_id,dc.pkid device_command_id,
+            ctr.parent_id,ctr.child_id,ctr.parent_action_id,ctr.child_action_id
+            from tbl_command_type ct
+            left join tbl_device_protocol dp on ct.control_device_id = dp.pkid
+            left join tbl_device_command dc on ct.pkid = dc.device_id
+            left join tbl_command_type_rel ctr on ct.pkid = ctr.parent_id
+            <where>
+                <if test="query.commandId != null ">
+                    ct.command_id = #{query.commandId}
+                </if>
+                <if test="query.description != null and query.description != ''">
+                    ct.description like CONCAT('%',#{query.description},'%')
+                </if>
+            </where>
+    </select>
+
+
+    <select id="getCommandTypesList" resultMap="getCommandTypeList">
+        select ct.pkid,ct.description,ct.mac,ct.command_id,ct.control_device_id,action_type,ct.boardroom_id,ct.image_url,ct.device_type,ct.matrix_port,ct.is_show,
+        dp.description device_protocol_name,dp.type,dp.ip,dp.port,dp.baud_rate,dp.serial_port,dp.code,
+        dc.command,dc.action_id command_action_id,dc.device_id,dc.pkid device_command_id,dc.is_long_connection,dc.is_hex,dc.is_long_connection,dc.execute_command,ct.port as inputPort,
+        ctr.parent_id,ctr.child_id,ctr.parent_action_id,ctr.child_action_id,ct.create_time,ct.update_time
+        from tbl_command_type ct
+        left join tbl_device_protocol dp on ct.control_device_id = dp.pkid
+        left join tbl_device_command dc on ct.pkid = dc.device_id
+        left join tbl_command_type_rel ctr on ct.pkid = ctr.parent_id
+        <where>
+            <if test="query.commandId != null ">
+                ct.command_id = #{query.commandId}
+            </if>
+            <if test="query.description != null and query.description != ''">
+                ct.description like CONCAT('%',#{query.description},'%')
+            </if>
+        </where>
+    </select>
+
+    <select id="getGroupDeviceList" resultMap="getGroupDevceOption">
+        SELECT
+        ct.pkid ,
+        ct.description ,
+        ct.control_device_id ,
+        dc.pkid device_command_id ,
+        dc.action_id
+
+        FROM
+        tbl_command_type ct ,
+        tbl_device_command dc
+        <where>
+            ct.pkid = dc.device_id
+            <!--<if test="isGroupDevice == true">
+                AND ct.control_device_id &lt; 0
+            </if>
+            <if test="isGroupDevice == false">
+                AND ct.control_device_id &gt; 0
+            </if>-->
+
+            <if test="commandId != null ">
+                AND ct.command_id = #{commandId}
+            </if>
+        </where>
+    </select>
+
+    <!-- 查询当前设备 -->
+    <select id="getDeviceExecuteCommand" resultMap="executeCommandResult">
+        SELECT ct.pkid,ct.description,ct.mac,ct.control_device_id,dc.pkid device_command_id,dc.command,dc.execute_command,dc.is_long_connection,dp.ip,dp.`code`,dp.`port`,dp.command_count,dp.millisecond
+        FROM tbl_command_type ct
+        inner join tbl_device_command dc on  ct.pkid = dc.device_id
+        left join tbl_device_protocol dp on ct.control_device_id = dp.pkid
+        <where>
+            <if test= "deviceId != null ">
+                and ct.pkid  = #{deviceId}
+            </if>
+            <if test="actionId != null ">
+                and  dc.action_id  = #{actionId}
+            </if>
+        </where>
+    </select>
+
+    <!-- 得到组合设备-->
+    <select id="getGroupDeviceExecuteCommand" resultMap="executeCommandResult">
+        SELECT ct.pkid,ct.description,ct.mac,ct.control_device_id,dc.pkid device_command_id,dc.command,dc.execute_command,dp.ip,dp.`code`,dp.`port`
+        FROM tbl_command_type_rel ctr
+        inner join tbl_command_type ct on  ctr.child_id = ct.pkid
+        inner join tbl_device_command dc on ctr.child_action_id = dc.pkid
+        left join tbl_device_protocol dp on ct.control_device_id = dp.pkid
+        <where>
+            <if test= "deviceId != null ">
+                and ctr.parent_id  = #{deviceId}
+            </if>
+            <if test="actionId != null ">
+                and  ctr.parent_action_id  = #{actionId}
+            </if>
+        </where>
+    </select>
+
+    <!-- 得到加载单个组合设备数据-->
+    <select id="getCommandTypeOne" resultMap="loadGroupDevice">
+        SELECT ct.pkid,ct.description,ctct.pkid child_id,ctct.description child_description,dc.action_id,ctr.child_action_id FROM tbl_command_type_rel ctr
+        LEFT JOIN tbl_command_type ct ON (ctr.parent_id = ct.pkid)
+        LEFT JOIN tbl_command_type ctct ON (ctr.child_id = ctct.pkid)
+        LEFT JOIN tbl_device_command dc ON (ctr.child_action_id = dc.pkid)
+        WHERE parent_id = #{id}
+    </select>
+    <!-- 根据父节点编号查询子集-->
+    <select id="getChildCommandTypeByPid" resultMap="BaseResultMap">
+        SELECT ct.* FROM tbl_command_type_rel ctr,tbl_command_type ct
+        WHERE ct.pkid = ctr.child_id
+        <if test="pid != null ">
+            AND ctr.parent_id = #{pid}
+        </if>
+        GROUP BY ct.pkid
+    </select>
+
+    <select id="getDeviceActionInfo" resultMap="loadDeviceAction">
+        SELECT ct.pkid,ct.description,cn.name as action_name
+        FROM tbl_command_type ct
+        LEFT JOIN tbl_command_name cn ON (ct.pkid = cn.command_id)
+        WHERE ct.command_id = 1
+        <if test="id != null">
+            AND ct.pkid = #{id}
+        </if>
+    </select>
+</mapper>

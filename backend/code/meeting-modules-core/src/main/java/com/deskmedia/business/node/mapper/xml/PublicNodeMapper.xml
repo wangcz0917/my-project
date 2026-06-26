@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.node.mapper.PublicNodeMapper">
+  <resultMap id="BaseResultMap" type="com.deskmedia.business.node.entity.PublicNode">
+    <!--
+      WARNING - @mbg.generated
+    -->
+    <result column="PKID" jdbcType="CHAR" property="pkid" />
+    <result column="img" jdbcType="VARCHAR" property="img" />
+    <result column="small_img" jdbcType="VARCHAR" property="smallImg" />
+    <result column="node_name" jdbcType="VARCHAR" property="nodeName" />
+    <result column="sort" jdbcType="INTEGER" property="sort" />
+    <result column="deleted" jdbcType="BOOLEAN" property="deleted" />
+  </resultMap>
+  <select id="queryNodeListByBoarmroomId" resultType="com.deskmedia.business.node.entity.PublicNode">
+    SELECT
+      tpn.*
+    FROM
+      tbl_public_node tpn
+        LEFT JOIN tbl_public_node_boardroom tpnb ON tpnb.public_node_id = tpn.PKID
+    WHERE
+      tpnb.boardroom_id = #{roomId}
+      AND tpn.deleted = 0
+  </select>
+  <select id="findListByParam" resultType="com.deskmedia.business.node.entity.PublicNode">
+    select * from tbl_public_node where 1=1
+    <if test="param.ids != null and param.ids.size() > 0">
+      and PKID in
+      <foreach item="item" index="index" collection="param.ids" open="(" separator="," close=")">
+      #{item}
+      </foreach>
+    </if>
+    order by sort desc
+  </select>
+</mapper>

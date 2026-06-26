@@ -1,0 +1,5 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.deskmedia.filter.CustomAnnotationProcessor,\
+com.deskmedia.filter.MyFilter,\
+com.deskmedia.filter.ResponseHandler,\
+com.deskmedia.filter.WzhDecodeConfig

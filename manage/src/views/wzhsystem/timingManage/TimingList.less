@@ -1,0 +1,117 @@
+.meetingTabs /deep/ .ivu-tabs-bar {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+//智能设备
+.imitateIpt {
+    border: 1px solid #dcdee2;
+    // padding: 16px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 4px;
+    min-height: 150px;
+    display: flex;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    .footer-txt-btn {
+      cursor: pointer;
+      position: absolute;
+      bottom: 10px;
+      font-size: 18px;
+      .add-public-content {
+        display: flex;
+        align-items: center;
+        span {
+          text-decoration: underline;
+          padding-left: 5px;
+          font-size: 14px;
+        }
+      }
+    }
+    .add-public {
+      right: 16px;
+      color: #039be4;
+    }
+    .clear-btn {
+      right: 110px;
+      color: #ed4014;
+    }
+  }
+
+  .tag {
+    position: relative;
+    color: #515a6e;
+    height: 30px;
+    line-height: 30px;
+    border-radius: 4px;
+    background: #eef2f5;
+    // width: 278px;
+    padding-left: 13px;
+    margin-bottom: 16px;
+    margin-left: 8px;
+    .tag-txt {
+      position: relative;
+      padding-right: 21px;
+    }
+    /*增加定时任务中选择门牌设备信息的中间布局样式*/
+    .tag-centre{
+      position: relative;
+      padding-right: 10px;
+      padding-left: 10px;
+    }
+    .tag-txt::after,.tag-centre::after {
+      content: "";
+      width: 1px;
+      height: 12px;
+      background: #c2c2c2;
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .tag-number {
+      margin-left: 14px;
+      margin-right: 16px;
+    }
+    .tag-close {
+      cursor: pointer;
+      padding-right: 10px;
+    }
+  }
+
+  //添加智能设备模态框
+  .public-modal /deep/ .ivu-modal-body {
+    padding: 0;
+  }
+  .public-modal {
+    .public-modal-head {
+      height: 55px;
+      padding: 10px 15px 0 17px;
+      border-bottom: 1px solid #e8eaec;
+    }
+    .public-modal-body {
+      padding: 16px;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      .public-modal-tag {
+        cursor: pointer;
+        height: 30px;
+        border: 1px solid #cacaca;
+        background: #ffffff;
+        margin-right: 11px;
+        .tag-number {
+          margin-right: 16px;
+        }
+      }
+      .public-modal-tag.active {
+        background: #039ce6;
+        color: #ffffff;
+        border-color: transparent;
+        .tag-txt::after {
+          background: #ffffff;
+        }
+      }
+    }
+  }

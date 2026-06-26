@@ -1,0 +1,22 @@
+.red {
+    .clockTip {
+        background: #FAE9E4;
+        border: 1px fade(#C73333, 10%) solid;
+        box-shadow: 0 0 10px fade(#000, 10%);
+
+        &::before,
+        &::after {
+            background: url("./images/tag.png") no-repeat center center;
+        }
+
+        .time {
+
+            span {
+
+                &:nth-child(2n+1) {
+                    border: 1px fade(#000, 10%) solid;
+                }
+            }
+        }
+    }
+}

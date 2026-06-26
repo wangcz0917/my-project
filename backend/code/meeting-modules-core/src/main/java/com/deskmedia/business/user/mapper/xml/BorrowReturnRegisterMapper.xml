@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.BorrowReturnRegisterMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.user.entity.BorrowReturnRegister">
+        <id property="pkid" column="PKID" jdbcType="CHAR"/>
+        <result property="nodeId" column="NodeID" jdbcType="CHAR"/>
+        <result property="userId" column="UserID" jdbcType="CHAR"/>
+        <result property="tempName" column="TempName" jdbcType="VARCHAR"/>
+        <result property="status" column="Status" jdbcType="INTEGER"/>
+        <result property="borrowTime" column="BorrowTime" jdbcType="TIMESTAMP"/>
+        <result property="returnTime" column="ReturnTime" jdbcType="TIMESTAMP"/>
+        <result property="ext1" column="Ext1" jdbcType="VARCHAR"/>
+        <result property="ext2" column="Ext2" jdbcType="VARCHAR"/>
+        <result property="ext3" column="Ext3" jdbcType="VARCHAR"/>
+        <association property="node" javaType="com.deskmedia.business.node.entity.Node">
+            <id column="n_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="n_Mac" jdbcType="VARCHAR" property="mac"/>
+            <result column="n_NodeNo" jdbcType="VARCHAR" property="nodeNo"/>
+            <result column="n_deviceNo" jdbcType="VARCHAR" property="deviceNo"/>
+            <result column="n_NodeName" jdbcType="VARCHAR" property="nodeName"/>
+            <result column="n_NodeStatus" jdbcType="INTEGER" property="nodeStatus"/>
+            <result column="n_NodeType" jdbcType="INTEGER" property="nodeType"/>
+            <result column="n_LicenseCode" jdbcType="VARCHAR" property="licenseCode"/>
+            <result column="n_Ext1" jdbcType="VARCHAR" property="ext1"/>
+            <result column="n_Ext2" jdbcType="VARCHAR" property="ext2"/>
+            <result column="n_Ext3" jdbcType="VARCHAR" property="ext3"/>
+            <result column="n_LastOperateTime" jdbcType="TIMESTAMP" property="lastOperateTime"/>
+            <result column="n_BrEquCardNo" jdbcType="VARCHAR" property="brEquCardNo"/>
+        </association>
+        <association property="user" javaType="com.deskmedia.business.user.entity.User">
+            <id column="u_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="u_UserName" jdbcType="VARCHAR" property="userName"/>
+            <result column="u_Nickname" jdbcType="VARCHAR" property="nickname"/>
+            <result column="u_UserType" jdbcType="INTEGER" property="userType"/>
+            <result column="u_UserSex" jdbcType="INTEGER" property="userSex"/>
+            <result column="u_UserRank" jdbcType="VARCHAR" property="userRank"/>
+            <result column="u_Company" jdbcType="VARCHAR" property="company"/>
+            <result column="u_Email" jdbcType="VARCHAR" property="email"/>
+            <result column="u_Phone" jdbcType="VARCHAR" property="phone"/>
+            <result column="u_AvatarPath" jdbcType="VARCHAR" property="avatarPath"/>
+            <result column="u_SmallAvatarPath" jdbcType="VARCHAR" property="smallAvatarPath"/>
+            <result column="u_UserStatus" jdbcType="INTEGER" property="userStatus"/>
+            <result column="u_ContactInfo" jdbcType="VARCHAR" property="contactInfo"/>
+            <result column="u_Sort" jdbcType="INTEGER" property="sort"/>
+            <result column="u_EncryptLevel" jdbcType="INTEGER" property="encryptLevel"/>
+            <result column="u_Ext1" jdbcType="VARCHAR" property="ext1"/>
+            <result column="u_Ext2" jdbcType="VARCHAR" property="ext2"/>
+            <result column="u_Ext3" jdbcType="VARCHAR" property="ext3"/>
+            <result column="u_BrUserCardNo" jdbcType="VARCHAR" property="brUserCardNo"/>
+        </association>
+    </resultMap>
+    <select id="findPage" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT b.*,n.PKID as n_PKID,n.Mac as n_Mac,n.node_no as n_NodeNo,n.device_no as n_deviceNo,n.node_status as n_NodeStatus,cnode.No as n_BrEquCardNo,
+        u.PKID as u_PKID,u.user_name as u_UserName,u.nickname as u_Nickname,u.user_type as u_UserType,u.user_sex as u_UserSex,u.user_rank as u_UserRank,
+        u.company as u_Company,u.user_status as u_UserStatus,u.encrypt_level as u_EncryptLevel,cuser.No as u_BrUserCardNo
+        FROM tbl_borrow_return_register b
+        <if test="sqlMax!=null and sqlMax!='' and sqlMax==1">
+            left join (SELECT max(PKID) as mpkid FROM tbl_borrow_return_register GROUP BY node_id,user_id) b2 on b.PKID = b2.mpkid
+        </if>
+        left join tbl_user u on u.PKID = b.user_id
+        left join tbl_borrow_return_card cuser on cuser.PKID = u.borrow_return_card_id
+        left join tbl_node n on n.PKID = b.node_id
+        left join tbl_borrow_return_card cnode on cnode.PKID = n.borrow_return_card_id
+        WHERE 1 = 1
+        <if test="sqlMax!=null and sqlMax!='' and sqlMax==1">
+            AND b2.mpkid is not null
+        </if>
+        <if test="userCardNo!=null and userCardNo!=''">
+            AND cuser.No = (#{userCardNo})
+        </if>
+        <if test="equCardNo!=null and equCardNo!=''">
+            AND cnode.No = (#{equCardNo})
+        </if>
+        <if test="registerStatus!=null">
+            AND b.status = (#{registerStatus})
+        </if>
+        <if test="startBorrowTime!=null and startBorrowTime!=''">
+            AND b.borrow_time <![CDATA[>=]]> (#{startBorrowTime})
+        </if>
+        <if test="endBorrowTime!=null and endBorrowTime!=''">
+            AND b.borrow_time <![CDATA[<=]]> (#{endBorrowTime})
+        </if>
+        <if test="nodeIds !=null and nodeIds.size()>0">
+            and b.node_id in
+            <foreach item="nodeId" index="index" collection="nodeIds" open="(" separator="," close=")">
+                #{nodeId}
+            </foreach>
+        </if>
+        <if test="userId != null">
+            and u.pkid = #{userId}
+        </if>
+        <if test="userName != null and userName != ''">
+            and u.user_name like CONCAT('%',#{userName},'%')
+        </if>
+        <if test="nodeNo != null and nodeNo != ''">
+            and n.node_no like CONCAT('%',#{nodeNo},'%')
+        </if>
+        <if test="sort == null">
+            ORDER BY b.PKID
+        </if>
+        <if test="sort != null and sort != ''">
+            order by b.${sort}
+        </if>
+        <if test="rule != 'asc'">
+            DESC
+        </if>
+        <if test="rule == 'asc'">
+            ASC
+        </if>
+    </select>
+    <select id="findPageDouble" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT b.*,n.PKID as n_PKID,n.Mac as n_Mac,n.node_no as n_NodeNo,n.device_no as n_deviceNo,n.node_status as n_NodeStatus,cnode.No as n_BrEquCardNo,
+        u.PKID as u_PKID,u.user_name as u_UserName,u.Nickname as u_Nickname,u.user_type as u_UserType,u.user_sex as u_UserSex,u.user_rank as u_UserRank,
+        u.Company as u_Company,u.user_status as u_UserStatus,u.encrypt_level as u_EncryptLevel,cuser.No as u_BrUserCardNo
+        FROM (
+        SELECT PKID,node_id,user_id,Status,borrow_time,return_time,update_time,ext1,ext2,ext3 FROM tbl_borrow_return_register
+        union all
+        SELECT PKID,node_id,user_id,1 as Status,borrow_time,null as ReturnTime,borrow_time as update_time,ext1,ext2,ext3  FROM tbl_borrow_return_register where status = 2
+        ) as b
+        left join tbl_user u on u.PKID = b.user_id
+        left join tbl_borrow_return_card cuser on cuser.PKID = u.borrow_return_card_id
+        left join tbl_node n on n.PKID = b.node_id
+        left join tbl_borrow_return_card cnode on cnode.PKID = n.borrow_return_card_id
+        WHERE 1 = 1
+        <if test="userCardNo!=null and userCardNo!=''">
+            AND cuser.No = (#{userCardNo})
+        </if>
+        <if test="equCardNo!=null and equCardNo!=''">
+            AND cnode.No = (#{equCardNo})
+        </if>
+        <if test="registerStatus!=null">
+            AND b.Status = (#{registerStatus})
+        </if>
+        <if test="startFillTime!=null and startFillTime!=''">
+            AND b.update_time <![CDATA[>=]]> (#{startFillTime})
+        </if>
+        <if test="endFillTime!=null and endFillTime!=''">
+            AND b.update_time <![CDATA[<=]]> (#{endFillTime})
+        </if>
+        ORDER BY b.update_time DESC
+    </select>
+    <select id="selectRecordByParams" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT b.*,n.PKID as n_PKID,n.Mac as n_Mac,n.node_no as n_NodeNo,n.device_no as n_deviceNo,n.node_status as n_NodeStatus,
+        u.PKID as u_PKID,u.user_name as u_UserName,u.nickname as u_Nickname,u.user_type as u_UserType,u.user_sex as u_UserSex,u.user_rank as u_UserRank,
+        u.Company as u_Company,u.user_status as u_UserStatus,u.encrypt_level as u_EncryptLevel
+        FROM tbl_borrow_return_register b
+        left join tbl_user u on u.PKID = b.user_id
+        left join tbl_node n on n.PKID = b.node_id
+        WHERE 1 = 1
+        <if test="status!=null and status!=''">
+            AND b.status = (#{status})
+        </if>
+        <if test="nodeID!=null and nodeID!=''">
+            AND b.node_id = (#{nodeID})
+        </if>
+        <if test="userID!=null and userID!=''">
+            AND b.user_id = (#{userID})
+        </if>
+        <if test="mac!=null and mac!=''">
+            AND n.mac = (#{mac})
+        </if>
+        <if test="status!=null">
+            AND b.status = (#{status})
+        </if>
+        ORDER BY b.PKID DESC
+    </select>
+    <!--批量归还终端设备-->
+    <update id="updateReturnNodeByNodeIDs">
+        UPDATE tbl_borrow_return_register set Status=2,return_time=now(),update_time=now()  WHERE node_id in
+        <foreach item="nodeID" index="index" collection="nodeIDs" open="(" separator="," close=")">
+            #{nodeID}
+        </foreach>
+        and Status=1
+    </update>
+    <select id="selectLastRecordByNodeID" resultMap="BaseResultMap" parameterType="java.lang.Integer">
+        SELECT b.*,n.PKID as n_PKID,n.Mac as n_Mac,n.node_no as n_NodeNo,n.device_no as n_deviceNo,n.node_status as n_NodeStatus,
+        u.PKID as u_PKID,u.user_name as u_UserName,u.nickname as u_Nickname,u.user_type as u_UserType,u.user_sex as u_UserSex,u.user_rank as u_UserRank,
+        u.Company as u_Company,u.user_status as u_UserStatus,u.encrypt_level as u_EncryptLevel
+        FROM tbl_borrow_return_register b
+        left join tbl_user u on u.PKID = b.user_id
+        left join tbl_node n on n.PKID = b.node_id
+        WHERE b.node_id = #{nodeID}
+         order by pkid desc
+         limit 1
+    </select>
+    <select id="countBorrowReturnRegisterByStatusAndUserID" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM tbl_borrow_return_register where user_id = #{userID} and Status = #{status}
+    </select>
+    <select id="selectRecordsByTempNameOrNodes" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT *
+        FROM tbl_borrow_return_register
+        WHERE 1=1
+        <if test="tempName !=null and isLike!=null and isLike == true">
+            and temp_name like CONCAT('%',#{tempName},'%')
+        </if>
+        <if test="tempName !=null and isLike!=null and isLike == false">
+            and temp_name = #{tempName}
+        </if>
+        <if test="nodeIds !=null and nodeIds.size()>0">
+            and node_id in
+            <foreach item="nodeId" index="index" collection="nodeIds" open="(" separator="," close=")">
+                #{nodeId}
+            </foreach>
+        </if>
+         and Status = #{status}
+         order by pkid desc
+    </select>
+    <delete id="deleteBorrowList">
+        delete from tbl_borrow_return_register where node_id in
+        <foreach collection="nodeIds" item="nodeId" open="(" separator="," close=")">
+            #{nodeId}
+        </foreach>
+    </delete>
+</mapper>

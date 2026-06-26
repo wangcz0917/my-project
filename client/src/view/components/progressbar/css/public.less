@@ -1,0 +1,266 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+.progressBar {
+    z-index: -1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity @animteTimeSmall;
+
+    &.active {
+        z-index: 11;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    &.style1 {
+        width: 100%;
+        height: 0;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+
+        &>div {
+            width: 100%;
+            height: 0;
+
+            &>label {
+                width: 4rem;
+                position: absolute;
+                top: -2rem;
+                left: 0%;
+                transform: translateX(calc(-2rem - 4px));
+                font-size: var(--font-size-x20);
+                text-align: center;
+
+                &::before {
+                    content: "";
+                    .size(0, 0);
+                    .positionTL(1rem, 50%);
+                    margin-left: -8px;
+                    border-width: 8px;
+                    border-style: solid;
+                    border-color: transparent;
+                    border-top-color: #1990ff;
+                }
+            }
+
+            &>span {
+                width: 0%;
+                height: 0;
+                height: 0.3rem;
+                position: absolute;
+                top: -0.3rem;
+                left: 0;
+                display: block;
+            }
+        }
+    }
+
+    &.style2 {
+        .size(100%, 14%);
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        // border-radius: var(--box-radius);
+        // background   : fade(#000,10%);
+
+        &>div {
+            .size(90%, 0.6rem);
+            position: relative;
+            top: 50%;
+            left: 5%;
+            margin-top: -0.3rem;
+            border-radius: var(--box-big-radius);
+            // background   : #181522;
+            // border       : 0.3rem #181522 solid;
+
+            &>label {
+                width: 4rem;
+                position: absolute;
+                top: -2rem;
+                left: 0%;
+                transform: translateX(calc(-2rem - 4px));
+                font-size: var(--font-size-x20);
+                text-align: center;
+
+                &::before {
+                    content: "";
+                    .size(0, 0);
+                    .positionTL(1rem, 50%);
+                    margin-left: -8px;
+                    border-width: 8px;
+                    border-style: solid;
+                    border-color: transparent;
+                    // border-top-color: #1990ff;
+                }
+            }
+
+            &>span {
+                width: 0%;
+                height: 0.6rem;
+                // border       : 0.3rem #1990ff solid;
+                position: absolute;
+                top: 0;
+                left: 0;
+                // background   : #1990ff;
+                display: block;
+                border-radius: var(--box-big-radius);
+            }
+        }
+
+        &>span {
+            width: 100%;
+            text-align: center;
+            // color         : #fff;
+            font-size: var(--font-size-x20);
+            display: block;
+            position: relative;
+            top: 65%;
+        }
+    }
+}
+
+
+.minProgress {
+    position: absolute;
+    bottom: calc(var(--taskbarHeight) + 0.5rem);
+    right: 0.5rem;
+    z-index: 3;
+    display: none;
+
+    @size: 3.2rem;
+    @lineSize: 0.32rem;
+
+    .minProgressBox {
+        box-sizing: border-box;
+
+        .minProgressBoxCircle {
+            width: @size;
+            height: @size;
+            position: relative;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+
+            .minProgressBoxCircleOut {
+                width: @size;
+                height: @size;
+                // background-color: #2A86F0;
+                border-radius: 50%;
+                position: absolute;
+                z-index: 4;
+            }
+
+            .minProgressBoxCircleIn {
+                width: calc(@size - @lineSize * 2);
+                height: calc(@size - @lineSize * 2);
+                // background-color: #ffffff;
+                border-radius: 50%;
+                position: absolute;
+                top: @lineSize;
+                left: @lineSize;
+                z-index: 4;
+            }
+
+            .minProgressBoxCircleTxt {
+                width: calc(@size - @lineSize * 2);
+                height: calc(@size - @lineSize * 2);
+                line-height: calc((@size - 1rem - @lineSize * 2) / 2);
+                // background-color: #fff;
+                position: absolute;
+                border-radius: 50%;
+                top: @lineSize;
+                left: @lineSize;
+                z-index: 10;
+                font-size: var(--font-size-x14);
+                text-align: center;
+                box-sizing: border-box;
+                // color: #2A86F0;
+                font-weight: bold;
+                padding: 0.5rem 0;
+
+                &.single {
+                    font-size: var(--font-size-x18);
+                    line-height: calc((@size - 1rem - @lineSize * 2));
+                }
+            }
+
+            .minProgressBoxCircleHideR {
+                width: @size;
+                height: calc(@size * 2);
+                position: absolute;
+                z-index: 5;
+                overflow: hidden;
+                top: calc(-@size / 2);
+                left: calc(-@size / 2);
+
+                .rotateL {
+                    width: @size;
+                    height: @size;
+                    margin-top: calc(@size / 2);
+                    margin-left: calc(@size / 2);
+                    transform: rotate(0deg);
+
+                    .blockerL {
+                        width: @size;
+                        height: calc(@size * 2);
+                        position: relative;
+                        z-index: 5;
+                        top: calc(-@size / 2);
+                        left: calc(-@size / 2);
+                        // background-color: fade(#fff, 85%);
+
+                        .minProgressBoxCircleHideL {
+                            width: @size;
+                            height: calc(@size * 2);
+                            margin-left: @size;
+                            transform: rotate(180deg);
+                            overflow: hidden;
+
+                            .rotateR {
+                                width: @size;
+                                height: @size;
+                                position: relative;
+                                z-index: 5;
+                                left: calc(@size / 2);
+                                top: calc(@size / 2);
+                                transform: rotate(0deg);
+
+                                .blockerR {
+                                    width: @size;
+                                    height: calc(@size * 2);
+                                    position: relative;
+                                    z-index: 5;
+                                    top: calc(-@size / 2);
+                                    left: calc(@size / 2);
+                                    // background-color: fade(#fff, 85%);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+
+    .less50 .minProgressBoxCircleHideR {
+        overflow: visible !important;
+    }
+}

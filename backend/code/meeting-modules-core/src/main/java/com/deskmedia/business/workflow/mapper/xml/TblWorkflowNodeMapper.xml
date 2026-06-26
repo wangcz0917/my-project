@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.workflow.mapper.TblWorkflowNodeMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.workflow.entity.TblWorkflowNode">
+        <id column="PKID" property="pkid" />
+        <result column="workflow_id" property="workflowId" />
+        <result column="workflow_node_name" property="workflowNodeName" />
+        <result column="workflow_node_sequence" property="workflowNodeSequence" />
+        <result column="workflow_node_action" property="workflowNodeAction" />
+        <result column="workflow_node_type" property="workflowNodeType" />
+        <result column="workflow_node_user" property="workflowNodeUser" />
+        <result column="workflow_node_status" property="workflowNodeStatus" />
+        <result column="create_time" property="createTime" />
+        <result column="creator" property="creator" />
+        <result column="update_time" property="updateTime" />
+        <result column="updater" property="updater" />
+        <result column="deleted" property="deleted" />
+        <result column="ext1" property="ext1" />
+        <result column="ext2" property="ext2" />
+        <result column="ext3" property="ext3" />
+        <association property="tblWorkflowApproval" javaType="com.deskmedia.business.workflow.entity.TblWorkflowApproval">
+            <id column="PKID" property="pkid" />
+            <result column="workflow_id" property="workflowId" />
+            <result column="workflow_node_id" property="workflowNodeId" />
+            <result column="workflow_approval_status" property="workflowApprovalStatus" />
+            <result column="workflow_approval_opinion" property="workflowApprovalOpinion" />
+            <result column="approval_user" property="approvalUser" />
+            <result column="create_time" property="createTime" />
+            <result column="creator" property="creator" />
+            <result column="update_time" property="updateTime" />
+            <result column="updater" property="updater" />
+            <result column="deleted" property="deleted" />
+        </association>
+    </resultMap>
+
+    <!-- 插入一条流程节点记录 -->
+    <insert id="insertWorkflowNode" parameterType="com.deskmedia.business.workflow.entity.TblWorkflowNode">
+        INSERT INTO tbl_workflow_node
+        (PKID, workflow_id, workflow_node_name, workflow_node_sequence, workflow_node_action,
+         workflow_node_user, workflow_node_status, create_time, creator, update_time,
+         updater, deleted, ext1, ext2, ext3)
+        VALUES
+            (#{PKID}, #{workflowId}, #{workflowNodeName}, #{workflowNodeSequence}, #{workflowNodeAction},
+             #{workflowNodeUser}, #{workflowNodeStatus}, #{createTime}, #{creator}, #{updateTime},
+             #{updater}, #{deleted}, #{ext1}, #{ext2}, #{ext3})
+    </insert>
+
+    <!-- 根据主键查询流程节点记录 -->
+    <select id="selectWorkflowNodeById" resultType="com.deskmedia.business.workflow.entity.TblWorkflowNode">
+        SELECT * FROM tbl_workflow_node WHERE PKID = #{PKID}
+    </select>
+
+    <!-- 更新流程节点记录 -->
+    <update id="updateWorkflowNode" parameterType="com.deskmedia.business.workflow.entity.TblWorkflowNode">
+        UPDATE tbl_workflow_node
+        SET workflow_id = #{workflowId}, workflow_node_name = #{workflowNodeName},
+            workflow_node_sequence = #{workflowNodeSequence}, workflow_node_action = #{workflowNodeAction},
+            workflow_node_user = #{workflowNodeUser}, workflow_node_status = #{workflowNodeStatus},
+            create_time = #{createTime}, creator = #{creator}, update_time = #{updateTime},
+            updater = #{updater}, deleted = #{deleted}, ext1 = #{ext1}, ext2 = #{ext2}, ext3 = #{ext3}
+        WHERE PKID = #{PKID}
+    </update>
+
+    <!-- 根据主键删除流程节点记录 -->
+    <delete id="deleteWorkflowNodeById">
+        DELETE FROM tbl_workflow_node WHERE PKID = #{PKID}
+    </delete>
+
+
+    <update id="batchUpdateWorkflowNode" parameterType="java.util.List">
+        <foreach collection="list" item="item" separator=";">
+            UPDATE tbl_workflow_node
+            <set>
+                <if test="item.workflowId != null">workflow_id = #{item.workflowId},</if>
+                <if test="item.workflowNodeName != null">workflow_node_name = #{item.workflowNodeName},</if>
+                <if test="item.workflowNodeSequence != null">workflow_node_sequence = #{item.workflowNodeSequence},</if>
+                <if test="item.workflowNodeAction != null">workflow_node_action = #{item.workflowNodeAction},</if>
+                <if test="item.workflowNodeUser != null">workflow_node_user = #{item.workflowNodeUser},</if>
+                <if test="item.workflowNodeStatus != null">workflow_node_status = #{item.workflowNodeStatus},</if>
+                <if test="item.createTime != null">create_time = #{item.createTime},</if>
+                <if test="item.creator != null">creator = #{item.creator},</if>
+                <if test="item.updateTime != null">update_time = #{item.updateTime},</if>
+                <if test="item.updater != null">updater = #{item.updater},</if>
+                <if test="item.deleted != null">deleted = #{item.deleted},</if>
+                <if test="item.ext1 != null">ext1 = #{item.ext1},</if>
+                <if test="item.ext2 != null">ext2 = #{item.ext2},</if>
+                <if test="item.ext3 != null">ext3 = #{item.ext3},</if>
+            </set>
+            WHERE PKID = #{item.pkid}
+        </foreach>
+    </update>
+
+    <select id="selectWorkflowNodeByWorkflowId" resultType="com.deskmedia.business.workflow.entity.TblWorkflowNode">
+        SELECT * FROM tbl_workflow_node WHERE workflow_id = #{workflowId}  ORDER BY workflow_node_sequence ASC
+    </select>
+
+    <select id="selectWorkflowNodeAndApprovalByWorkflowId" resultMap="BaseResultMap">
+        SELECT twn.*,twa.* FROM tbl_workflow_node twn
+            LEFT JOIN tbl_workflow_approval twa ON twn.PKID = twa.workflow_node_id
+            WHERE twn.workflow_id = #{workflowId}  ORDER BY twn.workflow_node_sequence ASC
+    </select>
+
+
+
+</mapper>

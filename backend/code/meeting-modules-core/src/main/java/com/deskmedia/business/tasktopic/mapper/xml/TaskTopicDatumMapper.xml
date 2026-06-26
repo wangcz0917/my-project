@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.tasktopic.mapper.TaskTopicDatumMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.tasktopic.entity.TaskTopicDatum">
+        <id property="pkid" column="PKID" jdbcType="CHAR"/>
+        <result property="fileName" column="file_name" jdbcType="VARCHAR"/>
+        <result property="taskTopicId" column="task_topic_id" jdbcType="CHAR"/>
+        <result property="status" column="status" jdbcType="INTEGER"/>
+        <result property="fileInitPath" column="file_init_path" jdbcType="VARCHAR"/>
+        <result property="fileRealPath" column="file_real_path" jdbcType="VARCHAR"/>
+        <result property="fileFormat" column="file_format" jdbcType="INTEGER"/>
+        <result property="fileSize" column="file_size" jdbcType="DOUBLE"/>
+        <result property="fileExt" column="file_ext" jdbcType="VARCHAR"/>
+        <result property="fileMemo" column="file_memo" jdbcType="VARCHAR"/>
+        <result property="fileUsage" column="file_usage" jdbcType="INTEGER"/>
+        <result property="fillUserId" column="fill_user_id" jdbcType="CHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="creator" column="creator" jdbcType="CHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="updater" column="updater" jdbcType="CHAR"/>
+        <result property="ext1" column="ext1" jdbcType="VARCHAR"/>
+        <result property="ext2" column="ext2" jdbcType="VARCHAR"/>
+        <result property="ext3" column="ext3" jdbcType="VARCHAR"/>
+        <result property="hasPassword" column="has_password" jdbcType="BOOLEAN" />
+    </resultMap>
+
+
+    <delete id="delTaskTopicDatumByTaskTopicIds">
+        DELETE FROM tbl_task_topic_datum
+        <where>
+            <if test="taskTopicIds != null and taskTopicIds.size()>0">
+                task_topic_id IN
+                <foreach item="item" index="index" collection="taskTopicIds" open="(" separator="," close=")">
+                    <if test="(index % 999) == 998">
+                        NULL ) OR task_topic_id IN (
+                    </if>
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </delete>
+    <select id="gettaskTopicDatumsByTaskTopicId" resultType="com.deskmedia.business.tasktopic.entity.TaskTopicDatum">
+        SELECT
+            *
+        FROM
+            tbl_task_topic_datum
+        WHERE
+            task_topic_id = #{taskTopicId}
+    </select>
+
+
+    <!--根据会议资料名称获取当前议题下的资料信息-->
+    <select id="findMeetingDatumByFileNameAndTopicId" resultType="com.deskmedia.business.tasktopic.entity.TaskTopicDatum">
+        select td.*
+        from tbl_task_topic_datum td
+        <where>
+            <if test="taskTopicId !=null">
+                and td.task_topic_id = #{taskTopicId}
+            </if>
+            <if test="fileNameExt !=null">
+                and td.file_ext = #{fileNameExt}
+            </if>
+            <if test="fileName !=null">
+                and (td.file_name = #{fileName} or td.file_name like CONCAT('%', #{fileNameSimilar}, '%'))
+            </if>
+        </where>
+    </select>
+    <select id="gettaskTopicDatumsByTaskTopicIds" resultType="com.deskmedia.business.tasktopic.entity.TaskTopicDatum">
+        SELECT
+        *
+        FROM
+        tbl_task_topic_datum
+        <where>
+            <if test="taskTopicIds != null and taskTopicIds.size()>0">
+                task_topic_id IN
+                <foreach item="item" index="index" collection="taskTopicIds" open="(" separator="," close=")">
+                    <if test="(index % 999) == 998">
+                        NULL ) OR task_topic_id IN (
+                    </if>
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </select>
+    <select id="findTaskTopicDatumListByCreator" resultType="com.deskmedia.business.tasktopic.entity.TaskTopicDatum">
+        SELECT
+            *
+        FROM
+            tbl_task_topic_datum
+        WHERE
+            (creator = #{userId} OR fill_user_id = #{userId})
+    </select>
+</mapper>

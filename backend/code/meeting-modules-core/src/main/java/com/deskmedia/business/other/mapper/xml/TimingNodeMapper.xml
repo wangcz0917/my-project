@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.other.mapper.TimingNodeMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.other.entity.TimingNode">
+        <!--
+          WARNING - @mbg.generated
+        -->
+        <result column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="task_id" jdbcType="CHAR" property="taskId"/>
+        <result column="node_id" jdbcType="CHAR" property="nodeId"/>
+    </resultMap>
+    <select id="selectNodeListByTaskId" resultType="com.deskmedia.business.node.entity.Node">
+        select rn.* from tbl_timing_node tn left join tbl_node rn on tn.node_id=rn.PKID where tn.task_id=#{taskId}
+    </select>
+
+    <select id="findTimingNodeInfoByNodeId" resultMap="BaseResultMap">
+        select * from tbl_timing_node where node_id = #{nodeId}
+    </select>
+
+    <delete id="deleteTimingNodeInfoByNodeId">
+        delete from tbl_timing_node where node_id = #{nodeId}
+    </delete>
+    <delete id="deleteTimingNodeInfoByNodeIds">
+        delete from tbl_timing_node where node_id in
+        <foreach collection="nodeIds" item="nodeId" open="(" separator="," close=")">
+            #{nodeId}
+        </foreach>
+    </delete>
+
+    <!--根据定时任务id查询会议室终端集合-->
+    <select id="selectRoomNodeRelByTaskId" resultType="com.deskmedia.business.room.entity.RoomNodeRel">
+        SELECT t1.*
+        FROM tbl_room_node_rel t1
+                 LEFT JOIN tbl_timing_node t2 ON (t2.node_id = t1.PKID)
+        WHERE t2.task_id = #{taskId}
+    </select>
+    <select id="findTimingNodeInfoByNodeIds" resultType="com.deskmedia.business.other.entity.TimingNode">
+        select * from tbl_timing_node where node_id in
+        <foreach collection="nodeIds" item="nodeId" open="(" separator="," close=")">
+            #{nodeId}
+        </foreach>
+    </select>
+
+</mapper>

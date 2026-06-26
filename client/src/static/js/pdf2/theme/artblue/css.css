@@ -1,0 +1,287 @@
+body {
+    background: url("./images/bg.jpg") no-repeat center bottom;
+    background-size: cover;
+}
+
+/* 页码 */
+.thumbnailView {
+    /* width: 10% !important; */
+    height: 100% !important;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -o-box;
+    display: box;
+    -moz-box-orient: vertical;
+    -webkit-box-orient: vertical;
+    box-orient: vertical;
+    position: absolute;
+    top: 0rem;
+    left: 0rem;
+    z-index: 6;
+    transform: translateX(-100%);
+    transition: transform 0ms;
+    background-color: #fff;
+}
+
+.thumbnailView>label {
+    width: auto !important;
+    height: 2rem !important;
+    line-height: 2rem;
+    padding: 0 1.8rem;
+    display: block;
+    position: relative;
+    background: #fff;
+    border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.thumbnailView>label::before,
+.thumbnailView>label::after {
+    content: "";
+    width: 0.8rem !important;
+    height: 0.8rem !important;
+    position: absolute;
+    top: 50%;
+    background-size: contain !important;
+    margin-top: -0.4rem;
+}
+
+.thumbnailView>label::before {
+    left: 0.5rem;
+    background: url("./images/pagetag.png") no-repeat center;
+}
+
+.thumbnailView>label::after {
+    right: 0.5rem;
+    background: url("./images/check.png") no-repeat center;
+    background-size: 80% !important;
+}
+
+.thumbnailView>label span {
+    display: block;
+    font-size: 0.6rem;
+    /* font-weight: 100; */
+    color: #333;
+}
+
+.thumbnailView>label.active::after {
+    background-image: url("./images/checked.png");
+}
+
+.thumbnailView>div.filePageBtnLCMain {
+    -webkit-box-flex: 1;
+    -moz-box-flex: 1;
+    -ms-flex: 1;
+    -o-box-flex: 1;
+    box-flex: 1;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -o-box;
+    display: box;
+    -moz-box-orient: vertical;
+    -webkit-box-orient: vertical;
+    box-orient: vertical;
+    margin: 1rem;
+}
+
+.thumbnailView>div.filePageBtnLCMain>label.pageBtn {
+    width: 3rem !important;
+    height: 4rem !important;
+    display: block;
+    position: absolute;
+    top: 5rem;
+    right: -3rem;
+    background: url("./images/pagecard.png") no-repeat center left;
+    background-size: contain !important;
+}
+
+.thumbnailView>div.filePageBtnLCMain>label.pageBtn::before {
+    content: "";
+    width: 0 !important;
+    height: 0 !important;
+    border: 0.3rem solid;
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    border-color: transparent;
+    border-left-color: #2A86F0;
+    margin: -0.3rem 0 0 0.15rem;
+}
+
+.thumbnailView>div.filePageBtnLCMain>.pageUl {
+    width: 100% !important;
+    height: 100% !important;
+    -webkit-box-flex: 1;
+    -moz-box-flex: 1;
+    -ms-flex: 1;
+    -o-box-flex: 1;
+    box-flex: 1;
+    overflow: hidden;
+    overflow-y: auto;
+    padding: 1px;
+    box-sizing: border-box;
+}
+
+.thumbnailView>div.filePageBtnLCMain>.pageUl span.null {
+    margin: 1rem;
+    display: block;
+    line-height: 3rem;
+    color: #ccc;
+    text-align: center;
+    font-size: 0.8rem;
+    opacity: 0.5;
+}
+
+.thumbnailView.active {
+    box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.2);
+    transform: translateX(0px);
+    transition: transform 200ms;
+}
+
+.thumbnailView.active label.pageBtn::before {
+    border-color: transparent !important;
+    border-right-color: #1099ff !important;
+    margin: -0.3rem 0 0 -0.15rem !important;
+}
+
+.thumbnailView .null {
+    background: url("./images/null.png") no-repeat center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 5rem;
+}
+
+.thumbnailView .null span {
+    font-size: 0.7rem;
+    color: #999;
+    line-height: 11rem;
+    width: 5em;
+    display: block;
+}
+
+
+/* 右下角按钮 */
+.footerRightBtn {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 5;
+}
+
+.footerRightBtn .toolIconTag {
+    display: block;
+}
+
+.footerRightBtn .tools {
+    width: 4rem;
+    height: 2rem;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -o-box;
+    display: box;
+    -webkit-box-align: center;
+    -webkit-box-pack: center;
+    border-radius: 0.2rem;
+    padding: 0 0.3rem 0 0.7rem;
+    margin-top: 0.5rem;
+
+    color: #fff;
+    background-color: rgba(22, 72, 107, 0.6);
+    box-shadow: 0px 0.1rem 0.3rem 0px rgba(0, 0, 0, 0.15);
+    /* background-color: #015fa5;
+    background-image: -moz-linear-gradient(top, #036bb8, #015fa5);
+    background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#036bb8), to(#015fa5));
+    background-image: -webkit-linear-gradient(top, #036bb8, #015fa5);
+    background-image: -o-linear-gradient(top, #036bb8, #015fa5);
+    background-image: linear-gradient(to bottom, #036bb8, #015fa5);
+    background-repeat: repeat-x;
+    box-shadow: 0px 0.15em 0.3em 0px rgba(0, 0, 0, 0.3); */
+}
+
+.footerRightBtn .tools.active,
+.footerRightBtn .tools:active {
+    background-color: rgba(42, 134, 240, 0.8);
+    /* background-color: #006fcd;
+    background-image: -moz-linear-gradient(top, #0092ff, #006fcd);
+    background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#0092ff), to(#006fcd));
+    background-image: -webkit-linear-gradient(top, #0092ff, #006fcd);
+    background-image: -o-linear-gradient(top, #0092ff, #006fcd);
+    background-image: linear-gradient(to bottom, #0092ff, #006fcd);
+    background-repeat: repeat-x;
+    background-color: transparent; */
+}
+
+.footerRightBtn .tools .toolIcon {
+    display: block;
+}
+
+.footerRightBtn .tools .toolIcon .toolIconTag {
+    width: 1rem !important;
+    height: 1rem !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 90% !important;
+}
+
+.footerRightBtn .tools .toolTxt {
+    font-size: 0.925rem;
+    /* font-weight: 100; */
+    width: 3rem;
+    display: block;
+    transform: scale(0.8) translateX(-0.1rem);
+    text-align: center;
+}
+
+.pageleft {
+    background-image: url("./images/iconturn.png");
+}
+
+/* .tools.active .pageleft,
+.tools:active .pageleft {
+    background-image: url("./images/iconturn1.png");
+} */
+
+.pageright {
+    background-image: url("./images/iconturn.png");
+    transform: rotate(180deg);
+}
+
+/* .tools.active .pageright,
+.tools:active .pageright {
+    background-image: url("./images/iconturn1.png");
+    transform: rotate(180deg);
+} */
+
+.change {
+    background-image: url("./images/iconshare.png");
+}
+
+.tools.active .change {
+    background-image: url("./images/iconshare.png");
+}
+
+.book {
+    background-image: url("./images/iconbook.png");
+}
+
+/* .tools.active .book,
+.tools:active .book {
+    background-image: url("./images/iconbook1.png");
+} */
+
+.file {
+    background-image: url("./images/iconfile.png");
+}
+.h5Silde {
+    background-image: url("./images/iconh5.png");
+}
+
+/* .tools.active .file,
+.tools:active .file {
+    background-image: url("./images/iconfile1.png");
+} */

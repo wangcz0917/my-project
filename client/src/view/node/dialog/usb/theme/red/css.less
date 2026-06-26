@@ -1,0 +1,87 @@
+.red {
+    #usbDiv {
+        background: #fff;
+
+        .usbDivMain {
+
+            .usbDivMainTop {
+                color: #333;
+                background: fade(#FCE1E1, 30%);
+                // border: 1px #fecccc solid;
+
+                span {
+                    color: #333;
+
+                    &::before {
+                        background: url("./images/right.png") no-repeat center;
+                    }
+
+                    &:first-child {
+
+                        &::before {
+                            background: url("./images/tag.png") no-repeat center;
+                        }
+                    }
+                }
+            }
+
+            .usbDivMainTxt {
+                color: #999;
+            }
+
+            .usbDivMainBox {
+
+                li {
+                    color: #333;
+
+                    &.active,
+                    &.active:hover {
+                        &:before {
+                            // border: 1px fade(#3e5092, 12%) solid;
+                            background: fade(#FCE1E1, 30%);
+                        }
+                    }
+
+                    &:hover {
+                        &:before {
+                            // border: 1px fade(#3e5092, 12%) solid;
+                            background: fade(#FCE1E1, 15%);
+                        }
+                    }
+                }
+            }
+
+            .usbDivMainBtn {
+
+                span {
+
+                    &.usbDivMainBtnRefesh {
+
+                        i {
+                            background: url("./images/refash.png") no-repeat center;
+                        }
+                    }
+
+                    &.usbDivMainBtnUp {
+
+                        i {
+                            background: url("./images/up.png") no-repeat center;
+                        }
+                    }
+                }
+            }
+        }
+
+        .usbDivBottom {
+            color: #666;
+            border-top: 1px #F1DBDB solid;
+
+            span {
+
+                &.userDivBottomTag::before {
+                    background: url("./images/fold.png") no-repeat center;
+                }
+            }
+        }
+    }
+}

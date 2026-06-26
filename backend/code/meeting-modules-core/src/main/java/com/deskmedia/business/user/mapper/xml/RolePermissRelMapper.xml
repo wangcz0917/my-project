@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.RolePermissRelMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.user.entity.RolePermissRel">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="RoleID" jdbcType="INTEGER" property="roleId"/>
+        <result column="PermissID" jdbcType="INTEGER" property="permissId"/>
+
+    </resultMap>
+
+    <select id="findRoleIsHavePermiss" resultMap="BaseResultMap">
+        SELECT
+        t1.*
+        FROM
+        tbl_role_permiss_rel t1
+        LEFT JOIN tbl_permission t2 ON t1.permiss_id = t2.PKID
+        WHERE t1.role_id = #{roleId} AND t2.`identity` = #{mark}
+    </select>
+
+    <select id="findUserIsHavePermiss" resultMap="BaseResultMap">
+        SELECT
+        t1.*
+        FROM
+        tbl_role_permiss_rel t1
+        LEFT JOIN tbl_permission t2 ON t1.permiss_id = t2.PKID
+        LEFT JOIN tbl_role_user t3 ON t1.role_id = t3.role_id
+        WHERE t3.user_id = #{userId} AND t2.`identity` = #{mark}
+        limit 1
+    </select>
+
+    <select id="findRolePermissRel" resultMap="BaseResultMap">
+        SELECT * FROM tbl_role_permiss_rel t1 WHERE t1.role_id = #{roleId} and t1.permiss_id = #{permissId}
+    </select>
+
+    <select id="findPermissionByRoleId" resultType="com.deskmedia.business.user.entity.Permission">
+
+        SELECT pms.* from tbl_role_permiss_rel rpms inner join tbl_permission pms on pms.PKID = rpms.permiss_id where rpms.role_id = #{roleId}
+
+    </select>
+
+    <delete id="deleteRolePermissRel">
+        DELETE FROM tbl_role_permiss_rel WHERE role_id = #{roleId} and permiss_id = #{permissId}
+    </delete>
+
+    <!--根据角色id集合查询权限id集合数据-->
+    <select id="findRolePermissRelListByRoleIds" resultType="com.deskmedia.business.user.entity.RolePermissRel">
+        SELECT * FROM tbl_role_permiss_rel WHERE role_id in
+        <foreach collection="roleIds" item="roleId" open="(" separator="," close=")" index="index">
+            <if test="(index % 999) == 998">
+                NULL ) OR role_id IN (
+            </if>
+            #{roleId}
+        </foreach>
+    </select>
+    <select id="findHavePermisRoles" resultType="com.deskmedia.business.user.entity.RolePermissRel">
+        SELECT
+            t1.*
+        FROM
+            tbl_role_permiss_rel t1
+                LEFT JOIN tbl_permission t2 ON t1.permiss_id = t2.PKID
+        WHERE t2.`identity` = #{mark}
+    </select>
+
+</mapper>

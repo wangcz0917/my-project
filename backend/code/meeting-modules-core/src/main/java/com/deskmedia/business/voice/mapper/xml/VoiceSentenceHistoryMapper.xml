@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.voice.mapper.VoiceSentenceHistoryMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.voice.entity.VoiceSentenceHistory">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="sentence_id" jdbcType="CHAR" property="sentenceId"/>
+        <result column="before_text" jdbcType="VARCHAR" property="beforeText"/>
+        <result column="user_id" jdbcType="CHAR" property="userId"/>
+        <result column="create_time" property="createTime"/>
+
+    </resultMap>
+    <resultMap id="findVoiceHistoryListMap" type="com.deskmedia.business.voice.entity.VoiceSentenceHistory" extends="BaseResultMap">
+
+        <association property="user" javaType="com.deskmedia.business.user.entity.User">
+            <id column="us_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="us_Nickname" jdbcType="VARCHAR" property="nickname"/>
+        </association>
+
+    </resultMap>
+    <select id="findVoiceHistoryBySentenceIds" resultMap="findVoiceHistoryListMap">
+        SELECT
+            vsth.*,
+            us.PKID as us_PKID,
+            us.nickname as us_Nickname
+        FROM
+            tbl_voice_sentence_history vsth
+            INNER JOIN tbl_user us on us.PKID = vsth.user_id
+        WHERE
+            vsth.sentence_id in
+        <foreach collection="ids" open="(" close=")" item="id" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
+
+</mapper>

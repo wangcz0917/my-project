@@ -1,0 +1,112 @@
+.artblue {
+    #reservationMeetingBox {
+
+        .reservationList {
+            input {
+                border: 0.06rem solid fade(#fff, 40%);
+                background-color: fade(#000, 10%);
+                color: #fff;
+
+                &::-webkit-input-placeholder {
+                    color: fade(#fff, 40%);
+                }
+            }
+        }
+
+        .reservationTitle {
+            span:nth-child(1) {
+                color: #fff;
+            }
+
+            span:nth-child(2) {
+                color: #fff;
+            }
+
+        }
+
+        .weekList {
+            border: 0.06rem solid fade(#fff, 40%);
+            color: #FFFFFF;
+            background: fade(#000, 10%);
+        }
+
+        .weekListActive {
+            color: #00EEFF;
+            background: linear-gradient(180deg, fade(#00bdc4, 11%) 0%, fade(#017579, 13%) 100%);
+            box-shadow: inset 0rem 0rem 1.09rem 0rem fade(#00eeff, 20%);
+            border: 0.06rem solid #00FFDD;
+        }
+
+        .rBtnBox {
+            background-color: fade(#000, 20%);
+
+            .btnClose,
+            .btnSend {
+                color: #fff;
+            }
+
+            .btnSend {
+                color: #00EEFF;
+            }
+        }
+
+        .roomTimeList {
+            background: fade(#000, 10%);
+            color: fade(#fff, 80%)
+        }
+
+        .expiration {
+            color: fade(#fff, 30%);
+        }
+
+        .selectedLi {
+            color: #00EEFF;
+            background: linear-gradient(180deg, fade(#00bdc4, 11%) 0%, fade(#017579, 13%) 100%);
+            box-shadow: inset 0rem 0rem 1.09rem 0rem fade(#00eeff, 20%);
+            border: 0.06rem solid #00FFDD;
+            box-shadow: inset 0rem 0rem 1.09rem 0rem fade(#00eeff, 20%);
+        }
+
+        .occupied {
+            color: #00EEFF;
+            background: fade(#00eeff, 10%);
+
+            span {
+                text-shadow: 0px 0px 0px fade(#000, 20%);
+            }
+        }
+
+        #rTimeBtnleft,
+        #rTimeBtnRight {
+            border: 0.06rem solid fade(#fff, 40%);
+            background: fade(#000, 10%);
+        }
+
+        .reservationNmaeIcon {
+            background-image: url(./images/reservationNmaeIcon.png);
+        }
+
+        .reservationDateIcon {
+            background-image: url(./images/reservationDateIcon.png);
+        }
+
+        .reservationTimeIcon {
+            background-image: url(./images/reservationTimeIcon.png);
+        }
+
+        #rTimeBtnleft,
+        #rTimeBtnRight {
+            &::after {
+                background-image: url(./images/arrow.png);
+            }
+        }
+
+        .btnClose {
+            background-image: url(./images/btnCloseBg.png);
+        }
+
+        .btnSend {
+            background-image: url(./images/reservationBg.png);
+        }
+    }
+}

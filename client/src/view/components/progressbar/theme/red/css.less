@@ -1,0 +1,88 @@
+.red {
+    .progressBar {
+        &.style1 {
+
+            &>div {
+
+                &>label {
+                    color: #333;
+
+                    &::before {
+                        border-top-color: #C73333;
+                    }
+                }
+
+                &>span {
+                    .bgcolorH(#C73333, #C73333);
+                }
+            }
+        }
+
+        &.style2 {
+            // box-shadow: 0 0 1em fade(#000, 20%);
+            background: #B00000;
+
+            &>div {
+                background: fade(#000, 10%);
+
+                &>label {
+                    color: #fff;
+
+                    &::before {
+                        border-top-color: #fff;
+                    }
+                }
+
+                &>span {
+                    .bgcolorH(#FFD200, #FFD200);
+                }
+            }
+
+            &>span {
+                color: #fff;
+            }
+        }
+    }
+
+    .minProgress {
+
+        .minProgressBox {
+
+            .minProgressBoxCircle {
+
+                .minProgressBoxCircleOut {
+                    background-color: #C73333;
+                }
+
+                .minProgressBoxCircleIn {
+                    background-color: #fff;
+                }
+
+                .minProgressBoxCircleTxt {
+                    background-color: #fff;
+                    color: #C73333;
+                }
+
+                .minProgressBoxCircleHideR {
+
+                    .rotateL {
+
+                        .blockerL {
+                            background-color: fade(#fff, 85%);
+
+                            .minProgressBoxCircleHideL {
+
+                                .rotateR {
+
+                                    .blockerR {
+                                        background-color: fade(#fff, 85%);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

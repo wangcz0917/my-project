@@ -1,0 +1,253 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#userTask {
+    width: 100%;
+    .box();
+    .boxV();
+
+    .userTaskHeader {
+        .box();
+        .boxVCenter();
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 1rem;
+        position: relative;
+
+        .userTaskHeaderSearch {
+            width: 18rem;
+            height: 1.8rem;
+            line-height: 1.8rem;
+            // border: 1px fade(#dedede,50%) solid;
+            .box();
+            .boxVCenter();
+
+            &::before {
+                content: "";
+                width: 1rem;
+                height: 1rem;
+                display: block;
+                .contain();
+                // background: red;
+                margin: 0 0.5rem;
+            }
+
+            .userTaskHeaderSearchInput {
+                width: 100%;
+                display: block;
+                // color: #fff;
+                opacity: 1;
+                border: none;
+                font-size: var(--font-size-x20);
+                background: none;
+                box-shadow: none;
+                margin-right: 0.5rem;
+
+                &::-webkit-input-placeholder {
+                    // color: #fff;
+                }
+            }
+        }
+
+        .userTaskHeaderCheckBox {
+            .box();
+            .boxVCenter();
+            margin-left: 2rem;
+
+            &>span {
+                // color: fade(#fff,60%);
+                font-size: var(--font-size-x20);
+            }
+
+            .userTaskHeaderBox{
+                display: flex;
+                align-items: center;
+                margin-left: 2rem;
+
+                .taskHeaderCheckBox{
+                    .size(1rem, 1rem);
+                    display: inline-block;
+                    margin-right: 0.5rem;
+                    background-size: 100% 100%;
+                }
+            }
+
+            label {
+                .box();
+                .boxVCenter();
+                // color: #fff;
+                font-size: var(--font-size-x20);
+                margin-left: 1.5rem;
+
+                input {
+                    width: 1rem;
+                    height: 1rem;
+                    font-size: 1rem;
+                    cursor: pointer;
+                    position: relative;
+                    display: block;
+                    margin-right: 0.5rem;
+
+                    &::before {
+                        content: " ";
+                        width: 1rem;
+                        height: 1rem;
+                        position: absolute;
+                        top: 0;
+                        border-radius: var(--box-radius);
+                        // background-color: #0962AB;
+                        // box-shadow: 0 0 0 1px fade(#dedede,50%);
+                    }
+
+                    &:checked::before {
+                        content: "✓";
+                        // color: #fff;
+                        font-size: var(--font-size-x20);
+                        text-align: center;
+                        // background-color: #2DD2FC;
+                    }
+                }
+            }
+        }
+    }
+
+    .userTaskTop {
+        .box();
+        .boxCenter();
+        height: 2.2rem;
+        line-height: 2.2rem;
+
+        &>div {
+            width: 7rem;
+            font-size: var(--font-size-x18);
+            text-align: left;
+
+            &:first-child {
+                padding-left: 3.4rem;
+                .boxNum();
+            }
+        }
+    }
+
+    .userTaskMain {
+        height: 100%;
+        .boxNum();
+        overflow: hidden;
+        overflow-y: auto;
+
+        .userTaskItem {
+            width: 100%;
+            min-height: 3rem;
+            box-sizing: border-box;
+            .box();
+            .boxVCenter();
+            font-size: var(--font-size-x22);
+            position: relative;
+
+            &::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 3.4rem;
+                right: 0;
+                // border-bottom: 1px red solid;
+                display: block;
+            }
+
+            &>div {
+                width: 7rem;
+                text-align: left;
+
+                &.userTaskItemImg {
+                    width: 3.4rem;
+
+                    span {
+                        height: 1.4rem;
+                        display: block;
+                        background-position: center !important;
+                        background-repeat: no-repeat !important;
+                        background-size: contain !important;
+                    }
+                }
+
+                &.userTaskItemMain {
+                    .boxNum();
+                    line-height: 1.5;
+                    padding: 0.5rem 1rem 0.5rem 0;
+
+                    div {
+                        .box();
+                        .boxVCenter();
+
+                        &:first-child {
+                            width: 100%;
+                            .boxNum();
+                            margin-bottom: 0.2rem;
+                            font-size: var(--font-size-x22);
+                            text-align: left;
+                            display: block;
+                            .libr();
+                            line-height: 1rem;
+                        }
+                    }
+                }
+
+                &:last-child {
+
+                    &>span {
+                        .box();
+                        .boxVCenter();
+
+                        &>span {
+                            width: 3rem;
+                            height: 0.3rem;
+                            display: block;
+                            border-radius: var(--box-radius);
+                            overflow: hidden;
+                            margin-right: 0.5rem;
+
+                            i {
+                                height: 0.3rem;
+                                display: block;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .notData {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 9rem;
+            color: #ccc;
+
+            .notDataImg {
+                width: 5rem;
+                height: 5rem;
+                margin-bottom: 1rem;
+            }
+
+            .notDataText{
+                font-size: var(--font-size-x20);;
+            }
+        }
+    }
+
+}

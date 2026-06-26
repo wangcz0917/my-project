@@ -1,0 +1,162 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#agenda {
+    .size(100%, 100%);
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1rem);
+    transition-duration: 0ms;
+    .box();
+    .boxV();
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0rem);
+        transition-duration: @animteTime;
+    }
+
+    .agendaDiv {
+        padding: 1.2rem 0;
+        .boxNum();
+        .box();
+        .boxV();
+        overflow: hidden;
+
+        .agendaDivTop {
+            .size(100%, auto);
+            // background: fade(#000,20%);
+
+            &::after {
+                content: "";
+                width: 100%;
+                height: 1px;
+                display: block;
+                margin-top: 1rem;
+                background-size: 8px 1px;
+                background-repeat: repeat-x;
+            }
+
+            .agendaDivTopTitle {
+                display: block;
+                font-size: var(--font-size-x40);
+                min-height: 2.4rem;
+                // text-shadow: 0 0.05em 0.1em fade(#000,20%);
+                .librmore(2);
+                line-height: 1.3 !important;
+            }
+
+            .agendaDivTopTxt {
+                width: 100%;
+                font-size: var(--font-size-x20);
+                font-weight: 300;
+                // color      : #8a88a8;
+                .box();
+                .boxVCenter();
+                .boxCenter();
+                margin: 0.2rem 0 1rem;
+
+                &>span {
+                    margin: 0 0.5rem;
+                    position: relative;
+                    .box();
+                    .boxVCenter();
+
+                    &::before {
+                        content: "";
+                        .size(0.85rem, 0.85rem);
+                        display: block;
+                        margin-right: 0.3rem;
+                        .contain();
+                    }
+
+                    &.agendaDivTopTxtHoster {
+                        span {
+                            max-width: 16em;
+                            .libr();
+                            display: block;
+                        }
+                    }
+                }
+
+                .agendaDivTopTxtTime {
+                    line-height: 0;
+                }
+
+            }
+        }
+
+        .agendaDivMain {
+            padding: 0 1.2rem;
+            height: 100%;
+            .boxNum();
+            overflow: hidden;
+            overflow-y: auto;
+
+            .itemLi {
+                width: auto;
+                position: relative;
+                margin-top: 0.8rem;
+                // background: #2f2e40;
+                // box-shadow: 0px 0.1em 0.2em 0px fade(#000,40%);
+                // padding: 0.5rem 1rem;
+                padding-bottom: 0.8rem;
+                font-size: 0.95rem;
+                letter-spacing: 1px;
+
+                &::before {
+                    content: "";
+                    .size(100%, 100%);
+                    .positionTL();
+                    // border: 1px #41415e solid;
+                }
+
+                &>div {
+                    line-height: 2rem;
+                    .box();
+                    font-weight: 300;
+                    // color: #8a88a8;
+                    font-size: var(--font-size-x24);
+                    letter-spacing: 2px;
+
+                    &.itemLiTitle {
+                        font-size: var(--font-size-x28);
+                        font-weight: 300;
+                        letter-spacing: 0;
+                    }
+
+                    &:first-child {
+                        // color: white;
+                    }
+
+                    label {
+                        display: block;
+                    }
+
+                    span {
+                        width: 100%;
+                        display: block;
+                        text-align: left;
+                        .boxNum();
+                    }
+                }
+            }
+        }
+    }
+}

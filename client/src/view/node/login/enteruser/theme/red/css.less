@@ -1,0 +1,137 @@
+.red {
+    #enterUser {
+
+        .enterUserTitle {
+
+            &::before {
+                .bgcolorH3(fade(#df5858, 0%), fade(#df5858, 24%), fade(#df5858, 0%));
+            }
+
+
+            span {
+                // text-shadow: 0 0.05em 0.1em fade(#000,20%);
+                color: #333;
+            }
+        }
+
+        .enterUserMain {
+
+            .enterUserMainBtn {
+
+                .swiper-slide {
+
+                    &>div {
+                        border-radius: 0;
+                        background: #fff;
+                        // box-shadow: 0px 0.1em 0.2em 0px fade(#000,40%);
+                        border: 1px #F1DBDB solid;
+                        box-shadow: 0 0 8px fade(#C73333, 15%);
+                        
+                        &.status1::after {
+                            color: #fff;
+                            background-color: #ff9000;
+                        }
+
+                        &.status2::after {
+                            color: #fff;
+                            background-color: #19d300;
+                        }
+
+                        &:active {
+                            color: #fff;
+                            background: #C73333;
+                            // box-shadow: 0 0 0.5rem fade(#d6d6d6, 20%);
+
+                            &::before {
+                                border: 1px #C73333 solid;
+                            }
+
+                            .userImg {
+                                box-shadow: 0 0 0 1px #E73E3F;
+                                border: 0px #E73E3F solid;
+                            }
+
+                            .lName {
+                                color: #fff;
+                            }
+
+                            .lGroup {
+                                color: #fff;
+                            }
+                        }
+
+                        &>div {
+
+                            &.userImg {
+                                box-shadow: 0 0 0 1px #fc7878;
+
+                                span{
+                                    border: 0.04rem solid #FFFFFF;
+                                    background-color: #FFF7F7;
+                                    color: #C73333;
+                                }
+                            }
+
+                            &.lName {
+                                color: #333;
+                            }
+
+                            &.lGroup {
+                                color: #666;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .enterUserMainTag {
+
+                i {
+                    background: url("./images/usernum.png") no-repeat center;
+                }
+
+                span {
+                    color: #333;
+                }
+
+                span.enterUserMainTagNum {
+                    color: #C73333;
+                }
+            }
+        }
+
+        @media screen and (max-height: 800px) {
+
+            .enterUserMain {
+
+                .enterUserMainBtn {
+
+                    .swiper-slide {
+
+                        &>div {
+
+                            &:active {
+
+                                &::before {
+                                    border: 1px #C73333 solid;
+                                }
+
+                                .userImg {
+                                    box-shadow: 0 0 8px #E73E3F;
+                                    border: 1px #E73E3F solid;
+                                }
+                            }
+
+                            &>div {
+
+                                &.userImg {
+                                    border: 1px #C73333 solid;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

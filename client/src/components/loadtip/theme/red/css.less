@@ -1,0 +1,27 @@
+.red {
+    #loadTip {
+
+        &::before {
+            background: fade(#000, 25%);
+        }
+
+        .loadTipDiv {
+            background: #FFFFFF;
+            box-shadow: 0 0.12rem 0.3rem fade(#000, 30%);
+
+            .loadTipClose {
+                background: url("./images/close.png") no-repeat center;
+            }
+
+            .loadTipDivTag {
+                // border-top: 3px solid #fff;
+                // border-right: 3px solid transparent;
+                background-image: url("./images/loadTipDivTagBg.gif");
+            }
+
+            .loadTipDivT {
+                color: #333;
+            }
+        }
+    }
+}

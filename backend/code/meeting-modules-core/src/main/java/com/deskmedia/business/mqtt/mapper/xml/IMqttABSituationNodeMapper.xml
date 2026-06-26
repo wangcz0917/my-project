@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.mqtt.mapper.IMqttABSituationNodeMapper">
+    <resultMap id="baseMap" type="com.deskmedia.business.mqtt.entity.IMqttABSituationNode">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="situation_id" jdbcType="CHAR" property="situationId"/>
+        <result column="node_id" jdbcType="CHAR" property="nodeId"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="brr_TempName" jdbcType="INTEGER" property="tempName"/>
+    </resultMap>
+    <select id="findIMqttABSituationNodeParams" resultMap="baseMap">
+        SELECT sn.*,
+        node.PKID as node_PKID,
+        node.node_no as node_NodeNo,
+        node.device_no as node_deviceNo,
+        node.Mac as node_Mac,
+        node.node_type as node_NodeType,
+        node.node_status as node_NodeStatus,
+        brr.temp_name as brr_TempName
+        FROM tbl_mqtt_absituation_node sn
+        LEFT JOIN tbl_node node ON(node.PKID = sn.node_id)
+        left join tbl_borrow_return_register brr on node.pkid = brr.node_id and brr.Status = 1
+        where 1=1
+        <if test="situationId != null">
+            AND sn.situation_id = #{situationId} AND node.PKID is not null
+        </if>
+        <if test="nodeId != null">
+            AND sn.node_id = #{nodeId}
+        </if>
+        <if test="mac != null">
+            AND node.Mac like concat('%',#{mac},'%')
+        </if>
+    </select>
+    <select id="findRelBySituationsAndNodes" resultType="com.deskmedia.business.mqtt.entity.IMqttABSituationNode">
+        SELECT * FROM tbl_mqtt_absituation_node
+        WHERE 1=1
+        <if test="situationIds != null and situationIds.size() > 0">
+            and situation_id IN
+            <foreach item="item" index="index" collection="situationIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="nodeIds != null and nodeIds.size() > 0">
+            and node_id IN
+            <foreach item="item" index="index" collection="nodeIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+    <delete id="deleteSituNodeList">
+        delete from tbl_mqtt_absituation_node where node_id in
+        <foreach collection="nodeIds" item="nodeId" open="(" separator="," close=")">
+            #{nodeId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,76 @@
+.red {
+    #guideDiv {
+
+        #guideDivMain {
+
+            // 用户名区域
+            .guideDivMainTxt {
+                // text-shadow: 0 0.2rem 0.5rem fade(#000, 15%);
+
+                &Title {
+                    color: #B00000;
+                }
+
+                // 用户名
+                &Username {
+                    color: #333;
+
+                    .bgcolorH3(fade(#fff, 0%), fade(#fff, 5%), fade(#fff, 0%));
+
+                    ul {
+
+                        label {
+
+                            &.txtCompany:before {
+                                background: url("./images/company.png") no-repeat center;
+                            }
+
+                            &.txtRank:before {
+                                background: url("./images/rank.png") no-repeat center;
+                            }
+                        }
+                    }
+
+                    &::before,
+                    &::after {
+                        .bgcolorH3(fade(#C73333, 0%), fade(#C73333, 70%), fade(#C73333, 0%));
+                    }
+                }
+            }
+        }
+
+        #guideDivInto {
+
+            .guideDivIntoSlide {
+
+                i {
+
+                    &.cancel {
+                        background: url("./images/intoexittag.png") no-repeat center;
+                    }
+
+                    &.dianji {
+                        background: url("./images/intohandtag.png") no-repeat center;
+
+                        &::before {
+                            background-color: fade(#fff, 15%);
+                            border: 8px fade(#fff, 15%) solid;
+                        }
+                    }
+
+                    &.entering {
+                        background: url("./images/intogotag.png") no-repeat center;
+                    }
+                }
+            }
+
+            &.active {
+                background: #B00000;
+
+                .guideDivIntoSlide {
+                    background: url("./images/intobg.png") no-repeat center;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,192 @@
+.red {
+    #userMeeting {
+        color: #333;
+
+        .userMeetingDate {
+            border-right: 1px #FDEDED solid;
+
+            #userMeetingDateMain.sc-calendar {
+
+                // 月份选择
+                .sc-header {
+
+                    .headerTop {
+                        .sc-mleft {
+                            background: url("./images/jiantou.png") no-repeat center;
+                        }
+
+                        &>div:nth-child(2) {
+
+                            div:first-child {
+                                color: var(--btn-default-bgcolor);
+                            }
+
+                            div:nth-child(2) {
+                                color: #333;
+                            }
+                        }
+
+                        .sc-mright {
+                            background: url("./images/jiantou.png") no-repeat center;
+                        }
+                    }
+                }
+
+                .sc-body {
+
+                    // 头
+                    .sc-week {
+                        color: var(--btn-default-bgcolor);
+                        background-color: fade(#F3C9BD, 30%);
+                    }
+
+                    // 实际日期
+                    .sc-days {
+
+                        .sc-item {
+                            color: #333;
+
+                            .lunar-day {
+                                background: #FFD200;
+                            }
+
+                            &.sc-today {
+                                color: transparent !important;
+
+                                &::after {
+                                    color: var(--btn-default-bgcolor) !important;
+                                }
+                            }
+
+                            // 选中
+                            &.sc-active-day,
+                            &.sc-selected {
+                                color: #fff !important;
+
+                                &::before {
+                                    background-color: var(--btn-default-bgcolor);
+                                }
+
+                                &.sc-mark .lunar-day {
+                                    background: #fff !important;
+                                }
+
+                                &.sc-today {
+                                    color: transparent !important;
+
+                                    &::after {
+                                        color: #fff !important;
+                                    }
+                                }
+                            }
+
+                            // 其他月
+                            &.sc-othermenth {
+                                color: fade(#999, 50%) !important;
+                            }
+                        }
+                    }
+                }
+
+                .sc-footer {
+
+
+                    &>span {
+                        color: var(--btn-default-bgcolor);
+                        border: 1px var(--btn-default-bgcolor) solid;
+
+                        i {
+                            background: url("./images/today.png");
+                        }
+
+                        &:active {
+                            background: fade(#000, 5%);
+                        }
+                    }
+
+                    &>label {
+
+                        i {
+                            background: url("./images/info.png");
+                        }
+
+                        color: #999;
+                    }
+                }
+            }
+        }
+
+        .userMeetingList {
+            .userMeetingListDate {
+                color: var(--btn-default-bgcolor);
+
+                &::before {
+                    background: url("./images/datetag.png") no-repeat center;
+                }
+            }
+
+            .userMeetingListList {
+
+                .meetingItem {
+
+                    &::before {
+                        background-color: var(--btn-default-bgcolor);
+                        opacity: 0.3;
+                    }
+
+                    .itemTime {
+                        color: #333;
+
+                        &::before {
+                            box-shadow: inset 0 0 0 0.1rem var(--btn-default-bgcolor), 0 0 0 0.1rem var(--btn-default-bgcolor);
+                            background: #fff;
+                        }
+                    }
+
+                    .itemMain {
+                        background-color: fade(#FCE1E1, 30%);
+                        border: 1px #FCE1E1 solid;
+                        border-radius: 0;
+
+                        div:first-child {
+
+                            .title {
+                                color: #333;
+                            }
+                        }
+
+                        div:last-child {
+
+                            span {
+                                color: #999;
+                                opacity: 1 !important;
+
+                                &.room::before {
+                                    background: url("./images/meetingroom.png") no-repeat center;
+                                }
+
+                                &.users::before {
+                                    background: url("./images/meetingusernum.png") no-repeat center;
+                                }
+
+                                &.host::before {
+                                    background: url("./images/meetinghost.png") no-repeat center;
+                                }
+                            }
+                        }
+                    }
+
+                }
+
+                .notData {
+                    color: #333;
+
+                    .notDataImg {
+                        background: url("./images/notDate.png") no-repeat center;
+                        background-size: 100% 100%;
+                    }
+                }
+            }
+        }
+    }
+}

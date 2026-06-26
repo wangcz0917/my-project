@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.DepartmentMapper">
+
+    <select id="getUserDepts" resultType="com.deskmedia.business.user.entity.Department">
+        SELECT * FROM tbl_department d
+        LEFT JOIN tbl_user_department_rel udr ON udr.department_id = d.PKID
+        WHERE udr.user_id = #{userId}
+
+    </select>
+
+    <select id="getDeptsByID" resultType="com.deskmedia.business.user.entity.Department">
+        SELECT * FROM tbl_department t1 WHERE t1.Pkid = #{deptId} OR t1.path LIKE CONCAT('%/',#{deptId},'/%') ORDER BY
+        t1.depth ASC, t1.sort ASC, t1.Pkid
+    </select>
+
+
+    <resultMap id="getDeptListMap" type="com.deskmedia.business.user.entity.Department">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="tenant_id" property="tenantId" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="external_key" jdbcType="VARCHAR" property="externalKey"/>
+        <result column="parent_id" jdbcType="CHAR" property="parentId"/>
+        <result column="director_id" jdbcType="CHAR" property="directorId"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="path" jdbcType="VARCHAR" property="path"/>
+        <result column="depth" jdbcType="INTEGER" property="depth"/>
+        <result column="description" jdbcType="VARCHAR" property="description"/>
+
+        <result column="ding_id" jdbcType="BIGINT" property="dingId"/>
+        <result column="ding_parent_id" jdbcType="BIGINT" property="dingParentId"/>
+        <result column="ding_director_id" jdbcType="VARCHAR" property="dingDirectorId"/>
+
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result column="authorized_remark" jdbcType="VARCHAR" property="authorizedRemark"/>
+
+        <association property="directorUser" javaType="com.deskmedia.business.user.entity.User">
+            <id column="tu_PKID" jdbcType="INTEGER" property="pkid"/>
+            <result column="tu_Nickname" jdbcType="VARCHAR" property="nickname"/>
+        </association>
+
+    </resultMap>
+
+
+    <select id="getDeptList" resultMap="getDeptListMap">
+
+        SELECT
+            dpt.*,
+            tu.pkid as tu_PKID,
+            tu.nickname as tu_Nickname
+        FROM tbl_department dpt
+        left JOIN tbl_user tu on tu.PKID = dpt.director_id
+        ORDER BY dpt.Depth ASC,dpt.sort ASC, dpt.PKID
+
+    </select>
+
+
+    <select id="findDptson" resultType="com.deskmedia.business.user.entity.Department"
+            parameterType="com.deskmedia.business.user.entity.Department">
+        SELECT * FROM tbl_department WHERE Path LIKE CONCAT('%',#{path},'%')
+    </select>
+
+    <!--得到当前部门编号下所有子部门 用于查询所有子部门下的人员 List<String> to String-->
+    <select id="findDeptChildIdByDeptId" resultType="String" parameterType="com.deskmedia.business.user.entity.Department">
+       SELECT PKID FROM tbl_department t1 WHERE t1.PKID = #{deptId} OR t1.Path LIKE CONCAT('%','/',#{deptId},'/','%') ORDER BY
+        t1.Depth ASC, t1.Sort ASC, t1.PKID
+    </select>
+
+    <select id="findFirstChildIdByRootDeptId" resultType="String" parameterType="com.deskmedia.business.user.entity.Department">
+       SELECT pkid FROM tbl_department t1 WHERE t1.parent_id = #{rootDeptId}
+    </select>
+
+    <!---->
+    <select id="getDeptIsExistByDeptName" resultType="boolean">
+      SELECT count(PKID) FROM tbl_department WHERE 1=1 AND name = #{deptName}
+    </select>
+
+    <select id="getDeptListByUserId" resultType="com.deskmedia.business.user.entity.Department">
+        SELECT *
+        FROM tbl_department d
+                 LEFT JOIN tbl_user_department_rel udr ON udr.department_id = d.PKID
+        WHERE udr.user_id = #{userId}
+        order by d.sort asc
+    </select>
+    <select id="findByIds" resultType="com.deskmedia.business.user.entity.Department">
+        select * from tbl_department where PKID in
+        <foreach item="item" index="index" collection="ids" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+    <select id="findByParentIds" resultType="com.deskmedia.business.user.entity.Department">
+        select * from tbl_department where parent_id in
+        <foreach item="item" index="index" collection="parentIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        order by sort asc
+    </select>
+    <delete id="clearDepartment" parameterType="java.util.Map">
+        delete from tbl_department
+    </delete>
+
+    <select id="findByParam" resultType="com.deskmedia.business.user.entity.Department">
+        select * from tbl_department dept where 1=1
+
+        <if test="params.parentId != null and params.parentId != ''">
+            and dept.parent_id = #{params.parentId}
+        </if>
+
+        <if test="params.search != null and params.search != ''">
+            and dept.name like CONCAT('%',#{params.search},'%')
+        </if>
+        order by sort
+    </select>
+
+</mapper>

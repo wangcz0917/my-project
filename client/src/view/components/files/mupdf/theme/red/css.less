@@ -1,0 +1,428 @@
+.red {
+    .fileDiv {
+        background: url("./images/bg.jpg") no-repeat center center;
+
+        .topBtn {
+            .topBarBack i {
+                background: url("./images/back.png") no-repeat center;
+            }
+
+            .topBarClose i {
+                background: url("./images/close.png") no-repeat center;
+            }
+        }
+
+        .fileDivPage {
+
+            .fileDivPageDiv {
+                &>div {
+                    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+                }
+            }
+
+            &.single {
+                &.animate {
+                    .fileDivPageDiv {
+                        box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+                        background-color: #fff;
+
+                        .page {
+                            // box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+                        }
+
+                        &>div>div>div {
+                            background-color: #fff;
+                        }
+                    }
+                }
+            }
+
+        }
+
+        .footerTools {
+            .toolBtn {
+                background-color: fade(#C73333, 70%);
+
+                div {
+                    i {}
+                }
+
+                label {
+                    color: #fff;
+                }
+
+                &.btnViewModel {
+                    div i {
+                        background-image: url("./images/tool-view1.png");
+                    }
+
+                    &.single div i {
+                        background-image: url("./images/tool-view2.png");
+                    }
+                }
+
+                &.btnNewFile div i {
+                    background-image: url("./images/tool-newFile.png");
+                }
+            }
+
+            .toolsPz {
+                background-color: fade(#C73333, 70%);
+
+                .btnTool {
+                    div i {
+                        background-image: url("./images/tool_pen.png");
+                    }
+
+                    label {
+                        color: #fff;
+                    }
+
+                    &.active {
+                        div i {
+                            background-image: url("./images/tool_pen_active.png");
+                        }
+
+                        &::after {
+                            background-color: fade(#fff, 30%);
+                        }
+                    }
+                }
+
+                .toolsmore {
+
+                    &>div {
+                        label {
+                            color: #fff;
+                        }
+
+                        &.btnPen {
+                            div i {
+                                background-image: url("./images/tool_pen1.png");
+                            }
+
+                            &.active {
+                                div i {
+                                    background-image: url("./images/tool_pen1_active.png");
+                                }
+                            }
+                        }
+
+                        &.btnLaserPen {
+                            div i {
+                                background-image: url("./images/tool_laserpen.png");
+                            }
+
+                            &.active {
+                                div i {
+                                    background-image: url("./images/tool_laserpen_active.png");
+                                }
+                            }
+                        }
+
+                        &.btnSelect {
+                            div i {
+                                background-image: url("./images/tool_handTool.png");
+                            }
+
+                            &.active {
+                                div i {
+                                    background-image: url("./images/tool_handTool_active.png");
+                                }
+                            }
+                        }
+
+                        &.btnPenSize {
+                            div i {
+                                background-image: url("./images/tool_shape.png");
+                            }
+
+                            &.active {
+                                div i {
+                                    background-image: url("./images/tool_shape_active.png");
+                                }
+                            }
+                        }
+
+                        &.btnColor {
+                            div i {
+                                background-image: url("./images/tool_color.png");
+                            }
+
+                            &.active {
+                                div i {
+                                    background-image: url("./images/tool_color_active.png");
+                                }
+                            }
+                        }
+
+                        &.btnItext {
+                            div i {
+                                background-image: url("./images/tool_itext.png");
+                            }
+
+                            &.active {
+                                div i {
+                                    background-image: url("./images/tool_itext_active.png");
+                                }
+                            }
+                        }
+
+                        &.btnToolsSize {
+                            div i {
+                                background-image: url("./images/tool_textsize.png");
+                            }
+
+                            &.active {
+                                div i {
+                                    background-image: url("./images/tool_textsize_active.png");
+                                }
+                            }
+                        }
+
+                        &.btnToolsFont {
+                            div i {
+                                background-image: url("./images/tool_texttype.png");
+                            }
+
+                            &.active {
+                                div i {
+                                    background-image: url("./images/tool_texttype_active.png");
+                                }
+                            }
+                        }
+
+                        &.btnToolsDel {
+                            div i {
+                                background-image: url("./images/tool_clear.png");
+                            }
+
+                            &.active {
+                                div i {
+                                    background-image: url("./images/tool_clear_active.png");
+                                }
+                            }
+                        }
+
+                        &.btnEraser {
+                            div i {
+                                background-image: url("./images/tool_eraser.png");
+                            }
+
+                            &.active {
+                                div i {
+                                    background-image: url("./images/tool_eraser_active.png");
+                                }
+                            }
+                        }
+                    }
+
+                    .popover {
+                        box-shadow: 0px 2px 10px 2px rgba(0, 0, 0, 0.2);
+                        background: #fff;
+
+                        &::after {
+                            border-color: #fff #fff transparent transparent;
+                            box-shadow: 3px -3px 3px rgba(0, 0, 0, 0.11);
+                        }
+
+                        div {
+                            background: #fff;
+                            color: #333333;
+
+                            &:hover {
+                                background: fade(#FCE1E1, 50%);
+                            }
+
+                            &.active {
+                                color: #C73333;
+                                background: fade(#FCE1E1, 50%);
+                            }
+
+                            .size {
+                                background-color: #000;
+                                box-shadow: 0px 0.1rem 0.5rem 0px rgba(0, 0, 0, 0.2);
+
+                                &::before {
+                                    border: 1px solid #00000030;
+                                    box-shadow: 0px 0.01rem 0.09rem 0px rgba(0, 0, 0, 0.2);
+                                }
+                            }
+
+                            .color {}
+                        }
+                    }
+
+                    .active {
+                        label {
+                            color: #FFD200;
+                        }
+                    }
+                }
+            }
+        }
+
+        .footerRightBtn {
+            &>div {
+                color: #fff;
+                background-color: fade(#C73333, 70%);
+                // box-shadow: 0px 0.1rem 0.3rem 0px rgba(0, 0, 0, 0.15);
+
+                &.btnPrev div i {
+                    background-image: url("./images/iconturn.png");
+                }
+
+                &.btnNext div i {
+                    background-image: url("./images/iconturn.png");
+                    transform: rotate(180deg);
+                }
+
+		&.btnRotate div i {
+                    background-image: url("./images/iconrotate.png");
+		}
+
+                &.btnBook div i {
+                    background-image: url("./images/iconbook.png");
+                }
+
+                &.btnShare div i {
+                    background-image: url("./images/iconshare.png");
+                }
+
+                &.btnH5 div i {
+                    background-image: url("./images/iconh5.png");
+                }
+
+                &.btnOr div i {
+                    background-image: url("./images/iconfile.png");
+                }
+
+                &.active {
+                    background-color: #C73333;
+                }
+            }
+        }
+
+        .markLine {
+
+            label {}
+        }
+
+        .fileDivPeople {
+
+            .peoples {
+                color: #333;
+                background: #fff;
+                box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.1);
+                // opacity: 0.3;
+
+                &.active {
+
+                    // opacity: 1;
+                    i,
+                    .shape,
+                    .name {
+                        opacity: 1 !important;
+                    }
+                }
+
+                i {
+                    opacity: 0.1;
+                }
+
+                .toolIcon {
+                    background: #fff;
+
+                    .shape,
+                    .name {
+                        opacity: 0.3;
+                    }
+                }
+            }
+        }
+
+        .footerPage {
+            .nowPage {}
+
+            .totalPage {}
+        }
+
+        .fileDivThumbnail {
+            background-color: #fff;
+
+            .btnThumbnail {
+                background: url("./images/pagecard.png") no-repeat center left;
+
+                &::before {
+                    border-left-color: #C73333;
+                }
+            }
+
+            .fileDivThumbnailList {
+
+                li {
+                    box-shadow: 0 0 0 1px fade(#000, 10%);
+                    color: #333;
+
+                    &.active {
+                        background-color: #C73333;
+                        color: #fff;
+                    }
+                }
+            }
+
+            .fileDivThumbnailNav {
+
+                div {
+                    border: 1px #fff solid;
+                    box-shadow: 0 0 0 1px #B3BED8;
+                    color: #333;
+
+                    img {}
+
+                    &::before {
+                        background: #B3BED8;
+                        border-left: 1px #fff solid;
+                        border-top: 1px #fff solid;
+                        color: #fff;
+                    }
+
+                    &.active {
+                        box-shadow: 0 0 0 1px #C73333;
+
+                        &::before {
+                            background: linear-gradient(to right bottom, #C73333, #B00000);
+                        }
+                    }
+                }
+            }
+
+            .fileDivThumbnailcommentBtn {
+                color: #333;
+                border-top: 1px solid rgba(0, 0, 0, 0.07);
+                background: #fff;
+
+                &.active {
+                    background-color: #fff;
+                    color: #C73333;
+                }
+            }
+            
+            &.active {
+                box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.2);
+    
+                .btnThumbnail::before {
+                    border-color: transparent !important;
+                    border-right-color: #C73333 !important;
+                }
+            }
+        }
+
+        .filePageShade {}
+
+        .toolShowBtn {
+            // box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.15);
+            background: fade(#C73333, 80%) url("./images/iconsee.png") no-repeat center;
+        }
+    }
+}

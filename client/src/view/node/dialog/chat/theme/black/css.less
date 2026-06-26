@@ -1,0 +1,99 @@
+.black {
+    #chatDiv {
+        background: #e8ecef;
+
+        .chatDivTop {
+
+            &::before {
+                background: url("./images/toptag.png") no-repeat center;
+            }
+
+            span {
+                color: #fff;
+            }
+        }
+
+        .chatDivMain {
+
+            p {
+                color: #000;
+            }
+
+            li {
+
+                label {
+                }
+
+                div {
+                    background: #fff;
+                    color: #232323;
+
+                    &::before {
+                        border: 0.4rem transparent solid;
+                    }
+                }
+
+                &.boxL {
+                    label {
+                        box-shadow: 0 0 0 5px #d0e2fe;
+                    }
+
+                    div {
+
+                        &::before {
+                            border-right-color: #fff;
+                        }
+                    }
+                }
+
+                &.boxR {
+
+                    label {
+                        box-shadow: 0 0 0 5px fade(#fff,15%);
+                    }
+
+                    div {
+                        background: #d5d9f5;
+                        box-shadow: 0 0 1px 1px #c0c5e5;
+
+                        &::before {
+                            border-left-color: #d5d9f5;
+                        }
+                    }
+                }
+            }
+        }
+
+        .callIconBox {
+
+            &>div {
+
+                div {
+                    span {
+                        color: #999;
+                    }
+                }
+            }
+        }
+
+        .chatDivBottom {
+            border-top: 1px #d6dee5 solid;
+
+            .chatDivBottomBtn {
+
+                &>div {
+
+                    &.sendBtn {
+                        background: var(--btn-default-bgcolor);
+                        color: #fff;
+
+                        i {
+                            background: url("./images/btagsend.png") no-repeat center;
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+}

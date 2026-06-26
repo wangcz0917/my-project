@@ -1,0 +1,26 @@
+.black {
+    .progressBar {
+        background: fade(#000,10%);
+
+        &>div {
+            background: #181522;
+            border: 0.3rem #181522 solid;
+
+            &>label {
+
+                &::before {
+                    border-top-color: #1990ff;
+                }
+            }
+
+            &>span {
+                border: 0.3rem #1990ff solid;
+                background: #1990ff;
+            }
+        }
+
+        &>span {
+            color: #fff;
+        }
+    }
+}

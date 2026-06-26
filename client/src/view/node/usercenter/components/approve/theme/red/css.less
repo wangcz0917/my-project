@@ -1,0 +1,116 @@
+.red {
+    #userApprove {
+
+        .userApproveHeader {
+            color: #666;
+
+            .userApproveHeaderCheckBox {
+
+                &>span {
+                    color: #333;
+                }
+
+                .userApproveHeaderBox{
+
+                    .approveHeaderCheckBox {
+                        background-image: url("./images/approveNotCheckBox.png");
+                    }
+                    .active {
+                        background-image: url("./images/approveCheckBox.png");
+                    }
+                }
+
+                label {
+                    color: #333;
+
+                    input {
+                        color: #333;
+
+                        &::before {
+                            border: 1px rgba(51, 51, 51, 0.2) solid;
+                            background: #fff;
+                            border-radius: 0;
+                        }
+
+                        &:checked::before {
+                            color: #fff;
+                            background-color: #C73333;
+                        }
+                    }
+                }
+            }
+
+            .userApproveTabBox {
+                color: #666;
+
+                .userApproveTabListActive {
+                    color: #C73333;
+
+                    &::after {
+                        background-color: #C73333;
+                    }
+                }
+            }
+        }
+
+        .userApproveTop {
+            background: fade(#F3C9BD, 30%);
+            color: #666;
+        }
+
+        .userApproveMain {
+
+            .userApproveItem {
+                color: #999;
+
+                &::after {
+                    border-bottom: 1px #FDEDED solid;
+                }
+
+                div {
+
+                    &.userApproveItemImg {
+
+                        span {
+
+                            &.typeMeeting {
+                                background: url("./images/tmeeting.png") no-repeat center;
+                            }
+
+                            &.typeTask {
+                                background: url("./images/ttask.png") no-repeat center;
+                            }
+
+                            &.typeTxt {
+                                background: url("./images/ttxt.png") no-repeat center;
+                            }
+
+                            &.typeTopics {
+                                background: url("./images/topics.png") no-repeat center;
+                            }
+                        }
+                    }
+
+                    &.userApproveItemMain {
+                        color: #333;
+                    }
+                }
+
+            }
+
+            .notData {
+                color: #333;
+
+                .notDataImg {
+                    background: url("./images/notDate.png") no-repeat center;
+                    background-size: 100% 100%;
+                }
+            }
+
+            .dataLoading,
+            .dataEnd {
+                color: #ccc;
+            }
+        }
+    }
+}

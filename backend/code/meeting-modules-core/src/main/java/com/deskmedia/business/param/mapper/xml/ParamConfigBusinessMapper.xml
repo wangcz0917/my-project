@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.param.mapper.ParamConfigBusinessMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.param.entity.ParamConfigBusiness">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="business_id" jdbcType="CHAR" property="businessId"/>
+        <result column="business_type" jdbcType="CHAR" property="businessType"/>
+        <result column="business_type" jdbcType="CHAR" property="businessType"/>
+        <result column="config_name" jdbcType="CHAR" property="configName"/>
+        <result column="config_no" jdbcType="CHAR" property="configNo"/>
+        <result column="config_value" jdbcType="CHAR" property="configValue"/>
+        <result column="config_description" jdbcType="CHAR" property="configDescription"/>
+
+        <result column="creator" jdbcType="INTEGER" property="creator"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+        <result column="updater" jdbcType="INTEGER" property="updater"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+        <result column="deleted" jdbcType="BOOLEAN" property="deleted" />
+
+    </resultMap>
+
+
+    <select id="findAllByBusinessIdAndConfigNos" resultType="com.deskmedia.business.param.entity.ParamConfigBusiness">
+        select * from tbl_param_config_business where business_id = #{businessId}
+        and config_no in
+        <foreach item="item" index="index" collection="configNos" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+    <select id="findAllByBusinessIdsAndConfigNo" resultType="com.deskmedia.business.param.entity.ParamConfigBusiness">
+        select * from tbl_param_config_business where config_no = #{configNo}
+        and business_id in
+        <foreach item="item" index="index" collection="businessIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.UserPositionRelMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.user.entity.UserPositionRel">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="position_id" jdbcType="CHAR" property="positionId"/>
+        <result column="user_id" jdbcType="CHAR" property="userId"/>
+    </resultMap>
+
+    <delete id="deleteByuserid" parameterType="com.deskmedia.business.user.entity.UserPositionRel">
+        delete from tbl_user_position_rel where user_id=#{userId}
+    </delete>
+
+    <delete id="deleteByUserid" parameterType="com.deskmedia.business.user.entity.UserPositionRel">
+        delete from tbl_user_position_rel where user_id=#{pkid}
+    </delete>
+</mapper>

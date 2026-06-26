@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.MeetingDatumMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.MeetingDatum">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="no" jdbcType="VARCHAR" property="no"/>
+        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>
+        <result column="topic_id" jdbcType="CHAR" property="topicId"/>
+        <result column="datum_id" jdbcType="CHAR" property="datumId"/>
+        <result column="catalogue_id" jdbcType="CHAR" property="catalogueId"/>
+        <result column="update_source_id" jdbcType="CHAR" property="updateSourceId"/>
+        <result column="serial_number" jdbcType="VARCHAR" property="serialNumber"/>
+        <result column="access_limit" jdbcType="INTEGER" property="accessLimit"/>
+        <result column="process_status" jdbcType="INTEGER" property="processStatus"/>
+        <result column="process_method" jdbcType="INTEGER" property="processMethod"/>
+        <result column="process_result" jdbcType="INTEGER" property="processResult"/>
+        <result column="password" jdbcType="INTEGER" property="password"/>
+        <result column="hasPassword" jdbcType="INTEGER" property="hasPassword"/>
+        <result column="encrypt_level" jdbcType="INTEGER" property="encryptLevel"/>
+
+
+        <result column="file_page_count" jdbcType="INTEGER" property="filePageCount"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="has_red_header_file" jdbcType="TINYINT" property="hasRedHeaderFile"/>
+        <result column="task_topic_datum_id" jdbcType="INTEGER" property="taskTopicDatumId"/>
+        <result column="client_not_download" jdbcType="TINYINT" property="clientNotDownLoad"/>
+
+        <result column="source_view_method" jdbcType="INTEGER" property="sourceViewMethod"/>
+        <result column="page_turn_method" jdbcType="INTEGER" property="pageTurnMethod"/>
+        <result column="demonstrate_mode" jdbcType="INTEGER" property="demonstrateMode"/>
+
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="creator" property="creator" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="updater" property="updater" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="deleted" property="deleted" jdbcType="BOOLEAN" javaType="java.lang.Boolean"/>
+
+
+    </resultMap>
+
+
+    <resultMap id="findMeetingDatumParamsMap" type="com.deskmedia.business.meeting.entity.MeetingDatum" extends="BaseResultMap">
+
+        <association property="datum" javaType="com.deskmedia.business.meeting.entity.Datum">
+
+            <id column="t2_PKID" jdbcType="BIGINT" property="pkid"/>
+            <result column="t2_externalKey" jdbcType="VARCHAR" property="externalKey"/>
+            <result column="t2_FTitle" jdbcType="VARCHAR" property="title"/>
+            <result column="t2_FStatus" jdbcType="INTEGER" property="status"/>
+            <result column="t2_InitPath" jdbcType="VARCHAR" property="initPath"/>
+            <result column="t2_RealPath" jdbcType="VARCHAR" property="realPath"/>
+            <result column="t2_FileFormatId" jdbcType="CHAR" property="fileFormatId"/>
+            <result column="t2_FileSize" jdbcType="NUMERIC" property="fileSize"/>
+            <result column="t2_FileExt" jdbcType="VARCHAR" property="fileExt"/>
+            <result column="t2_Memo" jdbcType="VARCHAR" property="memo"/>
+            <result column="t2_Usages" jdbcType="INTEGER" property="usages"/>
+            <result column="t2_Creator" jdbcType="INTEGER" property="creator"/>
+            <result column="t2_CreateTime" jdbcType="TIMESTAMP" property="createTime"/>
+            <result column="t2_Ext1" jdbcType="VARCHAR" property="ext1"/>
+            <result column="t2_Ext2" jdbcType="VARCHAR" property="ext2"/>
+            <result column="t2_Ext3" jdbcType="VARCHAR" property="ext3"/>
+            <result column="t3_SIcon" jdbcType="VARCHAR" property="fileFormatThumb"/>
+            <result column="t3_LimitOpt" jdbcType="INTEGER" property="limitOpt"/>
+
+        </association>
+
+
+    </resultMap>
+
+
+    <select id="findMeetingDatumListByParams" resultMap="findMeetingDatumParamsMap">
+
+        SELECT
+            mtdm.*,
+            dm.PKID as t2_PKID,
+            dm.external_key as t2_externalKey,
+            dm.title as t2_FTitle,
+            dm.status as t2_FStatus,
+            dm.init_path as t2_InitPath,
+            dm.real_path as t2_RealPath,
+            dm.file_format_id as t2_FileFormatId,
+            dm.file_size as t2_FileSize,
+            dm.file_ext as t2_FileExt,
+            dm.memo as t2_Memo,
+            dm.usages as t2_Usages,
+            dm.Creator as t2_Creator,
+            dm.create_time as t2_CreateTime,
+            dm.Ext1 as t2_Ext1,
+            dm.Ext2 as t2_Ext2,
+            dm.Ext3 as t2_Ext3
+        FROM tbl_meeting_datum mtdm
+        LEFT JOIN tbl_datum dm on mtdm.datum_id = dm.PKID
+
+        where 1=1
+
+        <if test="params.meetingID != null">
+            AND mtdm.meeting_id = #{params.meetingID}
+        </if>
+
+        <if test="params.topicID != null">
+            AND mtdm.topic_id = #{params.topicID}
+        </if>
+
+        <if test="params.creator != null">
+            AND (NOT EXISTS (SELECT 1  FROM tbl_meeting_datum personal_datum  WHERE mtdm.PKID = personal_datum.update_source_id ) or ( mtdm.update_source_id IS NOT NULL AND mtdm.creator != #{params.creator}))
+        </if>
+
+        <if test="params.fileTitle != null and params.fileTitle != ''">
+            and dm.title LIKE CONCAT('%',#{params.fileTitle},'%')
+        </if>
+
+        <if test="params.datumSearch != null and params.datumSearch != ''">
+            and dm.title LIKE CONCAT('%',#{params.datumSearch},'%')
+        </if>
+
+        <if test="params.topicIds != null and params.topicIds.size() > 0">
+            and mtdm.topic_id in
+            <foreach collection="params.topicIds" item="id" open="(" separator="," close=")" index="index">
+                #{id}
+            </foreach>
+        </if>
+
+        <if test="params.catalogueIds != null and params.catalogueIds.size() > 0">
+            and mtdm.catalogue_id in
+            <foreach collection="params.catalogueIds" item="id" open="(" separator="," close=")" index="index">
+                #{id}
+            </foreach>
+        </if>
+
+
+        <if test="params.meetingDatumIds != null and params.meetingDatumIds.size() > 0">
+            and mtdm.PKID in
+            <foreach collection="params.meetingDatumIds" item="id" open="(" separator="," close=")" index="index">
+                #{id}
+            </foreach>
+        </if>
+
+        order by Sort ASC, t2_CreateTime ASC
+
+    </select>
+
+    <select id="findMeetingDatumListByMeetingDatumDTO" resultMap="findMeetingDatumParamsMap">
+
+        SELECT
+        mtdm.*,
+        dm.PKID as t2_PKID,
+        dm.external_key as t2_externalKey,
+        dm.title as t2_FTitle,
+        dm.status as t2_FStatus,
+        dm.init_path as t2_InitPath,
+        dm.real_path as t2_RealPath,
+        dm.file_format_id as t2_FileFormatId,
+        dm.file_size as t2_FileSize,
+        dm.file_ext as t2_FileExt,
+        dm.memo as t2_Memo,
+        dm.usages as t2_Usages,
+        dm.Creator as t2_Creator,
+        dm.create_time as t2_CreateTime,
+        dm.Ext1 as t2_Ext1,
+        dm.Ext2 as t2_Ext2,
+        dm.Ext3 as t2_Ext3
+        FROM tbl_meeting_datum mtdm
+        LEFT JOIN tbl_datum dm on mtdm.datum_id = dm.PKID
+
+        where 1=1
+
+        <if test="params.meetingId != null">
+            AND mtdm.meeting_id = #{params.meetingId}
+        </if>
+
+        <if test="params.topicId != null">
+            AND mtdm.topic_id = #{params.topicId}
+        </if>
+
+        <if test="params.creator != null">
+            AND (NOT EXISTS (SELECT 1  FROM tbl_meeting_datum personal_datum  WHERE mtdm.PKID = personal_datum.update_source_id ) or ( mtdm.update_source_id IS NOT NULL AND mtdm.creator != #{params.creator}))
+        </if>
+
+        <if test="params.datumTitle != null and params.datumTitle != ''">
+            and dm.title LIKE CONCAT('%',#{params.datumTitle},'%')
+        </if>
+
+        <if test="params.topicIds != null and params.topicIds.size() > 0">
+            and mtdm.topic_id in
+            <foreach collection="params.topicIds" item="id" open="(" separator="," close=")" index="index">
+                #{id}
+            </foreach>
+        </if>
+
+        <if test="params.catalogueIds != null and params.catalogueIds.size() > 0">
+            and mtdm.catalogue_id in
+            <foreach collection="params.catalogueIds" item="id" open="(" separator="," close=")" index="index">
+                #{id}
+            </foreach>
+        </if>
+
+
+        <if test="params.meetingDatumIds != null and params.meetingDatumIds.size() > 0">
+            and mtdm.PKID in
+            <foreach collection="params.meetingDatumIds" item="id" open="(" separator="," close=")" index="index">
+                #{id}
+            </foreach>
+        </if>
+
+        order by Sort ASC, t2_CreateTime ASC
+
+    </select>
+
+
+
+
+    <select id="findMeetingDatumMaxSort" resultType="java.lang.Integer">
+        SELECT IFNULL(max(Sort), 0) + 1 FROM tbl_meeting_datum WHERE topic_id = #{topicId}
+    </select>
+
+    <select id="findUserMeetingDatumCount" resultType="java.lang.Integer">
+        SELECT count(*) FROM tbl_meeting_datum md
+        LEFT JOIN tbl_meeting_datum_access_limit dua on dua.meeting_datum_id = md.datum_id
+        WHERE md.update_source_id = #{updateSource}  AND dua.user_id = #{userID}
+    </select>
+
+    <select id="findCountMeetingDatumByTopicId" resultType="java.lang.Integer">
+        SELECT count(*) FROM tbl_meeting_datum WHERE topic_id = #{topicId}
+    </select>
+
+    <update id="updateSortList" parameterType="java.util.Map">
+        update tbl_meeting_datum
+        <trim prefix="set" suffixOverrides=",">
+            <trim prefix="sort =case" suffix="end,">
+                <foreach collection="list" item="cus">
+                    <if test="cus.sort!=null">
+                        when pkid=#{cus.pkid} then #{cus.sort}
+                    </if>
+                </foreach>
+            </trim>
+        </trim>
+        <where>
+            <foreach collection="list" separator="or" item="cus">
+                pkid = #{cus.pkid}
+            </foreach>
+        </where>
+    </update>
+
+
+
+
+
+    <update id="updateprocessStatusByMeetingDatumId">
+        UPDATE tbl_meeting_datum set process_status = #{newStatus} WHERE PKID = #{meetingDatumId}
+    </update>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <resultMap id="findMeetingDatumByIdMap" type="com.deskmedia.business.meeting.entity.MeetingDatum" extends="BaseResultMap">
+
+        <association property="datum" javaType="com.deskmedia.business.meeting.entity.Datum">
+
+            <id column="datum_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="datum_externalKey" jdbcType="VARCHAR" property="externalKey"/>
+            <result column="datum_FTitle" jdbcType="VARCHAR" property="title"/>
+            <result column="datum_FStatus" jdbcType="INTEGER" property="status"/>
+            <result column="datum_InitPath" jdbcType="VARCHAR" property="initPath"/>
+            <result column="datum_RealPath" jdbcType="VARCHAR" property="realPath"/>
+            <result column="datum_FileFormatId" jdbcType="CHAR" property="fileFormatId"/>
+            <result column="datum_FileSize" jdbcType="NUMERIC" property="fileSize"/>
+            <result column="datum_FileExt" jdbcType="VARCHAR" property="fileExt"/>
+            <result column="datum_Memo" jdbcType="VARCHAR" property="memo"/>
+            <result column="datum_Usages" jdbcType="INTEGER" property="usages"/>
+            <result column="datum_Creator" jdbcType="INTEGER" property="creator"/>
+            <result column="datum_CreateTime" jdbcType="TIMESTAMP" property="createTime"/>
+            <result column="datum_Ext1" jdbcType="VARCHAR" property="ext1"/>
+            <result column="datum_Ext2" jdbcType="VARCHAR" property="ext2"/>
+            <result column="datum_Ext3" jdbcType="VARCHAR" property="ext3"/>
+
+
+        </association>
+
+    </resultMap>
+
+
+
+
+
+    <select id="findMeetingDatumListByTopicIdList" resultType="com.deskmedia.business.meeting.entity.MeetingDatum">
+        select pkid,topic_id, datum_id, access_limit, process_status, sort, update_time, update_source_id,encrypt_level,client_not_download
+        from tbl_meeting_datum
+        where topic_id in
+        <foreach collection="topicIdList" item="topicId" open="(" separator="," close=")" index="index">
+            <if test="(index % 999) == 998">
+                NULL ) OR topicId IN (
+            </if>
+            #{topicId}
+        </foreach>
+        order by sort asc, update_time asc
+    </select>
+
+
+
+
+    <update id="updateCropStatusByMeetingDatumId">
+        UPDATE tbl_meeting_datum set process_status = #{newStatus} WHERE PKID = #{meetingDatumId}
+    </update>
+
+    <select id="findMeetingNewDatumListByDatumId" resultMap="findMeetingDatumByIdMap">
+        SELECT
+        tm.*,
+        datum.PKID AS datum_PKID,
+        datum.external_key AS datum_externalKey,
+        datum.title AS datum_FTitle,
+        datum.status AS datum_FStatus,
+        datum.init_path AS datum_InitPath,
+        datum.real_path AS datum_RealPath,
+        datum.file_format_id AS datum_FileFormat,
+        datum.file_size AS datum_FileSize,
+        datum.file_ext AS datum_FileExt,
+        datum.memo AS datum_Memo,
+        datum.usages AS datum_Usages,
+        datum.creator AS datum_Creator,
+        datum.create_time AS datum_CreateTime,
+        datum.ext1 AS datum_Ext1,
+        datum.ext2 AS datum_Ext2,
+        datum.ext3 AS datum_Ext3
+        from tbl_meeting_datum tm
+        LEFT JOIN tbl_datum datum on tm.datum_id = datum.PKID
+        where
+        <if test="datumIds != null and datumIds.size()>0">
+            tm.update_source_id IN
+            <foreach item="item" index="index" collection="datumIds" open="(" separator="," close=")">
+                <if test="(index % 999) == 998">
+                    NULL ) OR tm.UpdateSource IN (
+                </if>
+                #{item}
+            </foreach>
+        </if>
+        order by tm.update_time Desc
+    </select>
+
+    <!--根据会议资料名称获取当前议题下的资料信息-->
+    <select id="findMeetingDatumByFileNameAndTopicId" resultType="com.deskmedia.business.meeting.entity.Datum">
+        select td.*
+        from tbl_meeting_datum tm
+                 LEFT JOIN tbl_datum td on tm.datum_id = td.PKID
+        <where>
+            <if test="meetingTopicId !=null">
+                and tm.topic_id = #{meetingTopicId}
+            </if>
+            <if test="fileNameExt !=null">
+                and td.file_ext = #{fileNameExt}
+            </if>
+            <if test="fileName !=null">
+                and (td.title = #{fileName} or td.title like CONCAT('%', #{fileNameSimilar}, '%'))
+            </if>
+        </where>
+    </select>
+
+    <select id="findMeetingDatumListByTaskTopicDatumId" resultMap="findMeetingDatumByIdMap">
+        SELECT
+        tm.*,
+        datum.PKID AS datum_PKID,
+        datum.external_key AS datum_externalKey,
+        datum.title AS datum_FTitle,
+        datum.status AS datum_FStatus,
+        datum.init_path AS datum_InitPath,
+        datum.real_path AS datum_RealPath,
+        datum.file_format_id AS datum_FileFormat,
+        datum.file_size AS datum_FileSize,
+        datum.file_ext AS datum_FileExt,
+        datum.memo AS datum_Memo,
+        datum.usages AS datum_Usages,
+        datum.creator AS datum_Creator,
+        datum.create_time AS datum_CreateTime,
+        datum.ext1 AS datum_Ext1,
+        datum.ext2 AS datum_Ext2,
+        datum.ext3 AS datum_Ext3
+        from tbl_meeting_datum tm
+        LEFT JOIN tbl_datum datum on tm.datum_id = datum.PKID
+        where
+        tm.meeting_id = #{meetingId}
+        <if test="taskTopicDatumIds != null and taskTopicDatumIds.size()>0">
+            and tm.task_topic_datum_id IN
+            <foreach item="item" index="index" collection="taskTopicDatumIds" open="(" separator="," close=")">
+                <if test="(index % 999) == 998">
+                    NULL ) OR tm.TaskTopicDatumId IN (
+                </if>
+                #{item}
+            </foreach>
+        </if>
+        order by tm.update_time Desc
+    </select>
+    <select id="findExternalMeetingDatum" resultMap="findMeetingDatumParamsMap">
+        select
+        tm.*,
+        td.PKID as t2_PKID,
+        td.external_key as t2_externalKey,
+        td.title as t2_FTitle,
+        td.status as t2_FStatus,
+        td.init_path as t2_InitPath,
+        td.real_path as t2_RealPath,
+        td.file_format_id as t2_FileFormatId,
+        td.file_size as t2_FileSize,
+        td.file_ext as t2_FileExt,
+        td.memo as t2_Memo,
+        td.usages as t2_Usages,
+        td.creator as t2_Creator,
+        td.create_time as t2_CreateTime,
+        td.Ext1 as t2_Ext1,
+        td.Ext2 as t2_Ext2,
+        td.Ext3 as t2_Ext3,
+        tu.nickname as t4_Nickname
+        from tbl_meeting_datum tm
+        LEFT JOIN tbl_datum td on tm.datum_id = td.PKID
+        LEFT JOIN tbl_user tu on tu.PKID = td.Creator
+        <where>
+            <if test="meetingId !=null and meetingId != ''">
+                and tm.meeting_id = #{meetingId}
+            </if>
+            <if test="topicId !=null and topicId != ''">
+                and tm.topic_id = #{topicId}
+            </if>
+            <if test="fileGuid !=null and fileGuid != ''">
+                and td.external_key = #{fileGuid}
+            </if>
+            <if test="fileName !=null and fileName != ''">
+                and (td.title = #{fileName} or td.title like CONCAT('%', #{fileName}, '%'))
+            </if>
+        </where>
+    </select>
+    <select id="findByTopicIds" resultType="com.deskmedia.business.meeting.entity.MeetingDatum">
+        select * from tbl_meeting_datum where topic_id in
+        <foreach collection="topicIds" item="id" open="(" separator="," close=")" index="index">
+            #{id}
+        </foreach>
+        order by create_time asc
+    </select>
+
+
+    <select id="findPersonalMeetingDatum" resultType="com.deskmedia.business.meeting.entity.MeetingDatum">
+        select mtdm.* from tbl_meeting_datum mtdm where mtdm.update_source_id = #{updateSourceId} and mtdm.creator = #{creator} order by mtdm.create_time asc
+    </select>
+
+    <select id="getRoomManagerMeetingDatumList" resultType="com.deskmedia.business.meeting.entity.MeetingDatum">
+        SELECT DISTINCT
+        t.*
+        FROM
+        tbl_meeting_datum t
+        LEFT JOIN tbl_meeting m ON t.meeting_id = m.PKID AND m.deleted = 0
+        LEFT JOIN tbl_room_meeting r ON m.PKID = r.meeting_id
+        AND r.deleted = 0
+        LEFT JOIN tbl_boardroom br ON r.room_no = br.room_no
+        AND br.deleted = 0
+        LEFT JOIN tbl_room_user_rel rel ON br.room_no = rel.room_no
+        AND rel.user_id = #{userId}
+        WHERE
+        <if test="meetingDatumIds != null and meetingDatumIds.size() > 0">
+            t.PKID IN
+            <foreach item="item" index="index" collection="meetingDatumIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        AND (
+        rel.user_id IS NOT NULL OR
+        m.creator = #{userId}
+        OR m.originator = #{userId}
+        OR t.creator = #{userId}
+        )
+    </select>
+
+    <select id="findDatumCount" resultType="java.util.Map">
+        SELECT
+        md.topic_id as topicId,
+        count(md.PKID) AS datumCount
+        FROM
+            tbl_meeting_datum md
+        WHERE
+            1 = 1
+        <if test="topicIds != null and topicIds.size() > 0">
+            and md.topic_id IN
+            <foreach item="item" index="index" collection="topicIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        GROUP BY md.topic_id
+    </select>
+
+</mapper>

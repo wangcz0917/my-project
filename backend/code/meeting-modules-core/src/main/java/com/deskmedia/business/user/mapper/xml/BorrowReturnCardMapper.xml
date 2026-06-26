@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.BorrowReturnCardMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.user.entity.BorrowReturnCard">
+        <id property="pkid" column="PKID" jdbcType="CHAR"/>
+        <result property="no" column="No" jdbcType="VARCHAR"/>
+        <result property="type" column="Type" jdbcType="INTEGER"/>
+        <result property="status" column="Status" jdbcType="INTEGER"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="ext1" column="Ext1" jdbcType="VARCHAR"/>
+        <result property="ext2" column="Ext2" jdbcType="VARCHAR"/>
+        <result property="ext3" column="Ext3" jdbcType="VARCHAR"/>
+        <association property="node" javaType="com.deskmedia.business.node.entity.Node">
+            <id column="n_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="n_Mac" jdbcType="VARCHAR" property="mac"/>
+            <result column="n_NodeNo" jdbcType="VARCHAR" property="nodeNo"/>
+            <result column="n_deviceNo" jdbcType="VARCHAR" property="deviceNo"/>
+            <result column="n_NodeStatus" jdbcType="INTEGER" property="nodeStatus"/>
+        </association>
+        <association property="user" javaType="com.deskmedia.business.user.entity.User">
+            <id column="u_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="u_UserName" jdbcType="VARCHAR" property="userName"/>
+            <result column="u_Nickname" jdbcType="VARCHAR" property="nickname"/>
+            <result column="u_UserType" jdbcType="INTEGER" property="userType"/>
+            <result column="u_UserSex" jdbcType="INTEGER" property="userSex"/>
+            <result column="u_UserRank" jdbcType="VARCHAR" property="userRank"/>
+            <result column="u_Company" jdbcType="VARCHAR" property="company"/>
+            <result column="u_UserStatus" jdbcType="INTEGER" property="userStatus"/>
+            <result column="u_EncryptLevel" jdbcType="INTEGER" property="encryptLevel"/>
+        </association>
+    </resultMap>
+    <select id="findPage" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT c.*,n.PKID as n_PKID,n.Mac as n_Mac,n.node_no as n_NodeNo,n.device_no as n_deviceNo,n.node_status as n_NodeStatus,
+        u.PKID as u_PKID,u.user_name as u_UserName,u.Nickname as u_Nickname,u.user_type as u_UserType,u.user_sex as u_UserSex,u.user_rank as u_UserRank,
+        u.Company as u_Company,u.user_status as u_UserStatus,u.encrypt_level as u_EncryptLevel
+        FROM tbl_borrow_return_card c
+        left join tbl_user u on u.borrow_return_card_id = c.PKID
+        left join tbl_node n on n.borrow_return_card_id = c.PKID
+        WHERE 1 = 1
+        <if test="No!=null and No!=''">
+            AND c.No LIKE concat('%',(#{No}),'%')
+        </if>
+        <if test="status!=null">
+            AND c.Status = (#{status})
+        </if>
+        <if test="type!=null">
+            AND c.Type = (#{type})
+        </if>
+        <if test="startTime!=null and startTime!=''">
+            AND c.update_time <![CDATA[>=]]> (#{startTime})
+        </if>
+        <if test="endTime!=null and endTime!=''">
+            AND c.update_time <![CDATA[<=]]> (#{endTime})
+        </if>
+        <if test="userName != null and userName != ''">
+            and u.user_name LIKE concat('%',(#{userName}),'%') OR u.Nickname LIKE concat('%',(#{userName}),'%')
+        </if>
+        <if test="mac != null and mac != ''">
+            and n.Mac = (#{mac})
+        </if>
+        ORDER BY c.PKID DESC
+    </select>
+    <select id="selectNodeCardByParams" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT c.*,n.PKID as n_PKID,n.Mac as n_Mac,n.node_no as n_NodeNo,n.device_no as n_EQNo,n.node_status as n_NodeStatus FROM tbl_borrow_return_card c
+        left join tbl_node n on n.borrow_return_card_id = c.PKID
+        WHERE 1 = 1
+        <if test="cardID!=null and cardID!=''">
+            AND c.PKID = (#{cardID})
+        </if>
+        <if test="type!=null and type!=''">
+            AND c.Type in (#{type})
+        </if>
+        <if test="no!=null and no!=''">
+            AND c.No = #{no}
+        </if>
+        ORDER BY c.PKID DESC
+    </select>
+    <select id="selectUserCardByParams" resultMap="BaseResultMap" parameterType="java.util.Map">
+        SELECT c.*,u.pkid as u_PKID,u.user_code as u_UserCode,u.user_name as u_UserName,u.nickname as u_Nickname,u.user_type as u_UserType,u.user_sex as u_UserSex,u.user_rank as u_UserRank,
+        u.Company as u_Company,u.user_status as u_UserStatus,u.encrypt_level as u_EncryptLevel
+        FROM tbl_borrow_return_card c
+        left join tbl_user u on u.borrow_return_card_id = c.PKID
+        WHERE 1 = 1
+        <if test="cardID!=null and cardID!=''">
+            AND c.PKID = (#{cardID})
+        </if>
+        <if test="type!=null and type!=''">
+            AND c.Type in (#{type})
+        </if>
+        <if test="no!=null and no!=''">
+            AND c.No = #{no}
+        </if>
+        ORDER BY c.PKID DESC
+    </select>
+</mapper>

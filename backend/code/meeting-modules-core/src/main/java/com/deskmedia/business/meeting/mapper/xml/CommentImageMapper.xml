@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.CommentImageMapper">
+
+
+
+    <select id="findListByParams" resultType="com.deskmedia.business.meeting.entity.CommentImage">
+
+        select ci.* from tbl_comment_image ci where 1=1
+
+        <if test="params.ids != null and params.ids.size() > 0">
+            AND ci.PKID IN
+            <foreach item="item" index="index" collection="params.ids" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.search != null and params.search != ''">
+            and ci.name like concat('%',#{params.search},'%')
+        </if>
+
+        <if test="params.userId != null and params.userId != ''">
+            and ci.user_id = #{params.userId}
+        </if>
+        <if test="params.meetingDatumIds != null and params.meetingDatumIds.size() > 0">
+            AND ci.meeting_datum_id IN
+            <foreach item="item" index="index" collection="params.meetingDatumIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="params.meetingId != null and params.meetingId != ''">
+            and ci.meeting_id = #{params.meetingId}
+        </if>
+
+
+
+
+    </select>
+</mapper>

@@ -1,0 +1,134 @@
+.artblue {
+    #apkCode {
+
+        &>div {
+            background-color: #fff;
+
+            &#apkCodeDiv {
+
+                &::before {
+                    background-color: fade(#000, 30%);
+                }
+
+                .apkCodeDivTop {
+                    background: #187FD7;
+                }
+
+                .apkCodeDivMain {
+
+                    .apkCodeDivMainLeft {
+
+                        .apkCodeDivMainLeftTitle {
+                            color: #222;
+
+                            &::before {
+                                color: #2A86F0;
+                                background-color: #E3F0FF;
+                            }
+                        }
+
+                        .apkCodeDivMainLeftCode {
+
+                            img {
+                                background-color: fade(#2A86F0, 0.5%);
+                                border: 1px #2A86F0 solid;
+                            }
+                        }
+
+                        .apkCodeDivMainLeftTxt {
+                            color: #999;
+                        }
+
+                        .apkCodeDivMainLeftMore {
+                            color: #2A86F0;
+                        }
+                    }
+
+                    .apkCodeDivMainRight {
+
+                        .apkCodeDivMainRightTitle {
+                            color: #222;
+
+                            &::before {
+                                color: #2A86F0;
+                                background-color: #E3F0FF;
+                            }
+                        }
+
+                        .apkCodeDivMainRightList {
+                            border: 1px fade(#000, 10%) solid;
+
+                            li {
+
+                                span {
+                                    color: #333;
+                                }
+
+                                &.apkUpBtn {
+                                    i {
+                                        background: url("./images/up.png") no-repeat center;
+                                    }
+                                }
+
+                                &.apkDownBtn {
+                                    i {
+                                        background: url("./images/down.png") no-repeat center;
+                                    }
+                                }
+                            }
+                        }
+
+                        .apkCodeInfo {
+                            color: #999;
+                        }
+                    }
+                }
+            }
+
+            &#apkUseDiv {
+                .apkUseDivTop {
+                    background: #187FD7;
+                }
+
+                .apkUseDivMain {
+                    .apkUseDivMainTop {
+
+                        &::after {
+                            border-bottom: 1px dashed #2A86F0;
+                        }
+
+                        li {
+
+                            i {
+                                color: #2A86F0;
+                                background-color: #E3F0FF;
+                                box-shadow: 0 0 0 0.5rem #fff;
+                            }
+
+                            span {
+                                font-size: var(--font-size-x20);
+                                color: #222;
+                            }
+                        }
+                    }
+
+                    .apkUseDivMainBottom {
+                        li {
+                            border: 1px fade(#000, 10%) solid;
+
+                            &.apkUseDivMainBottomTag1 {
+                                background: url("./images/tag1.png") no-repeat center;
+                            }
+
+                            &.apkUseDivMainBottomTag2 {
+                                background: url("./images/tag2.png") no-repeat center;
+                            }
+
+                            &.apkUseDivMainBottomCode {}
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

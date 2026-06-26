@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.param.mapper.ParamConfigSystemMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.param.entity.ParamConfigSystem">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="config_name" jdbcType="CHAR" property="configName"/>
+        <result column="config_no" jdbcType="CHAR" property="configNo"/>
+        <result column="config_value" jdbcType="CHAR" property="configValue"/>
+
+        <result column="creator" jdbcType="INTEGER" property="creator"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+        <result column="updater" jdbcType="INTEGER" property="updater"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+        <result column="deleted" jdbcType="BOOLEAN" property="deleted" />
+
+    </resultMap>
+
+
+</mapper>

@@ -1,0 +1,114 @@
+.black {
+    #userTask {
+
+        .userTaskHeader {
+
+            &::after {
+                background-color: #fff;
+                opacity: 0.1;
+            }
+
+            .userTaskHeaderSearch {
+                border: 1px fade(#dedede,50%) solid;
+
+                &::before {
+                    background: url("./images/search.png") no-repeat center center;
+                }
+
+                .userTaskHeaderSearchInput {
+                    color: #fff;
+
+                    &::-webkit-input-placeholder {
+                        color: #fff;
+                        opacity: 0.6;
+                    }
+                }
+            }
+
+            .userTaskHeaderCheckBox {
+
+                &>span {
+                    color: fade(#fff,60%);
+                }
+
+                label {
+                    color: #fff;
+
+                    input {
+
+                        &::before {
+                            background-color: #2c2b39;
+                            box-shadow: 0 0 0 1px fade(#dedede,50%);
+                        }
+
+                        &:checked::before {
+                            color: #fff;
+                            background-color: #2DD2FC;
+                        }
+                    }
+                }
+            }
+        }
+
+        .userTaskMain {
+
+            .userTaskItem {
+                background: fade(#fff,5%);
+
+                .userTaskItemImg {
+
+                    span {
+
+                        &.status0 {
+                            background: url("./images/task0.png") no-repeat center;
+                        }
+
+                        &.status1 {
+                            background: url("./images/task1.png") no-repeat center;
+                        }
+                    }
+                }
+
+                .userTaskItemMain {
+
+                    div {
+
+                        &:last-child {
+                            span {
+                                color: fade(#fff,50%);
+
+                                &.time::before {
+                                    background: url("./images/time.png") no-repeat center center;
+                                }
+
+                                &.user::before {
+                                    background: url("./images/user.png") no-repeat center center;
+                                }
+
+                                &.status {
+
+                                    &.status0 {
+                                        color: #2DD2FC;
+                                    }
+
+                                    &.status1 {
+                                        color: #19D300;
+                                    }
+
+                                    &::before {
+                                        background: url("./images/status.png") no-repeat center center;
+                                    }
+                                }
+                            }
+
+                            i {
+                                background-color: fade(#fff,10%);
+                            }
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+}

@@ -1,0 +1,109 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+.news {
+    .size(17rem, auto);
+    .positionBR(var(--taskbarHeight), 1rem);
+    z-index: -1;
+    border-radius: var(--box-radius);
+    padding: 0.2rem;
+    // background: fade(#18182a,95%);
+    margin-bottom: 1rem;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity @animteTimeSmall;
+
+    &>i {
+        .size(0, 0);
+        .positionBL(-24px, 100px);
+        border-width: 12px;
+        border-style: solid;
+        border-color: transparent;
+        z-index: 1;
+        // border-top-color: fade(#18182a,95%);
+    }
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    &>div.newsClose {
+        .size(2rem, 2rem);
+        // background: url("./images/close.png") no-repeat center;
+        .positionTR();
+        background-size: 35% !important;
+    }
+
+    &>div.newsMain {
+        .size(100%, auto);
+        .box();
+        .boxV();
+        letter-spacing: 2px;
+        // color: #fff;
+        font-weight: 300;
+
+        div.newsMainName {
+            height: 1rem;
+            margin: 0.5rem;
+            font-size: var(--font-size-x24);
+        }
+
+        div.newsMainTxt {
+            line-height: 1.2;
+            font-size: var(--font-size-x20);
+            margin: 0.2rem 0.5rem;
+            .libr();
+        }
+
+        div.newsMainT {
+            .box();
+            .boxVCenter();
+            margin: 0.5rem;
+
+            &>span {
+                width: auto;
+                font-size: var(--font-size-x18);
+                display: block;
+                letter-spacing: 0;
+            }
+
+            &>label {
+                width: 100%;
+                .boxNum();
+                .box();
+                .boxVCenter();
+
+                &>span {
+                    text-align: right;
+                    .boxNum();
+                    font-size: var(--font-size-x18);
+                    display: block;
+                    text-align: right;
+                }
+
+                &>i {
+                    .size(1rem, 1rem);
+                    display: block;
+                    // background: url("./images/look.png") no-repeat center;
+                    .contain();
+                    transform: scale(0.6);
+                }
+            }
+        }
+    }
+}

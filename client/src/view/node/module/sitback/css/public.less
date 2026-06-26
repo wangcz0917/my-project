@@ -1,0 +1,90 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#sitback {
+    .size(100%, 100%);
+    transform: translateY(1rem);
+    opacity: 0;
+    transition-duration: 0ms;
+
+    .sitbackMain {
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        .box();
+        .boxV();
+        .boxCenter();
+
+        .sitbackMainTime {
+            margin-top: 5rem;
+
+            .sitbackMainTimeH {
+                font-size: 5.4rem;
+                margin-bottom: 2rem;
+            }
+
+            .sitbackMainTimeD {
+                font-size: var(--font-size-x36);
+            }
+        }
+
+        .sitbackMainImg {
+            .size(100%, 100%);
+            display: block;
+            .boxNum();
+            // background: url("../images/tag.png") no-repeat center;
+            .contain();
+            margin: 1.5rem auto;
+        }
+
+        .sitbackMainTxt {
+            .size(100%, 22%);
+            margin-bottom: 3rem;
+            font-size: var(--font-size-x40);
+            .box();
+            .boxV();
+            .boxCenter();
+
+            span {
+                .box();
+                .boxVCenter();
+                .boxCenter();
+
+                &::before,
+                &::after {
+                    content: "";
+                    width: 3rem;
+                    height: 1rem;
+                    display: block;
+                    .contain();
+                    margin: 0 1rem;
+                }
+
+                &::before {
+                    transform: rotate(180deg);
+                }
+            }
+        }
+    }
+
+    // 显示动画
+    &.active {
+        transform: translateY(0rem);
+        opacity: 1;
+        transition-duration: @animteTime;
+    }
+}

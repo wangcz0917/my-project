@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.ExtendFieldGroupMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.ExtendFieldGroup">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="use_type" jdbcType="INTEGER" property="useType"/>
+        <result column="is_default" jdbcType="BOOLEAN" property="isDefault"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="is_default" jdbcType="INTEGER" property="isDefault"/>
+
+    </resultMap>
+
+
+    <select id="findListByParams" resultType="com.deskmedia.business.meeting.entity.ExtendFieldGroup">
+        select efg.* from tbl_extend_field_group efg where 1=1
+        <if test="params.useType != null and params.useType != -1">
+            and efg.use_type = #{params.useType}
+        </if>
+
+        <if test="params.relationIds != null and params.relationIds.size() > 0">
+            and exists (select 1 from tbl_extend_field_group_relation efgr where efgr.group_id = efg.PKID and efgr.relation_id in
+            <foreach item="item" index="index" collection="params.relationIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+            )
+        </if>
+
+        order by is_default desc, sort asc
+    </select>
+
+    <select id="findExtendFieldGroupByGroupIds" resultType="com.deskmedia.business.meeting.entity.ExtendFieldGroup">
+        select * from tbl_extend_field_group where pkid in
+        <foreach item="item" index="index" collection="groupIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        order by sort asc
+    </select>
+
+
+
+    <select id="updateNotDefault">
+        UPDATE tbl_extend_field_group SET is_default = 0 WHERE is_default = 1 and use_type = #{useType}
+    </select>
+
+    <select id="findExtendFieldGroupByRelationIds" resultType="com.deskmedia.business.meeting.entity.ExtendFieldGroup">
+        select * from tbl_extend_field_group efg where exists (select 1 from tbl_extend_field_group_relation efgr where efgr.group_id = efg.PKID and efgr.relation_id in
+        <foreach item="item" index="index" collection="relationIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        )
+    </select>
+
+
+</mapper>

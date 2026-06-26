@@ -1,0 +1,327 @@
+// 加载主题样式
+.loadThemeLess() {
+  & when (@doorLoadThemeBlue =true) {
+    @import "../theme/artblue/css.less";
+  }
+
+  & when (@doorLoadThemeRed =true) {
+    @import "../theme/red/css.less";
+  }
+
+  & when (@doorLoadThemeBlack =true) {
+    @import "../theme/black/css.less";
+  }
+}
+
+.loadThemeLess();
+
+@media (max-width:2195px) and (max-height: 1235px) {
+
+  html,
+  body {
+    font-size: 26px;
+  }
+}
+
+html,
+body {
+  @media screen and (max-width: 1920px) {
+    font-size: 23px;
+  }
+
+  @media screen and (max-width: 1600px) {
+    font-size: 20px;
+  }
+
+  @media screen and (max-width: 1366px) {
+    font-size: 17px;
+  }
+
+  @media screen and (max-width: 1024px) {
+    font-size: 15px;
+  }
+
+  @media screen and (max-width: 1000px) {
+    font-size: 13px;
+  }
+}
+
+@media (max-height:786px) and (max-width: 1397px) {
+
+  html,
+  body {
+    font-size: 16.5px !important;
+  }
+}
+
+@media (max-height:720px) and (max-width: 1280px) {
+
+  html,
+  body {
+    font-size: 15px !important;
+  }
+}
+
+@media (max-height:800px) and (max-width: 1280px) {
+
+  html,
+  body {
+    font-size: 16.5px !important;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+
+  html,
+  body {
+    font-size: 13px !important;
+  }
+}
+
+@media (max-height:600px) and (max-width: 1240px) {
+
+  html,
+  body {
+    font-size: 13px !important;
+  }
+}
+
+@media (max-height:600px) and (max-width: 1000px) {
+
+  html,
+  body {
+    font-size: 12.5px !important;
+  }
+}
+
+@media (max-height:600px) and (max-width: 960px) {
+
+  html,
+  body {
+    font-size: 12px !important;
+  }
+}
+
+
+#waitscreen{
+  width: ~'calc(100% - 3.6rem)';
+  height: ~'calc(100% - 2rem)';
+  position: relative;
+  padding: 1rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  .awaitscreenT{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 1.35rem;
+    .awaitscreenTN{
+      font-weight: 500;
+      font-size: 1.2rem;
+      display: flex;
+    }
+    .awaitscreenTNI{
+      width: 0.15rem;
+      height: 1.05rem;
+      margin-right: 0.6rem;
+    }
+    .awaitscreenTT{
+      font-weight: 500;
+      font-size: 1.05rem;
+      opacity: 0.5;
+      .awaitscreenTTM{
+        font-size: 1.5rem;
+      }
+    }
+  }
+  .awaitscreenN{
+    // position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    .awaitscreenNT{
+
+        width: 85% !important;
+        height: 59% !important;
+        // flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin: 1rem auto 0;
+        padding: 2rem 0;
+        line-height: 1.5;
+        font-size: 4rem;
+        text-align: center;
+    }
+
+    .awaitscreenNB{
+      width: 100% !important;
+      height: 15% !important;
+      letter-spacing: 2px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: absolute;
+      bottom: 3rem;
+      left: 0;
+  
+
+      .awaitscreenNBT{
+          width: 100%;
+          height: 3rem;
+          line-height: 3rem;
+          text-align: center;
+          display: block;
+          font-size: var(--font-size-x40);
+      }
+
+      .awaitscreenNBB{
+        width: 100%;
+        height: 3rem;
+        line-height: 3rem;
+        text-align: center;
+        display: block;
+        font-size: var(--font-size-x32);
+      }
+    }
+  }
+ 
+
+  .awaitscreenC{
+    flex: 1;
+    margin-bottom: 1.5rem;
+    width: 100%;
+    height: 70%;
+    display: flex;
+    flex-direction: column;
+    .awaitscreenCB{
+      flex: 1;
+      overflow: auto;
+      pointer-events: none;
+    }
+    .awaitscreenCT{
+      height: 6.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      .awaitscreenCTit{
+        font-weight: 500;
+        font-size: 1.8rem;
+        margin-bottom: 0.8rem;
+      }
+      .awaitscreenCTime{
+        display: flex;
+        .awaitscreenCTimeI{
+          width: 1.05rem;
+          height: 1.05rem;
+          margin-right: 0.3rem;
+        }
+        .awaitscreenCTimeC{
+          font-weight: 400;
+          font-size: 1.05rem;
+      
+        }
+      }
+    }
+    .awaitscreenCB{
+      .awaitscreenCBItem{
+        // min-height: 4.87rem;
+        padding: 1.05rem 0;
+        margin: 0 1.8rem;
+        .awaitscreenCBItemT{
+          font-weight: 500;
+          font-size: 1.35rem;
+          display: flex;
+          align-items: center;
+          margin-bottom: 0.8rem;
+          .awaitscreenCBItemTit{
+            // flex: 1;
+            word-wrap: break-word;
+            word-break: break-all;
+            line-height: 1.5;
+          }
+          .awaitscreenCBItemType{
+            width: 3.07rem;
+            height: 1.5rem;
+            border-radius: 0.15rem 0.15rem 0.15rem 0.15rem;
+            font-weight: 400;
+            font-size: 0.82rem;
+            margin-left: 0.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+          }
+        }
+        .bottomCon{
+          margin-bottom: 0 !important;
+        }
+        .awaitscreenCBItemC{
+          display: flex;
+          // align-items: center;
+          // justify-content: center;
+          align-items: unset;
+          margin-bottom: 0.8rem;
+          .awaitscreenCBItemCI{
+            width: 1.05rem;
+            height: 1.05rem;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+          }
+          .awaitscreenCBItemCIT{
+            font-weight: 400;
+            font-size: 0.9rem;
+            min-width: 8%;
+            text-align-last: justify;
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+          }
+          .awaitscreenCBItemCIC{
+            font-weight: 400;
+            font-size: 0.9rem;
+            line-height: 1.3rem;
+            word-break: break-all;
+            // flex-shrink: 0;
+          }
+        }
+      }
+    }
+  }
+
+  .awaitscreenB{
+    width: 100%;
+    min-height: 1.9rem;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.05rem;
+    padding: 0.8rem 0;
+    .awaitscreenBI{
+      width: 1.2rem;
+      height: 1.2rem;
+      margin-right: 0.35rem;
+      margin-left: 1.8rem;
+    }
+    .awaitscreenBT{
+      font-weight: 500;
+      font-size: 1.2rem;
+      flex: 1;
+      line-height: 1.2;
+    }
+    .awaitscreenTime{
+      font-size: 1.05rem;
+
+    }
+  }
+  .awaitscreenLogo{
+    width: 9.06rem;
+    height: 0.9rem;
+  }
+}  
+

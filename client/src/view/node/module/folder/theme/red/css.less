@@ -1,0 +1,126 @@
+.red {
+
+    #foldFile {
+        color: #333;
+
+        .foldFileDiv {
+
+            .foldFileDivMain {
+                .foldFileDivMainLeft {
+                    color: #333333;
+
+                    &:after {
+                        background-color: fade(#C73333, 15%);
+                    }
+
+                    .foldFileDivMainLeftTop {
+                        border-bottom: 1px fade(#C73333, 5%) solid;
+
+                        div {
+                            &::before {
+                                background: url("./images/tag1.png") no-repeat center;
+                            }
+                        }
+                    }
+
+                    .foldFileDivMainLeftList {
+                        li {
+                            color: #333;
+
+                            p {
+                                border-bottom: 1px fade(#C73333, 10%) solid;
+
+                                .topicItemBtn {
+                                    background: url("./images/btn1.png") no-repeat center;
+                                }
+
+                                span {}
+                            }
+
+                            div {}
+
+                            &.active {
+                                color: #C73333;
+
+                                &>p>.topicItemBtn {
+                                    background: url("./images/btn2.png") no-repeat center;
+                                }
+                            }
+
+                            &.isOpen {}
+                        }
+                    }
+                }
+
+                .foldFileDivMainBtn {
+                    background: url("./images/btn.png") no-repeat center;
+                }
+
+                .foldFileDivMainBox {
+                    .foldFileDivMainBoxTop {
+                        div:first-child::before {
+                            background: url("./images/tag2.png") no-repeat center;
+                        }
+
+                        .foldFileDivMainBoxTopFileNum {
+                            color: #C73333;
+                        }
+                    }
+
+                    .foldFileDivMainBoxList {
+
+                        .itemDiv {
+                            background-color: fade(#FCE1E1, 30%);
+                            box-shadow:inset 0 0 0 1px #FCE1E1;
+                            border-radius: 0;
+
+                            .itemDivImg {
+
+                                span {}
+                            }
+
+                            .itemDivInfo {
+                                color: #999;
+
+                                .fileTxt {
+                                    color: #333;
+                                }
+
+                                .fileEncryptLevel::before {
+                                    background: url('./images/fileEncryptLevel.png');
+                                }
+
+                                .fileSize::before {
+                                    background: url('./images/iconsize.png');
+                                }
+
+                                .fileStatus {
+                                    &::before {
+                                        background: url('./images/iconprogress.png');
+                                    }
+
+                                    span {
+
+                                        &.loading,
+                                        &.ziping {
+                                            background: fade(#000, 10%);
+
+                                            i {
+                                                background-color: #C73333;
+                                            }
+                                        }
+                                    }
+
+                                }
+
+                                i {
+                                    background-color: fade(#333, 20%);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

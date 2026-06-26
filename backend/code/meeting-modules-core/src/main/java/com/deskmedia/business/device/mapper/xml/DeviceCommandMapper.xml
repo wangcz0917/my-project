@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.device.mapper.DeviceCommandMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.device.entity.DeviceCommand">
+        <id column="pkid" property="pkid"/>
+        <result column="device_id" property="deviceId" />
+        <result column="action_id" property="actionId" />
+        <result column="command" property="command" />
+        <result column="is_long_connection" property="isLongConnection" />
+        <result column="is_hex" property="isHex" />
+        <result column="execute_command" property="executeCommand" />
+    </resultMap>
+
+    <select id="getComboDevice"  resultMap="BaseResultMap">
+        SELECT
+        dc.*
+        FROM
+        tbl_command_type ct left join
+        tbl_device_command dc on ct.PKID = dc.device_id
+        where
+        ct.description = #{name}
+        and ct.device_type = #{deviceType}
+        and dc.action_id = #{actionId}
+    </select>
+
+</mapper>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.information.mapper.InformationDatumMapper">
+
+    <select id="findByInformationIds" resultType="com.deskmedia.business.information.entity.InformationDatum">
+
+        SELECT info_datum.*  FROM tbl_information_datum info_datum WHERE  info_datum.information_id in
+        <foreach collection="informationIds" open="(" close=")" item="informationId" separator=",">
+            #{informationId}
+        </foreach>
+    </select>
+
+    <select id="findByIds" resultType="com.deskmedia.business.information.entity.InformationDatum">
+        SELECT info_datum.*  FROM tbl_information_datum info_datum WHERE info_datum.pkid in
+        <foreach collection="ids" open="(" close=")" item="id" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
+    <delete id="deleteByIds">
+
+        delete FROM tbl_information_datum WHERE pkid in
+        <foreach collection="ids" open="(" close=")" item="id" separator=",">
+            #{id}
+        </foreach>
+
+    </delete>
+</mapper>

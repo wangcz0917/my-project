@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.UserDepartmentRelMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.user.entity.UserDepartmentRel">
+
+        <result column="department_id" jdbcType="CHAR" property="departmentId"/>
+        <result column="user_id" jdbcType="CHAR" property="userId"/>
+
+    </resultMap>
+
+    <delete id="deleteByuserid" parameterType="com.deskmedia.business.user.entity.UserDepartmentRel">
+        delete from tbl_user_department_rel where user_id=#{userId}
+    </delete>
+
+
+    <resultMap id="findDepartmentContainLeaderByUserId" type="com.deskmedia.business.user.entity.Department">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="external_key" jdbcType="VARCHAR" property="externalKey"/>
+
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="parent_id" jdbcType="CHAR" property="parentId"/>
+        <result column="path" jdbcType="VARCHAR" property="path"/>
+        <result column="depth" jdbcType="INTEGER" property="depth"/>
+        <result column="description" jdbcType="VARCHAR" property="description"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+
+        <association property="directorUser" javaType="com.deskmedia.business.user.entity.User">
+            <id column="us_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="us_Nickname" jdbcType="VARCHAR" property="nickname"/>
+        </association>
+
+
+    </resultMap>
+
+    <select id="findDepartmentContainLeaderByUserId" resultMap="findDepartmentContainLeaderByUserId">
+
+        SELECT
+        	dmt.*,
+	        us.PKID as us_PKID,
+	        us.nickname as us_Nickname
+        FROM
+            tbl_user_department_rel udmt
+        inner join tbl_department dmt on dmt.PKID = udmt.department_id
+        inner join tbl_user us on us.PKID = dmt.Director
+
+        where udmt.user_id = #{userId}
+
+    </select>
+    <select id="findByDepartmentIds" resultType="com.deskmedia.business.user.entity.UserDepartmentRel">
+        select * from tbl_user_department_rel WHERE department_id IN
+        <foreach item="item" index="index" collection="departmentIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+
+    <delete id="clearUserDepartmentRel" parameterType="java.util.Map">
+        delete from tbl_user_department_rel where user_id not in (select pkid from tbl_user where user_type in(1,2))
+    </delete>
+
+    <delete id="deleteBydptid" parameterType="com.deskmedia.business.user.entity.UserDepartmentRel">
+        delete from tbl_user_department_rel where department_id=#{dptId}
+    </delete>
+
+    <delete id="deleteAll">
+        delete from tbl_user_department_rel
+    </delete>
+
+
+
+    <delete id="delUserIdAll">
+        delete from tbl_user_department_rel WHERE user_id IN
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+    </delete>
+    <delete id="deleteByUserIds">
+        delete from tbl_user_department_rel WHERE user_id IN
+        <foreach item="item" index="index" collection="userIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,162 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#userCenter {
+
+    .size(100%, 100%);
+    text-align: center;
+    .box();
+    .boxV();
+
+    .userCenterContent {
+        .boxNum();
+        .box();
+        overflow: hidden;
+        transform: translateY(1rem);
+        opacity: 0;
+        transition-duration: 0ms;
+
+        &.active {
+            transform: translateY(0rem);
+            opacity: 1;
+            transition-duration: @animteTime;
+        }
+
+        .userCenterMenu {
+            height: 100%;
+            .box();
+            .boxV();
+            .boxVCenter();
+            .boxCenter();
+            padding: 0 0.8rem;
+            position: relative;
+
+            &::before{
+                content: "";
+                width: 1px;
+                height: 100%;
+                display: inline-block;
+                position: absolute;
+                right: -2px;
+            }
+
+            ul {
+                position: relative;
+
+                li {
+                    width: 3.5rem;
+                    height: 3.5rem;
+                    font-size: var(--font-size-x36);
+                    text-align: center;
+                    font-weight: 300;
+                    margin: 1rem 0;
+                    position: relative;
+                    display: -webkit-flex;
+                    flex-direction: column;
+                    align-items: center;
+
+                    span {
+                        width: 4em;
+                        // line-height: 2;
+                        transform: scale(0.5);
+                        display: block;
+                    }
+
+                    &.active {
+                        span {
+                            // color: #2DD2FC;
+                        }
+                    }
+
+                    &::before {
+                        content: "";
+                        width: 1.8rem;
+                        height: 1.8rem;
+                        display: block;
+                        text-align: center;
+                        margin: 0.3rem auto 0;
+                        background-position: center !important;
+                        background-repeat: no-repeat !important;
+                        background-size: 80% !important;
+                    }
+
+                    &::after {
+                        content: "";
+                        width: 100%;
+                        height: 1px;
+                        position: absolute;
+                        bottom: -0.5rem;
+                        left: 0;
+                        // background: linear-gradient(to right, fade(#fff,0%), fade(#fff,30%), fade(#fff,0%));
+                    }
+
+                    &:last-child::after {
+                        display: none;
+                    }
+                }
+
+                &>i {
+                    width: 3.5rem;
+                    height: 3.5rem;
+                    position: absolute;
+                    top: 1rem;
+                    left: 0;
+                    transform: translateY(0%);
+                    // background: fade(#2bd3fc, 15%);
+                    border-radius: var(--box-big-radius);
+                    z-index: -1;
+                    transition: top @animteTime/4 ease, transform @animteTime/4 ease;
+
+                    &.pos0 {
+                        top: 1rem;
+                        transform: translateY(0%);
+                    }
+
+                    &.pos1 {
+                        top: 2rem;
+                        transform: translateY(100%);
+                    }
+
+                    &.pos2 {
+                        top: 3rem;
+                        transform: translateY(200%);
+                    }
+
+                    &.pos3 {
+                        top: 4rem;
+                        transform: translateY(300%);
+                    }
+
+                    &.pos4 {
+                        top: 5rem;
+                        transform: translateY(400%);
+                    }
+                }
+            }
+        }
+
+        .userCenterMain {
+            .boxNum();
+            .box();
+            margin: 1rem !important;
+            position: relative;
+            overflow: hidden;
+            overflow-y: auto;
+        }
+
+    }
+}

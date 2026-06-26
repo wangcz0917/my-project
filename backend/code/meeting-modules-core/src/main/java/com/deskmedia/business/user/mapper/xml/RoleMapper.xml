@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.RoleMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.user.entity.Role">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="external_key" jdbcType="VARCHAR" property="externalKey"/>
+        <result column="tenant_id" jdbcType="VARCHAR" property="tenantId"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+        <result column="is_default" jdbcType="INTEGER" property="isDefault"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="remark" jdbcType="VARCHAR" property="remark"/>
+        <result column="ext1" jdbcType="VARCHAR" property="ext1"/>
+        <result column="ext2" jdbcType="VARCHAR" property="ext2"/>
+
+    </resultMap>
+
+
+    <select id="findRoleList" resultMap="BaseResultMap">
+        SELECT * FROM tbl_role order by sort asc
+    </select>
+
+    <select id="findRoleListByParams" resultMap="BaseResultMap">
+        SELECT * FROM tbl_role WHERE 1=1
+
+        <if test="type != null and type != 0">
+            and type = #{type}
+        </if>
+        and type != 1
+        order by sort asc
+    </select>
+
+    <select id="findRolePermissionIdList" resultType="java.lang.String">
+
+        SELECT
+        t2.PKID
+        FROM tbl_role_permiss_rel t1
+        LEFT JOIN tbl_permission t2 ON t2.PKID = t1.permiss_id WHERE t1.role_id = #{roleId}
+    </select>
+
+    <update id="updataRoleNotDefaultByRoleType">
+        UPDATE tbl_role set is_default = 0 WHERE type = #{roleType} AND is_default = 1
+    </update>
+
+    <select id="findDefaultRoleByType" resultType="com.deskmedia.business.user.entity.Role">
+
+        SELECT t1.* FROM tbl_role t1 WHERE t1.type = #{type} ORDER BY is_default desc LIMIT 1
+
+    </select>
+
+    <!--根据角色id集合数据查询角色集合信息-->
+    <select id="findRoleListByRoleIds" resultType="com.deskmedia.business.user.entity.Role">
+        SELECT * FROM tbl_role WHERE PKID in
+        <foreach collection="roleIds" item="roleId" open="(" separator="," close=")" index="index">
+            <if test="(index % 999) == 998">
+                NULL ) OR PKID IN (
+            </if>
+            #{roleId}
+        </foreach>
+    </select>
+    <select id="findListByPermissionIdentify" resultType="com.deskmedia.business.user.entity.Role">
+        select * from tbl_role rl where exists(select 1 from tbl_role_permiss_rel rlpm inner join tbl_permission pm on rlpm.permiss_id = pm.PKID where  rl.PKID = rlpm.role_id and pm.`identity` = #{permissionIdentify})
+    </select>
+
+    <select id="findRoleNameByUserId" resultType="java.lang.String">
+        SELECT
+            tr.name
+        FROM
+            tbl_role tr
+                LEFT JOIN tbl_role_user tru ON tr.PKID = tru.role_id
+                LEFT JOIN tbl_user tu ON tru.user_id = tu.PKID
+        WHERE
+            tu.PKID = #{userId}
+    </select>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.mqtt.mapper.IMqttFileMapper">
+
+    <select id="findIMqttFileParams" resultType="com.deskmedia.business.mqtt.entity.IMqttFile">
+        SELECT * FROM tbl_mqtt_file where 1=1
+        <if test="situationId != null">
+            AND situation_id = #{situationId}
+        </if>
+        <if test="fName != null and fName != ''">
+            AND name LIKE concat('%',(#{fName}),'%')
+        </if>
+        <if test="openTime != null and openTime != ''">
+            and update_time <![CDATA[>=]]> #{openTime}
+        </if>
+        <if test="closeTime != null and closeTime != ''">
+            and update_time <![CDATA[<=]]> #{closeTime}
+        </if>
+        order by update_time desc
+    </select>
+</mapper>

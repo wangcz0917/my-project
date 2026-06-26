@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>webSocket client</title>
+    <script src="js/vue.js"></script>
+</head>
+<body>
+<div id="app">
+    <button @click="sendMessage()">send</button>
+    <button @click="close">close</button>
+</div>
+<script>
+    new Vue({
+        el: '#app',
+        data() {
+            return {
+                socket: null,
+                wsURI: "ws://192.168.10.86:8070/init/1?mac=admin",//ws地址
+                msg:'{"message": "string", "users": ["admin" ] }',
+            }
+        },
+        created() {
+            //页面刚进入时开启长连接
+            this.initWebSocket()
+        },
+        destroyed() {
+            //页面销毁时关闭长连接
+            this.socket.close();
+        },
+        methods: {
+            initWebSocket() { //初始化webSocket
+                this.socket = new WebSocket(this.wsURI);
+                this.socket.onopen = this.open;
+                this.socket.onerror = this.error;
+                this.socket.onmessage = this.message;
+                this.socket.onclose = this.close;
+            },
+
+            open() {
+                //console.log("open",this.socket.readyState);
+            },
+            error(e) { //错误
+                //console.log("WebSocket连接发生错误" + e);
+                //this.reConnection();
+            },
+            message(e) { //数据接收
+                console.log("receive:" + e.data);
+            },
+            sendMessage(data) {//数据发送
+                //console.log("send:" + data);
+                this.socket.send(this.msg);
+            },
+            close(e) { //关闭
+                //console.log("connection closed (" + e.code + ")",this.socket.readyState);
+                this.socket.close();
+                this.reConnection();
+            },
+            reConnection() {
+                let times = setInterval(() => {
+                    //console.log("reconnection",this.socket.readyState);
+                    let state = this.socket.readyState;
+                    if(state==1){
+                        clearInterval(times);
+                    }else if(state==3){
+                        this.initWebSocket();
+                    }
+                }, 1000);
+
+            }
+        }
+    })
+</script>
+
+</body>
+</html>

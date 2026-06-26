@@ -1,0 +1,364 @@
+// 加载主题样式
+.loadThemeLess() {
+  & when (@doorLoadThemeBlue =true) {
+    @import "../theme/artblue/css.less";
+  }
+
+  & when (@doorLoadThemeRed =true) {
+    @import "../theme/red/css.less";
+  }
+
+  & when (@doorLoadThemeBlack =true) {
+    @import "../theme/black/css.less";
+  }
+}
+
+.loadThemeLess();
+
+#personBox {
+  height: 100%;
+
+  .userLogonBox {
+    height: 85%;
+
+    .userLogon2,
+    .userLogon3 {
+      display: none;
+    }
+
+    .userLogon1,
+    .userLogon2,
+    .userLogon3 {
+      height: 100%;
+    }
+
+    .userLogon2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+
+      .codeText {
+        margin-top: 1.22rem;
+        font-size: 1.39rem;
+        // color: #fff;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+
+        span {
+          margin-bottom: 0.5rem;
+        }
+      }
+
+      .userLogonCode {
+        // background-color: #fff;
+        border-radius: 0.7rem;
+        padding: 0.78rem;
+
+        #userLogonCode {
+          width: 12.63rem;
+          height: 12.63rem;
+        }
+      }
+    }
+
+    .userLogon3 {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+
+      .accountList {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 3.3rem;
+
+        &>div {
+          // color: #fff;
+          font-size: 1.39rem;
+          vertical-align: middle;
+          margin-bottom: 1.57rem;
+        }
+
+        .accountIcon,
+        .passwordIcon {
+          width: 1.57rem;
+          height: 1.57rem;
+          vertical-align: text-bottom;
+          margin-right: 0.5rem;
+          //   .background("@{imgurlNew}/accountIcon.png");
+          background-size: 100% 100%;
+          display: inline-block
+        }
+
+        .passwordIcon {
+          //   .background("@{imgurlNew}/passwordIcon.png");
+          background-size: 100% 100%;
+        }
+
+
+        input {
+          height: 3.48rem;
+          // border: 0.06rem solid fade(#fff, 40%);
+          // background-color: fade(#000,10%);
+          border-radius: 0.52rem;
+          padding-left: 1.74rem;
+          font-size: 1.39rem;
+          // color: #fff;
+          width: 36.87rem;
+          box-sizing: border-box;
+
+          &::-webkit-input-placeholder {
+            font-size: 1.39rem;
+            // color: fade(#fff,40%);
+          }
+        }
+      }
+
+      .accountBtn {
+        width: 36.87rem;
+        height: 3.48rem;
+        // background-color: #FFA200;
+        border-radius: 0.52rem;
+        // color: #fff;
+        font-size: 1.39rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    .userLogon1 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+
+      .faceIdentifyBox {
+        width: 43rem;
+        height: calc(43rem * 3 / 4);
+        // background-color: fade(#fff,20%);
+        padding: 0.87rem;
+        box-sizing: border-box;
+        border-radius: 0.87rem;
+
+        .faceIdentify {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .swipeBoxBg {
+          width: 13.91rem;
+          height: 13.91rem;
+          //   .background("@{imgurlNew}/faceIdentify.png");
+          background-size: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+
+          .arcBg {
+            width: 10.43rem;
+            height: 10.43rem;
+            // .background("@{imgurlNew}/arcBg.png");
+            background-size: 100%;
+            animation: rotate 1.5s linear infinite;
+          }
+
+          @keyframes rotate {
+            0% {
+              transform: rotate(0deg);
+            }
+
+            100% {
+              transform: rotate(360deg);
+            }
+          }
+
+          .swipeBg {
+            width: 6.96rem;
+            height: 0.09rem;
+            // .background("@{imgurlNew}/lineBg.png");
+            background-size: 100%;
+            position: absolute;
+            animation: move 1s linear infinite alternate;
+          }
+
+          @keyframes move {
+            0% {
+              top: 4rem;
+            }
+
+            100% {
+              top: 10rem;
+            }
+          }
+
+        }
+      }
+
+      .faceIdentifyText {
+        margin-top: 1.61rem;
+        font-size: 1.22rem;
+        // color: #FFA200;
+      }
+
+    }
+
+    .userLogon4 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      height: 100%;
+
+      .swipeBoxBg {
+        width: 13.91rem;
+        height: 13.91rem;
+        // .background("@{imgurlNew}/swipeBoxBg.png");
+        background-size: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+
+        .arcBg {
+          width: 10.43rem;
+          height: 10.43rem;
+          //   .background("@{imgurlNew}/arcBg.png");
+          background-size: 100%;
+          animation: rotate 1.5s linear infinite;
+        }
+
+        @keyframes rotate {
+          0% {
+            transform: rotate(0deg);
+          }
+
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+
+        .swipeBg {
+          width: 5.22rem;
+          height: 5.22rem;
+          //   .background("@{imgurlNew}/swipeBg.png");
+          background-size: 100%;
+          position: absolute;
+        }
+
+      }
+
+      .swipeText {
+        margin-top: 1.61rem;
+        font-size: 1.22rem;
+        // color: #FFA200;
+      }
+    }
+
+
+    .userLogonBottom {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 6.09rem;
+      box-sizing: border-box;
+      // background-color: fade(#000,30%);
+
+      .userLogonBtnBox {
+        // width: 42.22rem;
+        padding: 0 2rem;
+        height: 4rem;
+        border-radius: 0.52rem;
+        // border: 0.06rem solid fade(#fff,40%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+
+        .userLogonList {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 9.04rem;
+          height: 2.96rem;
+          flex-shrink: 0;
+
+          .userLogonImg {
+            width: 1.22rem;
+            height: 1.22rem;
+            margin-right: 0.52rem;
+            background-size: 100% !important;
+          }
+
+          .identify {
+            // .background("@{imgurlNew}/identify.png");
+          }
+
+          .Scan1 {
+            // .background("@{imgurlNew}/Scan1.png");
+          }
+
+          .lock1 {
+            // .background("@{imgurlNew}/lock1.png");
+          }
+
+          .swipe1 {
+            // .background("@{imgurlNew}/swipe1.png");
+          }
+        }
+
+        span {
+          font-size: 1.22rem;
+          // color: #fff;
+          opacity: .5;
+        }
+
+        .userLogonListActive {
+          position: relative;
+
+          // background: linear-gradient(270deg, fade(#ffa200,0%) 0%, fade(#ffa200,20%) 46%, fade(#ffa200,0%) 100%);
+          span {
+            // color: #FFA200;
+            opacity: 1;
+          }
+
+          &::after,
+          &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, 0);
+            width: 7.83rem;
+            height: 1px;
+            // background: linear-gradient(63deg, fade(#ffa200,0%) 0%, #FFA200 46%, fade(#ffa200,0%) 100%);
+          }
+
+          &::before {
+            bottom: 0;
+            top: auto;
+          }
+        }
+
+
+        .btnLine {
+          width: 1px;
+          height: 1.04rem;
+          // background: #FFFFFF;
+          opacity: 0.3;
+          margin: 0 0.3rem;
+          flex-shrink: 0;
+        }
+      }
+    }
+  }
+}

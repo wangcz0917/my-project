@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.room.mapper.AreaMapper">
+
+
+    <select id="findListByParams" resultType="com.deskmedia.business.room.entity.Area">
+
+        select * from tbl_area where 1=1
+
+        <if test="params.ids != null and params.ids.size() > 0">
+            AND PKID IN
+            <foreach item="item" index="index" collection="params.ids" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.areaParentId != null and params.areaParentId != ''">
+            and area_parent_id = #{params.areaParentId}
+        </if>
+
+
+    </select>
+</mapper>

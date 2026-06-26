@@ -1,0 +1,96 @@
+.red {
+    #userCenter {
+
+        .userCenterContent {
+            .userCenterMenu {
+                // border-right: 1px fade(#C73333, 15%) solid;
+                // background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0) 100%);
+
+                &::before {
+                    background: fade(#C73333, 15%);
+                }
+
+                ul {
+
+                    li {
+                        color: #666;
+
+                        &.active {
+                            span {
+                                color: var(--btn-default-bgcolor);
+                            }
+                        }
+
+                        &[data-type="userInfo"] {
+                            &::before {
+                                background-image: url("./images/icon00.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon01.png");
+                            }
+                        }
+
+                        &[data-type="userMeeting"] {
+                            &::before {
+                                background-image: url("./images/icon10.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon11.png");
+                            }
+                        }
+
+                        &[data-type="userFiles"] {
+                            &::before {
+                                background-image: url("./images/icon20.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon21.png");
+                            }
+                        }
+
+                        &[data-type="userTask"] {
+                            &::before {
+                                background-image: url("./images/icon30.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon31.png");
+                            }
+                        }
+
+                        &[data-type="userApprove"] {
+                            &::before {
+                                background-image: url("./images/icon40.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon41.png");
+                            }
+                        }
+
+                        &[data-type="sysConfig"] {
+                            &::before {
+                                background-image: url("./images/icon50.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon51.png");
+                            }
+                        }
+
+                        &::after {
+                            background: linear-gradient(to right, fade(#999, 0%), fade(#999, 40%), fade(#999, 0%));
+                        }
+                    }
+
+                    &>i {
+                        background: fade(#DF5858, 10%);
+                    }
+                }
+            }
+        }
+    }
+}

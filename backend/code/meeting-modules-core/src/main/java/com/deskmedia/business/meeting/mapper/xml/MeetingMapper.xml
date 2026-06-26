@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.MeetingMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.Meeting">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="tenant_id" property="tenantId" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="external_key" jdbcType="VARCHAR" property="externalKey"/>
+        <result column="meeting_template_id" jdbcType="CHAR" property="meetingTemplateId"/>
+        <result column="navigation_id" jdbcType="CHAR" property="navigationId"/>
+        <result column="meeting_name" jdbcType="VARCHAR" property="meetingName"/>
+        <result column="meeting_schedule" jdbcType="VARCHAR" property="meetingSchedule"/>
+        <result column="open_time" property="openTime"/>
+        <result column="close_time" property="closeTime"/>
+        <result column="real_open_time" property="realOpenTime"/>
+        <result column="real_close_time" property="realCloseTime"/>
+        <result column="introduction" jdbcType="VARCHAR" property="introduction"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="encrypt_level" jdbcType="INTEGER" property="encryptLevel"/>
+        <result column="originator" jdbcType="INTEGER" property="originator"/>
+        <result column="remind_type" jdbcType="INTEGER" property="remindType"/>
+        <!--参会人员，手动输入的人员数据-->
+        <result column="participants" jdbcType="VARCHAR" property="participants"/>
+        <result column="meeting_password" jdbcType="VARCHAR" property="meetingPassword"/>
+        <result column="ext1" jdbcType="VARCHAR" property="ext1"/>
+        <result column="ext2" jdbcType="VARCHAR" property="ext2"/>
+        <result column="ext3" jdbcType="VARCHAR" property="ext3"/>
+
+        <result column="creator" jdbcType="INTEGER" property="creator"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="updater" jdbcType="INTEGER" property="updater"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+        <result column="deleted" jdbcType="BOOLEAN" property="deleted"/>
+
+    </resultMap>
+
+
+
+    <sql id="meetingStatusSort">
+        CASE
+        WHEN ${alias}.status = 1 THEN 1
+        WHEN ${alias}.status = 5 THEN 2
+        WHEN ${alias}.status = 0 THEN 3
+        WHEN ${alias}.status = 9 THEN 4
+        WHEN ${alias}.status = 2 THEN 5
+        WHEN ${alias}.status = 10 THEN 6
+        WHEN ${alias}.status = 3 THEN 7
+        WHEN ${alias}.status = 4 THEN 8
+        WHEN ${alias}.status = 8 THEN 9
+        ELSE ${alias}.status
+        END AS sortStatus
+    </sql>
+
+    <select id="findMeetingListByParams" resultType="com.deskmedia.business.meeting.entity.Meeting">
+        SELECT t1.* FROM (
+        SELECT
+        m.*,
+        <include refid="meetingStatusSort"><property name="alias" value="m"/></include>
+        FROM tbl_meeting m
+        WHERE 1=1
+
+        <if test="params.meetingSearch != null and params.meetingSearch != ''">
+            and m.meeting_name like concat('%',#{params.meetingSearch},'%')
+        </if>
+
+        <if test="params.meetingIds != null and params.meetingIds.size() > 0">
+            AND m.PKID IN
+            <foreach item="item" index="index" collection="params.meetingIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <!-- 会议可能在多个会议室召开 -->
+        <if test="params.roomNos != null and params.roomNos.size() > 0">
+            and exists (SELECT 1 from tbl_room_meeting rmt where rmt.meeting_id = m.PKID and rmt.room_no in
+            <foreach item="item" index="index" collection="params.roomNos" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+            )
+        </if>
+
+        <if test="params.statuses != null and params.statuses.size() > 0">
+            AND m.status IN
+            <foreach item="item" index="index" collection="params.statuses" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.notStatuses != null and params.notStatuses.size() > 0">
+            and m.status not in
+            <foreach item="item" index="index" collection="params.notStatuses" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.openDate != null and params.openDate != ''">
+            and DATE_FORMAT(m.open_time,'%Y-%m-%d') &gt;= #{params.openDate}
+        </if>
+        <if test="params.closeDate != null and params.closeDate != ''">
+            and DATE_FORMAT(m.close_time,'%Y-%m-%d') &lt;= #{params.closeDate}
+        </if>
+
+        <if test="params.openTime != null and params.openTime != ''">
+            and DATE_FORMAT(m.open_time, '%Y-%m-%d %H:%i:%s') &gt;= #{params.openTime}
+        </if>
+        <if test="params.closeTime != null and params.closeTime != ''">
+            and DATE_FORMAT(m.close_time, '%Y-%m-%d %H:%i:%s') &lt;= #{params.closeTime}
+        </if>
+
+        <if test="params.type != null and params.type != ''">
+            AND m.type = #{params.type}
+        </if>
+        <if test="params.creatorId != null and params.creatorId != ''">
+            AND m.creator = #{params.creatorId}
+        </if>
+        <if test="params.originatorId != null and params.originatorId != ''">
+            AND m.originator = #{params.originatorId}
+        </if>
+
+        <if test="@com.deskmedia.base.BaseEntity@validPrimaryKey(params.meetingOwnUserId)">
+            AND (m.creator = #{params.meetingOwnUserId} OR m.originator = #{params.meetingOwnUserId})
+        </if>
+        <if test="@com.deskmedia.base.BaseEntity@validPrimaryKey(params.meetingAttendUserId)">
+            AND exists (select 1 from tbl_topic_user tpus where tpus.meeting_id = m.PKID and tpus.user_id = #{params.meetingAttendUserId})
+        </if>
+        <if test="@com.deskmedia.base.BaseEntity@validPrimaryKey(params.meetingRelatedUserId)">
+            AND (m.creator = #{params.meetingRelatedUserId} OR m.originator = #{params.meetingRelatedUserId} or exists (select 1 from tbl_topic_user tpus where tpus.meeting_id = m.PKID and tpus.user_id = #{params.meetingRelatedUserId}))
+        </if>
+        ) t1 ORDER BY t1.sortStatus ASC,t1.open_time desc
+
+    </select>
+
+    <select id="findMeetingListByMeetingDTO" resultType="com.deskmedia.business.meeting.entity.Meeting">
+        SELECT t1.* FROM (
+        SELECT
+        m.*,
+        <include refid="meetingStatusSort">
+            <property name="alias" value="m"/>
+        </include>
+        FROM tbl_meeting m
+        WHERE 1=1
+
+        <if test="meetingDTO.getMeetingName != null and meetingDTO.getMeetingName != ''">
+            and m.meeting_name like concat('%',#{meetingDTO.meetingName},'%')
+        </if>
+
+        <if test="meetingDTO.getMeetingIds != null and meetingDTO.getMeetingIds.size > 0">
+            AND m.PKID IN
+            <foreach item="item" index="index" collection="meetingDTO.getMeetingIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <!-- 会议可能在多个会议室召开 -->
+        <if test="meetingDTO.getRoomNos != null and meetingDTO.getRoomNos.size > 0">
+            and exists (SELECT 1 from tbl_room_meeting rmt where rmt.meeting_id = m.PKID and rmt.room_no in
+            <foreach item="item" index="index" collection="meetingDTO.getRoomNos" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+            )
+        </if>
+
+        <if test="meetingDTO.getMeetingStatuses != null and meetingDTO.getMeetingStatuses.size() > 0">
+            AND m.status IN
+            <foreach item="item" index="index" collection="meetingDTO.getMeetingStatuses" open="(" separator=","
+                     close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="meetingDTO.getOpenTime != null">
+            and DATE_FORMAT(m.open_time,'%Y-%m-%d') &gt;= #{meetingDTO.openTime}
+        </if>
+        <if test="meetingDTO.getCloseTime != null">
+            and DATE_FORMAT(m.close_time,'%Y-%m-%d') &lt;= #{meetingDTO.closeTime}
+        </if>
+
+        <if test="meetingDTO.getType != null and meetingDTO.getType != ''">
+            AND m.type = #{meetingDTO.type}
+        </if>
+
+        <if test="@com.deskmedia.base.BaseEntity@validPrimaryKey(meetingDTO.meetingOwnUserId)">
+            AND (m.creator = #{meetingDTO.meetingRelatedUserId} OR m.originator = #{meetingDTO.meetingOwnUserId})
+        </if>
+        <if test="@com.deskmedia.base.BaseEntity@validPrimaryKey(meetingDTO.meetingAttendUserId)">
+            AND exists (select 1 from tbl_topic_user tpus where tpus.meeting_id = m.PKID and tpus.user_id = #{meetingDTO.meetingAttendUserId})
+        </if>
+        ) t1 ORDER BY t1.sortStatus ASC,t1.open_time desc
+
+    </select>
+
+    <select id="findMeetingMaxSort" resultType="java.lang.Integer">
+        SELECT IFNULL(max(Sort), 0) + 1
+        FROM tbl_room_node_rel
+        WHERE room_no = #{roomNo}
+    </select>
+
+    <update id="updateByStatus">
+        UPDATE tbl_meeting t1 LEFT JOIN tbl_room_meeting rm
+        ON t1.pkid = rm.meeting_id SET t1.status = #{endedStatus}
+        WHERE rm.room_no = #{roomNo}
+          AND t1.status = #{progressStatus}
+    </update>
+
+    <select id="findMeetingByMinIntervalTime" resultMap="BaseResultMap">
+        SELECT
+        tm.*, MIN(ABS( TIMESTAMPDIFF( HOUR, tm.open_time, now( ) ) )-0) AS intervalTime
+        FROM
+        tbl_meeting tm left join tbl_room_meeting trm on tm.PKID = trm.meeting_id
+        left join tbl_boardroom tr on tr.room_no = trm.room_no
+        where
+        tm.type = #{mType}
+        and tr.status = #{rStatus}
+        and trm.room_no = #{roomNo}
+        and tm.status in
+        <foreach collection="mStatus" item="item" index="index" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        limit 1
+    </select>
+
+
+    <select id="getMeetingById" resultType="com.deskmedia.business.meeting.entity.Meeting">
+        select *
+        from tbl_meeting
+        where PKID = #{id}
+    </select>
+
+    <select id="findMeetingListByMeetingIds" resultType="com.deskmedia.business.meeting.entity.Meeting">
+        SELECT
+        *
+        FROM
+        tbl_meeting
+        WHERE
+        status = 2
+        <if test="meetingIds != null">
+            and PKID IN
+            <foreach item="item" index="index" collection="meetingIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        ORDER BY status ASC , real_close_time ASC
+    </select>
+
+    <select id="findExternalMeeting" resultType="com.deskmedia.business.meeting.entity.Meeting">
+        SELECT
+        tm.*
+        FROM
+        tbl_meeting tm
+        <where>
+            tm.status !=8 and tm.type=1
+            <if test="roomNo != null and roomNo != ''">
+                and exists (SELECT * from tbl_room_meeting rmt where mt.PKID = rmt.meeting_id and rmt.room_no =
+                #{roomNo})
+            </if>
+            <if test="externalKey != null and externalKey != ''">
+                and tm.external_key =#{externalKey}
+            </if>
+            <if test="meetingName != null and meetingName != ''">
+                and tm.meeting_name like concat ('%',#{meetingName,jdbcType=VARCHAR},'%')
+            </if>
+        </where>
+
+    </select>
+    <select id="findAttendMeetingListByParamsNew" resultType="com.deskmedia.business.meeting.entity.Meeting">
+        SELECT t1.*,
+        <include refid="meetingStatusSort">
+            <property name="alias" value="t1"/>
+        </include>
+        ,
+
+        FROM tbl_meeting t1
+
+        WHERE t1.type = ${@com.deskmedia.enumer.MeetingTypeEnum@ORDINARY.getValue}
+
+        <if test="params.meetingId != null and params.meetingId != ''">
+            and t1.pkid = #{params.meetingId}
+        </if>
+        <if test="params.type != null">
+            and t1.type=#{params.type}
+        </if>
+        <if test="params.meetingSearch != null and params.meetingSearch != ''">
+            and t1.meeting_name like concat('%',#{params.meetingSearch},'%')
+        </if>
+
+        <if test="params.openDate != null and params.openDate != ''">
+            and DATE_FORMAT(t1.open_time,'%Y-%m-%d') &gt;= #{params.openDate}
+        </if>
+        <if test="params.closeDate != null and params.closeDate != ''">
+            and DATE_FORMAT(t1.close_time,'%Y-%m-%d') &lt;= #{params.closeDate}
+        </if>
+
+        <if test="params.status != null">
+            and t1.status in
+            <foreach item="item" index="index" collection="params.status" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="params.notStatus != null">
+            and t1.status not in
+            <foreach item="item" index="index" collection="params.notStatus" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.roomNos != null and  params.roomNos.size() > 0">
+
+            and exists (
+            SELECT 1 FROM tbl_room_meeting rmt where rmt.meeting_id = t1.PKID and rmt.room_no in
+            <foreach item="item" index="index" collection="params.roomNos" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+            )
+        </if>
+
+
+
+        ORDER BY sortStatus ASC, t1.open_time desc
+    </select>
+
+
+    <update id="updateMeetingStatusByIds">
+        update tbl_meeting set status = #{status.value} where PKID in
+        <foreach item="item" index="index" collection="meetingIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </update>
+
+
+    <select id="findMeetingListByIds" resultType="com.deskmedia.business.meeting.entity.Meeting">
+        select * from tbl_meeting where PKID in
+        <foreach item="item" index="index" collection="meetingIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+
+    <select id="findMeetingListByRoomNosAndMeetingStatus" resultType="com.deskmedia.business.meeting.entity.Meeting">
+
+        SELECT * FROM tbl_meeting mt where 1=1
+        and exists (
+        SELECT 1 FROM tbl_room_meeting rmt where rmt.meeting_id = mt.PKID and rmt.room_no in
+        <foreach item="item" index="index" collection="roomNos" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        )
+        and mt.status in
+        <foreach item="item" index="index" collection="statuses" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+
+
+    </select>
+
+    <select id="getScheduleMeeting" resultType="com.deskmedia.business.meeting.entity.Meeting">
+        SELECT tm.*
+        FROM tbl_meeting tm
+                 LEFT JOIN tbl_meeting_detail tmd
+                           ON tm.PKID = tmd.meeting_id
+        WHERE tmd.ding_book_id = #{dingScheduleId} limit 1;
+    </select>
+    <select id="findProgressListByStatusAndNodeIds" resultType="com.deskmedia.business.meeting.entity.Meeting">
+
+        select mt.* from tbl_meeting mt where mt.status in
+        <foreach item="item" index="index" collection="meetingStatuses" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+
+        and exists(select 1 from tbl_topic_user tpus where tpus.meeting_id = mt.PKID and tpus.node_id in
+        <foreach item="item" index="index" collection="nodeIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        )
+    </select>
+
+    <select id="getRoomManagerMeetingList" resultType="com.deskmedia.business.meeting.entity.Meeting">
+        SELECT DISTINCT
+        m.*
+        FROM
+        tbl_meeting m
+        LEFT JOIN tbl_room_meeting r ON m.PKID = r.meeting_id
+        AND r.deleted = 0
+        LEFT JOIN tbl_boardroom br ON r.room_no = br.room_no
+        AND br.deleted = 0
+        LEFT JOIN tbl_room_user_rel rel ON br.room_no = rel.room_no
+        AND rel.user_id = #{userId}
+        WHERE
+        <if test="meetingIds != null and meetingIds.size() > 0">
+            m.PKID IN
+            <foreach item="item" index="index" collection="meetingIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        AND (
+        rel.user_id IS NOT NULL OR
+        m.creator = #{userId}
+        OR m.originator = #{userId}
+        OR m.type = 2
+        )
+    </select>
+
+    <select id="findMyMeetingListPageByParams" resultType="com.deskmedia.business.meeting.entity.Meeting">
+        SELECT t1.*,
+        <include refid="meetingStatusSort">
+            <property name="alias" value="t1"/>
+        </include>
+
+        FROM tbl_meeting t1
+        WHERE t1.type = ${@com.deskmedia.enumer.MeetingTypeEnum@ORDINARY.getValue}
+
+        <if test="params.meetingId != null and params.meetingId != ''">
+            and t1.pkid = #{params.meetingId}
+        </if>
+        <if test="params.type != null">
+            and t1.type=#{params.type}
+        </if>
+        <if test="params.meetingSearch != null and params.meetingSearch != ''">
+            and t1.meeting_name like concat('%',#{params.meetingSearch},'%')
+        </if>
+
+        <if test="params.openDate != null and params.openDate != ''">
+            and DATE_FORMAT(t1.open_time, '%Y-%m-%d') &gt;= #{params.openDate}
+        </if>
+        <if test="params.closeDate != null and params.closeDate != ''">
+            and DATE_FORMAT(t1.close_time, '%Y-%m-%d') &lt;= #{params.closeDate}
+        </if>
+
+        <if test="params.status != null">
+            and t1.status in
+            <foreach item="item" index="index" collection="params.status" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="params.notStatus != null">
+            and t1.status not in
+            <foreach item="item" index="index" collection="params.notStatus" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.roomNos != null and  params.roomNos.size() > 0">
+            and exists (
+            SELECT 1 FROM tbl_room_meeting rmt where rmt.meeting_id = t1.PKID and rmt.room_no in
+            <foreach item="item" index="index" collection="params.roomNos" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+            )
+        </if>
+        <if test="params.userId != null">
+            and exists(select 1 from tbl_topic_user tpus where tpus.meeting_id = t1.PKID and tpus.user_id = #{params.userId})
+        </if>
+        
+
+        ORDER BY sortStatus ASC, t1.open_time desc
+    </select>
+
+    <select id="getUserAttendMeetingList" resultType="com.deskmedia.business.meeting.entity.Meeting">
+        SELECT
+            t1.*
+        FROM
+            tbl_meeting t1
+                LEFT JOIN tbl_topic_user t2 ON t2.meeting_id = t1.PKID
+        WHERE
+            t2.user_id = #{userId}
+            and t2.deleted = 0
+            <if test="meetingIds != null">
+                and t1.PKID in
+                <foreach item="meetingId" index="index" collection="meetingIds" open="(" separator="," close=")">
+                    #{meetingId}
+                </foreach>
+            </if>
+        GROUP BY
+            t1.PKID
+    </select>
+</mapper>

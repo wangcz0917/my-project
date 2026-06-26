@@ -1,0 +1,108 @@
+.red {
+    #chatDiv {
+        background: #fff;
+
+        .chatDivTop {
+
+            &::before {
+                background: url("./images/toptag.png") no-repeat center;
+            }
+
+            span {
+                color: #fff;
+            }
+        }
+
+        .chatDivMain {
+
+            p {
+                color: #666666;
+            }
+
+            li {
+
+                label {}
+
+                div {
+                    background: #EDEDED;
+                    color: #333;
+
+                    &::before {
+                        border: 0.4rem transparent solid;
+                    }
+                }
+
+                &.boxL {
+                    label {
+                        box-shadow: 0 0 0 1px #E73E3F;
+                    }
+
+                    div {
+
+                        &::before {
+                            border-right-color: #eaeaea;
+                        }
+                    }
+                }
+
+                &.boxR {
+
+                    label {
+                        box-shadow: 0 0 0 1px #E73E3F;
+                    }
+
+                    div {
+                        color: #fff;
+                        background: #C73333;
+                        box-shadow: 0 0 1px 1px #C73333;
+
+                        &::before {
+                            border-left-color: #C73333;
+                        }
+                    }
+                }
+            }
+        }
+
+
+        .callIconBox {
+
+            &>div {
+
+                div {
+
+                    &:active {
+                        background: fade(#3C5365, 7%);
+                    }
+
+                    span {
+                        color: #666;
+                    }
+                }
+            }
+        }
+
+        .chatDivBottom {
+            border-top: 1px #F1DBDB solid;
+
+            textarea::placeholder {
+                color: #9E9E9E;
+            }
+
+            .chatDivBottomBtn {
+
+                &>div {
+
+                    &.sendBtn {
+                        background: var(--btn-default-bgcolor);
+                        color: #fff;
+
+                        i {
+                            background: url("./images/btagsend.png") no-repeat center;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

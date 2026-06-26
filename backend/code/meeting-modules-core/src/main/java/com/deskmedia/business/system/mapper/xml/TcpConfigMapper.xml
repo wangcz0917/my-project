@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.system.mapper.TcpConfigMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.system.entity.TcpConfig">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="no" jdbcType="VARCHAR" property="no"/>
+        <result column="uses" jdbcType="INTEGER" property="uses"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+        <result column="ip" jdbcType="VARCHAR" property="ip"/>
+        <result column="port" jdbcType="INTEGER" property="port"/>
+        <result column="encoding" jdbcType="INTEGER" property="encoding"/>
+        <result column="is_default" jdbcType="INTEGER" property="isDefault"/>
+        <result column="is_enable" jdbcType="INTEGER" property="isEnable"/>
+        <result column="custom" jdbcType="VARCHAR" property="custom"/>
+        <result column="config_data" jdbcType="VARCHAR" property="configData"/>
+        <result column="ext1" jdbcType="VARCHAR" property="ext1"/>
+
+    </resultMap>
+
+    <delete id="delAll" parameterType="java.util.Map">
+        delete from tbl_tcp_config WHERE pkid in
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+
+    </delete>
+
+
+    <select id="findRoomTCPConfig" resultType="com.deskmedia.business.system.entity.TcpConfig">
+        SELECT
+            t1.*
+        FROM
+            tbl_tcp_config t1
+            LEFT JOIN tbl_room_tcp_rel t2 ON t2.tcp_id = t1.PKID
+            AND t2.room_id = #{roomId}
+        WHERE
+            t1.uses = #{use}
+            AND t1.is_enable = 1
+        ORDER BY
+            t2.room_id DESC,
+            t1.is_default DESC
+
+    </select>
+
+    <select id="findTcpByRoomId" resultType="com.deskmedia.business.system.entity.TcpConfig">
+        SELECT
+            t1.*
+        FROM
+            tbl_tcp_config t1
+            LEFT JOIN tbl_room_tcp_rel t2 ON t2.tcp_id = t1.PKID
+        WHERE
+            t1.uses = #{use}
+            AND t2.room_id = #{roomId}
+            AND t1.is_enable = 1
+        ORDER BY
+            t2.room_id DESC,
+            t1.is_default DESC
+        LIMIT 1
+
+    </select>
+
+    <select id="findTCPConfigsByRoom" resultType="com.deskmedia.business.system.entity.TcpConfig">
+        SELECT
+            t1.*
+        FROM
+            tbl_tcp_config t1
+            LEFT JOIN tbl_room_tcp_rel t2 ON t2.tcp_id = t1.PKID
+        WHERE
+            t1.uses = #{use}
+            AND t2.room_id = #{roomId}
+            AND t1.is_enable = 1
+        ORDER BY
+            t2.room_id DESC,
+            t1.is_default DESC
+
+    </select>
+
+    <select id="findDefaultTCPConfig" resultType="com.deskmedia.business.system.entity.TcpConfig">
+        SELECT
+            t1.*
+        FROM
+            tbl_tcp_config t1
+            LEFT JOIN tbl_room_tcp_rel t2 ON t2.tcp_id = t1.PKID
+        WHERE
+            t1.uses = #{use}
+            AND t1.is_enable = 1
+            AND t1.is_default = 1
+        LIMIT 1
+    </select>
+
+    <select id="selectFuzzyName" resultType="com.deskmedia.business.system.entity.TcpConfig">
+        select * from tbl_tcp_config
+        where 1=1
+        <if test="boardroom.tName != null and boardroom.tName != ''">
+            and (name LIKE concat('%',(#{boardroom.tName}),'%'))
+        </if>
+
+        <if test="boardroom.tUse != null">
+            and uses = #{boardroom.tUse}
+        </if>
+        order by is_default desc
+    </select>
+
+    <update id="modifyTcpDefaultValue">
+        UPDATE tbl_tcp_config set is_default = 0 where is_default=1
+    </update>
+
+    <!--根据会议室新增或则修改的配置TCPId查询关联的iot按键板的集合数据-->
+    <select id="findRelationRoomTcpConfigByTcpIdList" resultMap="BaseResultMap">
+        SELECT * FROM tbl_tcp_config
+        WHERE uses = #{tUse}
+        <if test="tcpIdList != null and tcpIdList.size() > 0">
+            AND PKID IN
+            <foreach collection="tcpIdList" item="tcpId" open="(" separator="," close=")">
+                #{tcpId}
+            </foreach>
+        </if>
+    </select>
+
+</mapper>

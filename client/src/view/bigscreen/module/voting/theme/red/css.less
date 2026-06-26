@@ -1,0 +1,47 @@
+.red {
+
+    .votingDivMain {
+
+        .itemTitle {
+            // text-shadow: 0.15rem 0.3rem fade(#000, 15%);
+            color: #B00000;
+        }
+
+        .itemItem {
+
+            dl {
+
+                &::after {
+                    background-color: fade(#333, 20%);
+                }
+
+                dd {
+                    color: #C73333;
+                }
+
+                dt {
+                    color: #666666;
+                    border: 1px #FCE1E1 solid;
+                    background-color: fade(#FCE1E1, 30%);
+                }
+            }
+        }
+
+        .itemBottom {
+            background: #B00000;
+
+            span {
+
+                &.itemBottomStatus {
+                    color: #fff;
+                    // text-shadow: 0 0.2rem fade(#000, 5%);
+
+                    &::before,
+                    &::after {
+                        background: url("./images/tag.png") no-repeat center;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,59 @@
+.black {
+    #guideDiv {
+
+        #guideDivMain {
+
+            // 用户名区域
+            .guideDivMainTxt {
+                color: #fff;
+                text-shadow: 0 0.2rem 0.5rem fade(#000,15%);
+
+                // 用户名
+                &Username {
+
+                    .bgcolorH3(fade(#000,0%), fade(#000, 6%), fade(#000,0%));
+
+                    &::before,
+                    &::after {
+                        .bgcolorH3(fade(#fff,0%), fade(#fff,60%), fade(#fff,0%));
+                    }
+                }
+            }
+        }
+
+        #guideDivInto {
+
+            .guideDivIntoSlide {
+
+                i {
+
+                    &.cancel {
+                        background: url("./images/intoexittag.png") no-repeat center;
+                    }
+
+                    &.dianji {
+                        background: url("./images/intohandtag.png") no-repeat center;
+
+                        &::before {
+                            background-color: fade(#fff,15%);
+                            border: 8px fade(#fff,15%) solid;
+                        }
+                    }
+
+                    &.entering {
+                        background: url("./images/intogotag.png") no-repeat center;
+                    }
+                }
+            }
+
+            &.active {
+                box-shadow: 0 0 1em fade(#000,20%);
+                background: fade(#000,20%);
+
+                .guideDivIntoSlide {
+                    background: url("./images/intobg.png") no-repeat center;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,51 @@
+.black {
+    .datePicker-container {
+        background-color: fade(#000,70%);
+
+        .kdp-box {
+            background-color: #FFFFFF;
+
+            .kdp-header-container {
+                color: #fff;
+            }
+
+            .kdp-content-container {
+
+                .year-container,
+                .month-container,
+                .date-container,
+                .hour-container,
+                .minute-container {
+
+                    &::after {
+                        background-color: fade(#2a86f0, 10%);
+                    }
+
+                    .year-swiper-container,
+                    .month-swiper-container,
+                    .date-swiper-container,
+                    .hour-swiper-container,
+                    .minute-swiper-container {
+                        background: linear-gradient(to bottom, fade(#999,0%), fade(#999,10%), fade(#999,0%));
+
+                        .swiper-slide {
+                            opacity: .1;
+                            color: #333;
+
+                            &.swiper-slide-active {
+                                color: var(--btn-default-bgcolor);
+                                opacity: 1;
+                            }
+
+                            &.swiper-slide-prev,
+                            &.swiper-slide-next {
+                                color: #999;
+                                opacity: 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

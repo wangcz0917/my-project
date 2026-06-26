@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.screenlayout.mapper.LayoutTemplateMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.screenlayout.entity.LayoutTemplate">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="tenant_id" property="tenantId" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="temp_name" jdbcType="VARCHAR" property="tempName"/>
+        <result column="temp_type" jdbcType="INTEGER" property="tempType"/>
+        <result column="show_element_colll" jdbcType="INTEGER" property="showElementColll"/>
+        <result column="background_img" jdbcType="VARCHAR" property="backgroundImg"/>
+        <result column="create_type" jdbcType="INTEGER" property="createType"/>
+        <result column="is_default" jdbcType="INTEGER" property="isDefault"/>
+        <result column="external_key" jdbcType="VARCHAR" property="externalKey"/>
+        <result column="is_secret" jdbcType="INTEGER" property="isSecret"/>
+
+    </resultMap>
+
+    <select id="findLayoutTemplateByParams" resultMap="BaseResultMap">
+
+        SELECT * from tbl_layout_template where deleted=0
+
+        <if test="params.search != null and params.search != ''">
+            AND temp_name LIKE concat('%',#{params.search},'%')
+        </if>
+
+        <if test="params.createType != null">
+
+            AND create_type = #{params.createType}
+        </if>
+
+        order by is_default DESC, create_time asc
+
+    </select>
+
+    <select id="findLayoutTemplateByMeetingId" resultMap="BaseResultMap">
+        SELECT
+            LT.*
+        FROM
+            tbl_meeting_layout_template MT
+            LEFT JOIN tbl_layout_template LT ON MT.template_id = LT.PKID
+        WHERE
+            MT.meeting_id=#{meetingId}
+    </select>
+
+    <select id="findTemplateByMeetingId" resultMap="BaseResultMap">
+        SELECT
+            LT.*
+        FROM
+            tbl_meeting_layout_template MT
+            LEFT JOIN tbl_layout_template LT ON MT.template_id = LT.PKID
+        WHERE
+            MT.meeting_id=#{meetingId}
+            AND temp_type != 2
+        LIMIT 1
+    </select>
+
+    <select id="findLayoutTemplateByType" resultMap="BaseResultMap">
+        SELECT * from tbl_layout_template where temp_type = #{type}
+    </select>
+
+    <update id="updateLayoutTemplateNotDefault">
+        UPDATE tbl_layout_template SET is_default = 0 WHERE temp_type = #{type} AND is_default = 1
+    </update>
+
+    <select id="getAfterTemplateIdByMeetingId" resultType="java.lang.String">
+         SELECT
+            LT.PKID pkid
+        FROM
+            tbl_layout_template LT
+            LEFT JOIN tbl_meeting_layout_template MT ON LT.PKID = MT.template_id
+        WHERE
+             LT.temp_type = 2 AND MT.meeting_id = #{meetingId}
+         ORDER BY LT.is_default DESC
+         LIMIT 1
+    </select>
+    <!--查询到默认前后屏幕模板-->
+    <select id="getDefaultScreenTemplate" resultMap="BaseResultMap">
+        (select * from tbl_layout_template where temp_type=1 ORDER BY is_default DESC LIMIT 1)
+          UNION
+        (select * from tbl_layout_template where temp_type=2 ORDER BY is_default DESC LIMIT 1)
+    </select>
+
+    <select id="getDefaultBeforeScreenTemplate" resultMap="BaseResultMap">
+        select * from tbl_layout_template where temp_type != 2 ORDER BY is_default DESC, temp_type ASC LIMIT 1
+    </select>
+
+    <select id="getDefaultAfterScreenTemplate" resultMap="BaseResultMap">
+        select * from tbl_layout_template where temp_type = 2 ORDER BY is_default DESC LIMIT 1
+    </select>
+
+	<select id="getDefaultBigScreenTemplate" resultMap="BaseResultMap">
+        SELECT
+        *
+        FROM tbl_layout_template
+        WHERE
+            temp_type = 3
+        ORDER BY is_default DESC LIMIT 1
+    </select>
+
+
+
+    <select id="findBackgroundByMeetingId" resultType="java.lang.String">
+         SELECT
+         LT.background_img
+         FROM
+         tbl_layout_template LT
+         LEFT JOIN tbl_meeting_layout_template MT ON MT.template_id = LT.PKID
+         AND MT.meeting_id = #{meetingId}
+         WHERE
+         LT.temp_type = 1
+         ORDER BY
+         LT.is_default DESC
+         LIMIT 1
+    </select>
+
+    <!--获取前屏与墨水屏的模板数据-->
+    <select id="findScreenTemplateByParams" resultMap="BaseResultMap">
+        SELECT * from tbl_layout_template where 1 = 1
+        <if test="params.createType != null">
+            AND create_type = #{params.createType}
+        </if>
+
+        <if test="tempTypes != null">
+            AND temp_type IN
+            <foreach collection="tempTypes" item="tempType" open="(" separator="," close=")">
+                #{tempType}
+            </foreach>
+        </if>
+
+        order by is_default DESC
+    </select>
+
+
+
+
+
+    <select id="getLayoutTemplateByIds" resultType="com.deskmedia.business.screenlayout.entity.LayoutTemplate">
+        SELECT
+        *
+        FROM tbl_layout_template
+        WHERE
+        pkid IN
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+
+    </select>
+
+    <select id="queryLayoutTempByTempTypes" resultMap="BaseResultMap">
+        SELECT
+        *
+        FROM tbl_layout_template
+        WHERE
+        create_type = 1
+        <if test="tempTypes!=null and tempTypes.size()>0">
+            AND temp_type IN
+            <foreach collection="tempTypes" item="tempType" open="(" close=")" separator=",">
+                #{tempType}
+            </foreach>
+        </if>
+    </select>
+    <select id="getDefaultLayoutTemplate" resultType="com.deskmedia.business.screenlayout.entity.LayoutTemplate">
+        SELECT * FROM tbl_layout_template where is_default = 1 and  temp_type = #{tempType} ORDER BY update_time DESC LIMIT 1
+    </select>
+    <select id="findTemplateByMeetingIdAndType" resultType="com.deskmedia.business.screenlayout.entity.LayoutTemplate">
+
+        SELECT * FROM tbl_layout_template lt where lt.temp_type = #{tempType}
+        AND exists(select 1 from tbl_meeting_layout_template mlt where mlt.meeting_id = #{meetingId} and mlt.template_id = lt.PKID)
+
+    </select>
+
+    <select id="findSpecialLayoutInfos" resultType="com.deskmedia.dto.UserLayoutTempInfoDTO">
+        ( SELECT
+              tu.pkid AS tu_PKID,
+                  tu.*,
+              u.pkid AS u_PKID,
+                  u.*,
+              lt.pkid AS lt_PKID,
+                  lt.*,
+              TRUE AS isTablePlate
+          FROM
+              tbl_room_node_rel rnr
+                  LEFT JOIN tbl_room_node_rel rnr2 ON rnr2.pkid = rnr.related_room_node_id
+                  LEFT JOIN tbl_node n ON rnr.node_id = n.pkid
+                  LEFT JOIN tbl_topic_user tu ON tu.node_id = rnr2.node_id
+                  LEFT JOIN tbl_user u ON tu.user_id = u.pkid
+                  LEFT JOIN tbl_layout_template lt ON rnr.layout_template_id = lt.pkid
+          WHERE
+              1 = 1
+            AND tu.topic_id = #{topicId}
+            <if test="userIds != null">
+                AND tu.user_id IN
+                <foreach collection="userIds" item="userId" open="(" separator="," close=")">
+                    #{userId}
+                </foreach>
+            </if>
+            AND rnr.is_enable = 1
+            AND rnr2.is_enable = 1
+            AND n.node_type != 10
+		AND rnr.room_no IN ( SELECT rm.room_no FROM tbl_meeting m LEFT JOIN tbl_room_meeting rm ON m.pkid = rm.meeting_id WHERE rm.meeting_id = #{meetingId} )
+        ) UNION
+        (
+            SELECT
+                tu.pkid AS tu_PKID,
+                    tu.*,
+                u.pkid AS u_PKID,
+                    u.*,
+                lt.pkid AS lt_PKID,
+                    lt.*,
+                FALSE AS isTablePlate
+            FROM
+                tbl_room_node_rel rnr
+                    LEFT JOIN tbl_topic_user tu ON tu.node_id = rnr.node_id
+                    LEFT JOIN tbl_user u ON tu.user_id = u.pkid
+                    LEFT JOIN tbl_layout_template lt ON rnr.layout_template_id = lt.pkid
+            WHERE
+                rnr.layout_template_id IS NOT NULL
+              AND tu.topic_id = #{topicId}
+              <if test="userIds != null">
+                AND tu.user_id IN
+                  <foreach collection="userIds" item="userId" open="(" separator="," close=")">
+                    #{userId}
+                  </foreach>
+              </if>
+              AND rnr.is_enable = 1
+              AND rnr.room_no IN ( SELECT rm.room_no FROM tbl_meeting m LEFT JOIN tbl_room_meeting rm ON m.pkid = rm.meeting_id WHERE rm.meeting_id = #{meetingId} )
+        )
+    </select>
+
+    <select id="getNewFrontDefaultTemplate" resultMap="BaseResultMap">
+        SELECT * FROM tbl_layout_template WHERE temp_type = 16 AND is_default = 1 AND deleted = 0 LIMIT 1
+    </select>
+</mapper>

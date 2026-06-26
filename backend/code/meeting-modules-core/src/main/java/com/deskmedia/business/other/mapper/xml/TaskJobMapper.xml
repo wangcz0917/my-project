@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.other.mapper.TaskJobMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.other.entity.TaskJob">
+        <!--
+          WARNING - @mbg.generated
+        -->
+        <result column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="rel_id" jdbcType="CHAR" property="relId"/>
+        <result column="task_id" jdbcType="CHAR" property="taskId"/>
+        <result column="rel_type" jdbcType="INTEGER" property="relType"/>
+        <result column="task_type" jdbcType="INTEGER" property="taskType"/>
+    </resultMap>
+
+    <delete id="deleteTakJobByRelId">
+        delete from tbl_task_job where rel_id in
+        <foreach collection="relIds" open="(" close=")" item="item" separator=",">
+            #{item}
+        </foreach>
+    </delete>
+</mapper>

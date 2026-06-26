@@ -1,0 +1,202 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+.boxDiv {
+    .size(100%, 100%);
+    .positionTL();
+    z-index: -1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity @animteTimeSmall;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+        z-index: 199999;
+    }
+
+    &>div.boxMain {
+        min-width: 30%;
+        .middle1();
+        background: #fff;
+        // box-shadow: inset 0 0.5em 1em fade(#000,15%);
+        border-radius: var(--box-radius);
+
+        .boxMainTop {
+            display: none
+        }
+
+        .boxMainClose {
+            width: 2rem;
+            height: 2rem;
+            position: absolute;
+            right: 0.5rem;
+            top: 0.1rem;
+            background-size: 65% !important;
+        }
+
+        div.boxMaintag {
+            .size(auto, 3.8rem);
+            // min-width: 420px;
+            margin: 1.5rem auto 1rem;
+            // background: url("./images/tag.png") no-repeat center;
+            .contain();
+        }
+
+        div.boxMainTxt {
+            padding: 0 2rem 1.6rem;
+            // color: #5a5a5a;
+            font-size: var(--font-size-x24);
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        div.boxMainBtn {
+            padding: 0 1rem;
+            margin-bottom: 1.5rem;
+            .box();
+            .boxCenter();
+
+            li {
+                min-width: 6.2rem;
+                height: 2.3rem;
+                text-align: center;
+                font-size: var(--font-size-x24);
+                border-radius: var(--box-radius);
+                background: var(--btn-cancel-bgcolor);
+                margin: 0 0.6rem;
+                .box();
+                .boxVCenter();
+                .boxCenter();
+
+                &.default {
+                    background: var(--btn-default-bgcolor);
+                }
+
+                &.warning {
+                    background: var(--btn-warning-bgcolor);
+                }
+
+                &.danger {
+                    background: var(--btn-danger-bgcolor);
+                }
+
+                &.ok {
+                    background: var(--btn-ok-bgcolor);
+                }
+
+                &:active {
+                    transform: translateY(2px);
+                }
+            }
+        }
+    }
+
+    &.info {
+        div.boxMaintag {
+            // background: url("./images/taginfo.png") no-repeat center;
+        }
+    }
+
+    &.warning {
+        div.boxMaintag {
+            // background: url("./images/tagwarning.png") no-repeat center;
+        }
+    }
+
+    &.error {
+        div.boxMaintag {
+            // background: url("./images/tagerror.png") no-repeat center;
+        }
+    }
+
+    &.password {
+        div.boxMaintag {
+            background: none;
+        }
+
+        .boxMainTop {
+            height: 2.1rem;
+
+            display: flex !important;
+            align-items: center;
+            justify-content: flex-start;
+            border-radius: var(--box-radius) var(--box-radius) 0 0;
+            margin-bottom: 1.85rem;
+            padding-left: 0.7rem;
+            font-size: var(--font-size-x22);
+
+            .boxMainTopI {
+                .size(0.96rem, 0.96rem);
+                margin-right: 0.45rem;
+                .contain();
+            }
+        }
+
+        .boxMaintag {
+            display: none
+        }
+
+        .boxMainTxt {
+            .boxMainTxtBox {
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                height: 2.22rem;
+                border: 0.04rem solid fade(#000, 20%);
+                border-radius: var(--box-radius);
+                padding: 0 0.85rem;
+                font-weight: 400;
+                color: #333333;
+                overflow: hidden;
+
+                div {
+                    font-size: var(--font-size-x20);
+                    margin-right: 0.58rem;
+                    flex-shrink: 0;
+                    letter-spacing: 0;
+                }
+
+                input {
+                    height: 100%;
+                    flex: 1;
+                    border: 0;
+                    font-size: var(--font-size-x20);
+                }
+            }
+        }
+
+    }
+
+    &.progress {
+
+        .boxMainTxt {
+            padding-bottom: 1rem !important;
+
+            .progressText {
+                margin-top: 0.5rem
+            }
+        }
+    }
+
+    &>div.boxDivBg {
+        .size(100%, 100%);
+        .positionTL();
+        background: fade(#000, 25%);
+        z-index: -1;
+    }
+}

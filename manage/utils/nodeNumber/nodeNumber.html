@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="jquery-1.8.2.min.js"></script>
+</head>
+
+<body>
+
+<input type="password" name="encryptKey" id="encryptKey" placeholder="请输入密匙" autocomplete="off"/>
+<input type="text" name="maxNum" id="maxNum" placeholder="请输入终端数量" autocomplete="off"/>
+
+<input value="提交" placeholder="提交" type="button" id="subBtn"/><span id="msg" style="color: red;"></span>
+
+<script>
+
+  $("#subBtn").click(function () {
+
+    var encryptKey = $("#encryptKey").val();
+    var maxNum = $("#maxNum").val();
+
+    $.post("http://127.0.0.1:8074/node/getNodeNumberCode", {"encryptKey": encryptKey, "maxNum": maxNum}, function (res) {
+
+      if (res.code == 0) {
+        alert("终端数量码：" + res.data);
+      } else {
+        alert(res.msg)
+      }
+
+    }, "json");
+
+  });
+
+</script>
+
+
+</body>
+</html>

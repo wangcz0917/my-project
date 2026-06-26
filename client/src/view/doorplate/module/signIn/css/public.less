@@ -1,0 +1,51 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@doorLoadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@doorLoadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@doorLoadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#loadDiv {
+    width: 100%;
+    height: 80%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    span {
+        display: block;
+
+        &.loadDivLogo {
+            .size(100%, 2rem);
+            margin-bottom: 1rem;
+            // background: url("../images/logo.png") no-repeat center;
+            .contain();
+        }
+
+        &.loadDivTxt {
+            .size(100%, 3rem);
+            text-align: center;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            font-weight: bold;
+            // color: #fff;
+        }
+
+        &.loadDivBg {
+            .size(100%, 65%);
+            margin-top: 1rem;
+            // background: url("../images/loading.png") no-repeat center;
+            .contain();
+        }
+    }
+}

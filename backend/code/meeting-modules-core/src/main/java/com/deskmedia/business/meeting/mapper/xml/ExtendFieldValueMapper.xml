@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.ExtendFieldValueMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.ExtendFieldValue">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="property_id" jdbcType="CHAR" property="propertyId"/>
+        <result column="business_id" jdbcType="CHAR" property="businessId"/>
+        <result column="value" jdbcType="VARCHAR" property="value"/>
+
+    </resultMap>
+    <update id="deleteExtendFieldValueByBusinessIds">
+        update tbl_extend_field_value set deleted = 1 where business_id in
+        <foreach item="item" index="index" collection="businessIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </update>
+    <select id="findExtendFieldValueListByPropertyIds" resultType="com.deskmedia.business.meeting.entity.ExtendFieldValue">
+        select * from tbl_extend_field_value where property_id in
+        <foreach item="item" index="index" collection="propertyIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+
+    </select>
+
+    <select id="findExtendFieldValueListByBusinessId" resultType="com.deskmedia.business.meeting.entity.ExtendFieldValue">
+        select * from tbl_extend_field_value where business_id = #{businessId}
+    </select>
+    <select id="findExtendFieldValueListByBusinessIdsAndPropertyIds" resultType="com.deskmedia.business.meeting.entity.ExtendFieldValue">
+        select * from tbl_extend_field_value where business_id in
+        <foreach item="item" index="index" collection="businessIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        and property_id in
+        <foreach item="item" index="index" collection="propertyIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+    <select id="findExtendFieldValueListByBusinessIds" resultType="com.deskmedia.business.meeting.entity.ExtendFieldValue">
+        select * from tbl_extend_field_value where business_id in
+        <foreach item="item" index="index" collection="businessIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+</mapper>

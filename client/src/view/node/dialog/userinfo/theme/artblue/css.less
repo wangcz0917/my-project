@@ -1,0 +1,91 @@
+.artblue {
+    #userInfo {
+
+        &>div.userInfoDiv {
+
+            &>div.userInfoDivClose {
+                background: url("./images/closebtn.png") no-repeat center;
+            }
+
+            &>div.userInfoDivMain {
+                background: #007cd5 url("./images/bg.png") no-repeat bottom center;
+
+                div.userInfoDivMainImg {
+
+                    span {
+
+                        label {
+
+                            div{
+                                background-color: #CFE6FF;
+                                border: 0.04rem solid #FFFFFF;
+                                color: #2A86F0;
+                            }
+
+                        }
+                    }
+                }
+
+                div.userInfoDivMainMain {
+
+                    div.userInfoDivMainName {
+                        color: #fff;
+                    }
+
+                    div.userInfoDivMainItem {
+
+                        &>li {
+                            &.itemHoster i {
+                                background: url("./images/hoster.png") no-repeat center;
+                            }
+
+                            &.itemRank i {
+                                background: url("./images/rank.png") no-repeat center;
+                            }
+
+                            &.itemCompany i {
+                                background: url("./images/company.png") no-repeat center;
+                            }
+                        }
+                    }
+
+                    i.signTag {
+                        background: url("./images/sign.png") no-repeat center;
+                    }
+                }
+            }
+
+            div.userInfoDivBtn {
+                li {
+                    color: #fff;
+
+                    &.userExitBtn {
+                        background: var(--btn-danger-bgcolor);
+                        box-shadow: 0 4px 10px fade(#fc902b, 30%);
+                    }
+
+                    &.userSignBtn {
+                        background: var(--btn-edit-bgcolor);
+                        box-shadow: 0 4px 10px fade(#015197, 20%)
+                    }
+
+                    &.userDetailBtn {
+                        background: var(--btn-default-bgcolor);
+                        box-shadow: 0 4px 10px fade(#2a86f0, 30%);
+                    }
+
+                    &.userSendBtn {
+                        background: var(--btn-default-bgcolor);
+                        box-shadow: 0 4px 10px fade(#2a86f0, 30%);
+                    }
+
+                }
+            }
+        }
+
+        &>div.userInfoBg {
+            background: fade(#000, 25%);
+        }
+    }
+
+}

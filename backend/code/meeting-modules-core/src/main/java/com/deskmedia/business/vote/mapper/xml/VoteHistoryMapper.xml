@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.vote.mapper.VoteHistoryMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.vote.entity.VoteHistory">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="vote_id" jdbcType="CHAR" property="voteId"/>
+        <result column="vote_item_id" jdbcType="CHAR" property="voteItemId"/>
+        <result column="vote_user_id" jdbcType="CHAR" property="voteUserId"/>
+        <result column="node_id" jdbcType="CHAR" property="nodeId"/>
+        <result column="score" jdbcType="DECIMAL" property="score"/>
+
+    </resultMap>
+
+    <select id="findVoteHistoryByVoteIdAndUserId" resultMap="BaseResultMap">
+        select *
+        from tbl_vote_history
+        where vote_id = #{voteId}
+          and vote_user_id = #{userId}
+    </select>
+
+    <select id="findCountVoteHistoryByVoteIdAndItemId" resultType="java.lang.Integer">
+        SELECT
+        COUNT(t1.vote_id)
+        FROM
+        tbl_vote_history t1
+        LEFT OUTER JOIN tbl_vote vote1_ ON t1.vote_id = vote1_.PKID
+        WHERE
+        vote1_.PKID = #{voteId}
+        AND t1.vote_item_id = #{itemId}
+        <if test="askOffAndExcludeUserIds != null and askOffAndExcludeUserIds.size > 0">
+            and t1.vote_user_id not in
+            <foreach collection="askOffAndExcludeUserIds" open="(" close=")" item="userId" separator=",">
+                #{userId}
+            </foreach>
+        </if>
+        GROUP BY
+        t1.vote_id
+    </select>
+
+
+    <delete id="delUserIdAll" parameterType="java.util.Map">
+        delete from tbl_vote_history WHERE vote_user_id IN
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+
+    </delete>
+
+    <select id="findVoteHistoryListByVoteId" resultMap="BaseResultMap">
+        select *
+        from tbl_vote_history
+        where vote_id = #{voteId}
+          and vote_item_id = #{itemId}
+        ORDER BY score ASC
+    </select>
+
+    <!--根据人员id与投票id集合查询存在的投票id集合 -->
+    <select id="findExistVoteIdsByUserIdAndVoteIds" resultType="java.lang.String" parameterType="java.lang.String">
+        select DISTINCT vote_id from tbl_vote_history where 1=1
+        and vote_id in
+        <foreach item="item" index="index" collection="voteIdList" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        and vote_user_id = #{userId}
+    </select>
+
+
+
+    <select id="findVoteHistoryListByVoteIdAndAskOffAndExcludeUserIds" resultMap="BaseResultMap">
+        select * from tbl_vote_history where vote_id = #{voteId}
+        <if test="askOffAndExcludeUserIds != null and askOffAndExcludeUserIds.size > 0">
+            and vote_user_id not in
+            <foreach collection="askOffAndExcludeUserIds" separator="," item="userId" open="(" close=")">
+                #{userId}
+            </foreach>
+        </if>
+    </select>
+
+</mapper>

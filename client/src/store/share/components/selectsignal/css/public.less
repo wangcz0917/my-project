@@ -1,0 +1,86 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#signalBox {
+    width: 25rem;
+    min-width: none;
+    height: 18rem;
+    top: calc(50% - 9rem);
+    left: calc(50% - 12.5rem);
+
+    #signalSelect {
+        .box();
+        overflow-y: hidden;
+        overflow-x: auto;
+        padding-bottom: 2rem;
+        .boxCenter();
+
+        .signalDiv {
+            .box();
+            .boxV();
+            .boxVCenter();
+            .boxCenter();
+            float: left;
+            width: 9rem;
+            margin-left: 1rem;
+            padding: 1rem;
+            // border: 1px solid fade(#999, 30%);
+            border-radius: var(--box-big-radius);
+            box-sizing: border-box;
+            position: relative;
+
+            &::before {
+                content: '';
+                width: 1.5rem;
+                height: 1.5rem;
+                // background-color: red;
+                .contain();
+                display: block;
+                margin: 0 0.5rem 0.5rem;
+            }
+
+            &::after {
+                content: '';
+                width: 1rem;
+                height: 1rem;
+                position: absolute;
+                bottom: -1.5rem;
+                left: 50%;
+                margin-left: -0.5rem;
+                // background-color: red;
+                .contain();
+                display: block;
+            }
+
+            &:last-child {
+                margin-right: 1rem;
+            }
+
+            .roomName {
+                // height: 1.5em;
+                font-size: var(--font-size-x24);
+                // color: #333;
+                font-weight: bold;
+            }
+
+            &.active {
+                // background-color: fade(#2A86F0, 10%);
+                // border: 1px solid #2A86F0;
+            }
+        }
+    }
+}

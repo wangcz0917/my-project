@@ -1,0 +1,62 @@
+.artblue {
+    .boxDiv {
+
+        &>div.boxMain {
+            box-shadow: 0 0.3rem 0.5rem fade(#000, 30%);
+
+
+            .boxMainClose {
+                background: url("./images/close.png") no-repeat center;
+            }
+
+            div.boxMaintag {
+                background: url("./images/taginfo.png") no-repeat center;
+            }
+
+            div.boxMainTxt {
+                color: #333;
+            }
+        }
+
+        &.loading {
+            div.boxMaintag {
+                background-image: url("./images/tagloading.gif") !important;
+            }
+        }
+
+        &.info {
+            div.boxMaintag {
+                background-image: url("./images/taginfo.png") !important;
+            }
+        }
+
+        &.warning {
+            div.boxMaintag {
+                background-image: url("./images/tagwarning.png") !important;
+            }
+        }
+
+        &.error {
+            div.boxMaintag {
+                background-image: url("./images/tagerror.png") !important;
+            }
+        }
+
+        div.boxMainBtn {
+            li {
+                color: #fff;
+            }
+        }
+
+        &.password {
+
+            .boxMainTop {
+                background: #007edb;
+
+                .boxMainTopI {
+                    background-image: url("./images/boxMainTopI.png") !important;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,206 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#taskHistoryInfo {
+
+    .formBoxMain {
+        padding: 0;
+    }
+
+    .historyList {
+        margin: 0 1.54rem;
+        box-sizing: border-box;
+
+        .itemLi {
+            // border-bottom: 1px solid fade(#999,30%);
+
+            &.active {
+                .itemLiTopBtnIcon {
+                    transform: rotate(90deg);
+                }
+            }
+
+            .itemLiTop {
+                .box();
+                .boxVCenter();
+                margin: 1rem 0;
+
+                .itemLiTopMain {
+                    .boxNum();
+                    .box();
+                    .boxVCenter();
+
+                    .itemLiTopMainImg {
+                        width: 2rem;
+                        height: 2rem;
+                        margin-right: 0.5rem;
+                        .contain();
+                        border-radius: 50%;
+                    }
+
+
+                    .itemLiTopMainTxt {
+                        .box();
+                        .boxV();
+                        .boxCenter();
+                        margin-right: 3rem;
+
+                        .itemLiTopMainTxtTitle {
+                            font-size: var(--font-size-x24);
+                            font-weight: bold;
+                            // color: #222;
+                            .boxNum();
+                            line-height: 1.2;
+                            padding: 0.3rem 0;
+                            word-break: break-all;
+                        }
+
+                        .itemLiTopMainTxtmore {
+                            .box();
+                            // .boxCenter();
+
+                            &>span {
+                                font-size: var(--font-size-x20);
+                                // color: #999;
+                                .box();
+                                .boxCenter();
+
+                                &::before {
+                                    content: "";
+                                    width: 0.8rem;
+                                    height: 0.8rem;
+                                    .contain();
+                                    display: block;
+                                    margin-right: 0.3rem;
+                                }
+
+                                &::after {
+                                    content: "";
+                                    width: 1px;
+                                    height: 0.8rem;
+                                    display: block;
+                                    margin: 0 0.5rem;
+                                }
+
+                                &:last-child::after {
+                                    display: none;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .itemLiTopBtn {
+                    width: 2rem;
+                    height: 100%;
+
+                    .itemLiTopBtnIcon {
+                        width: 2rem;
+                        height: 2rem;
+                        background-size: 60% !important;
+                    }
+                }
+
+            }
+
+            .itemLiMainF {
+                // background-color: fade(#d0d0d0, 15%);
+
+                .historyContentList {
+                    margin: 0 1rem;
+                    padding: 1rem 0;
+                    // border-bottom: 1px solid #F2F2F2;
+
+                    &:last-child {
+                        border-bottom: none;
+                    }
+                }
+
+                .notHistoryContent {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    // color: #ccc;
+                    font-size: var(--font-size-x20);
+
+                    .notDataImg {
+                        width: 2rem;
+                        height: 2rem;
+                        margin-bottom: 1rem;
+                        background-size: 100% 100% !important;
+                        background-repeat: no-repeat;
+                        // background-image: url("../images/notDate.png");
+                    }
+                }
+
+                .contentHead {
+                    display: flex;
+                    align-items: center;
+                    margin-bottom: 0.46rem;
+                    .box();
+                    .boxVCenter();
+
+                    &>span {
+                        font-size: var(--font-size-x20);
+                        // color: #999;
+                        .box();
+                        .boxCenter();
+
+                        &::before {
+                            content: "";
+                            width: 0.8rem;
+                            height: 0.8rem;
+                            .contain();
+                            display: block;
+                            margin-right: 0.3rem;
+                        }
+
+                        &::after {
+                            content: "";
+                            width: 1px;
+                            height: 0.8rem;
+                            display: block;
+                            margin: 0 0.5rem;
+                        }
+
+                        &:last-child::after {
+                            display: none;
+                        }
+                    }
+                }
+
+                .contentText {
+                    // color: #333333;
+                    font-size: var(--font-size-x22);
+                    line-height: 1.5;
+                }
+            }
+        }
+    }
+
+    .status0 {
+        // color: #19D300;
+    }
+
+    .status1 {
+        // color: #FC912B;
+    }
+
+    .status2 {
+        // color: #2A86F0;
+    }
+}

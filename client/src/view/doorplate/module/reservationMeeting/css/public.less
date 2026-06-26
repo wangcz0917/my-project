@@ -1,0 +1,262 @@
+// 加载主题样式
+.loadThemeLess() {
+  & when (@doorLoadThemeBlue =true) {
+    @import "../theme/artblue/css.less";
+  }
+
+  & when (@doorLoadThemeRed =true) {
+    @import "../theme/red/css.less";
+  }
+
+  & when (@doorLoadThemeBlack =true) {
+    @import "../theme/black/css.less";
+  }
+}
+
+.loadThemeLess();
+
+#reservationMeetingBox {
+  padding: 4.2rem 5.48rem 0 5.48rem;
+
+  .reservationList {
+    margin-bottom: 3.17rem;
+
+    input {
+      height: 3.48rem;
+      // border: 0.06rem solid fade(#fff, 40%);
+      // background-color: fade(#000,10%);
+      border-radius: 0.52rem;
+      padding-left: 1.74rem;
+      font-size: 1.39rem;
+      // color: #fff;
+      width: 100%;
+
+      &::-webkit-input-placeholder {
+        font-size: 1.39rem;
+        // color: fade(#fff,40%);
+      }
+    }
+
+    .reservation {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.57rem;
+
+      .reservationNmaeIcon,
+      .reservationDateIcon,
+      .reservationTimeIcon {
+        width: 1.57rem;
+        height: 1.57rem;
+        margin-right: 0.7rem;
+        // .background("@{imgurlNew}/reservationNmaeIcon.png");
+        background-size: 100% 100%;
+        display: inline-block
+      }
+
+      .reservationDateIcon {
+        // .background("@{imgurlNew}/reservationDateIcon.png");
+        background-size: 100% 100%;
+      }
+
+      .reservationTimeIcon {
+        // .background("@{imgurlNew}/reservationTimeIcon.png");
+        background-size: 100% 100%;
+      }
+    }
+
+    .reservationTitle {
+
+      span:nth-child(1) {
+        font-size: 1.39rem;
+        // color: #fff;
+        margin-right: 0.7rem;
+      }
+
+      span:nth-child(2) {
+        font-size: 1.04rem;
+        // color: #fff;
+        opacity: 0.5;
+      }
+
+    }
+
+
+    .weekBox {
+      .weekListBox {
+        display: flex;
+
+        .weekList {
+          width: 9.22rem;
+          height: 4.35rem;
+          border-radius: 0.52rem;
+          // border: 0.06rem solid fade(#fff,40%);
+          // color: #FFFFFF;
+          font-size: 1.22rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          margin-right: 0.52rem;
+          box-sizing: border-box;
+
+          .weekText1 {
+            font-size: 0.87rem;
+            margin-top: 0.17rem;
+          }
+        }
+
+        .weekListActive {
+          // background: linear-gradient(180deg, fade(#372300, 10%) 0%, fade(#2e1d00, 13%) 100%);
+          // box-shadow: inset 0rem 0rem 1.3rem 0rem fade(#ffa200,60%);
+          // border: 0.06rem solid fade(#ffa200,60%);
+          // color: #FFA200;
+          box-sizing: border-box;
+        }
+      }
+    }
+  }
+
+
+  .rBtnBox {
+    display: flex;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 6.13rem;
+    // background-color: fade(#000, 20%);
+    padding: 0.19rem 0;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+
+    .btnClose,
+    .btnSend {
+      width: 17.39rem;
+      height: 4rem;
+      // color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+    }
+
+    .btnClose {
+      margin-right: 2.09rem;
+      // .background("@{imgurlNew}/btnCloseBg.png");
+    }
+
+    .btnSend {
+      // color: #FFA200;
+      // .background("@{imgurlNew}/btnSendBg.png");
+    }
+  }
+
+  .rTimeBox {
+    display: flex;
+
+    #rTimePeriodBox {
+      width: 100%;
+      height: 4.45rem;
+      -webkit-box-flex: 1;
+      -moz-box-flex: 1;
+      -ms-flex: 1;
+      -o-box-flex: 1;
+      box-flex: 1;
+      overflow: hidden;
+      margin-right: 0.52rem;
+      display: flex;
+
+      .roomTimeList {
+        width: 4.35rem;
+        height: 4.35rem;
+        // background: fade(#fff, 10%);
+        border-radius: 0.7rem;
+        margin-right: 0.87rem;
+        margin-bottom: 0.87rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        // color: #fff;
+        flex-shrink: 0;
+
+        .roomTime {
+          font-size: 1.22rem;
+        }
+
+        .roomTimePM {
+          font-size: 0.87rem;
+        }
+
+      }
+
+      .expiration {
+        // color: fade(#fff, 30%);
+        border: none !important;
+      }
+
+      .selectedLi {
+        // background: linear-gradient(180deg, fade(#372300, 10%) 0%, fade(#2e1d00, 13%) 100%);
+        // box-shadow: inset 0rem 0rem 1.3rem 0rem fade(#ffa200,60%);
+        // border: 1px solid fade(#ffa200, 60%);
+        // color: #FFA200;
+        box-sizing: border-box;
+      }
+
+      .occupied {
+        // color: #FFA200;
+        // background: fade(#ffa200,10%);
+      }
+
+    }
+
+    #rTimeBtnleft,
+    #rTimeBtnRight {
+      display: inline-block;
+      width: 4.25rem;
+      height: 4.35rem;
+      line-height: 4.35rem;
+      text-align: center;
+      flex-shrink: 0;
+      // border: 0.06rem solid fade(#fff, 40%);
+      border-radius: 0.52rem;
+      box-sizing: border-box;
+      position: relative;
+      // background-color: fade(#fff,10%);
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 1.22rem;
+        height: 1.22rem;
+        // .background("@{imgurlNew}/arrow.png");
+        background-size: 100% 100%;
+      }
+    }
+
+    #rTimeBtnleft {
+      margin-right: 0.52rem;
+
+    }
+
+    #rTimeBtnRight {
+      transform: rotate(180deg);
+
+      &::after {
+        // .background("@{imgurlNew}/arrow.png");
+        background-size: 100% 100%;
+      }
+    }
+
+    .rTimeBtnleftActive {
+      opacity: 0.3;
+    }
+  }
+
+}

@@ -1,0 +1,284 @@
+.red {
+
+    #summaryBox {
+        background-color: fade(#e7e9eb,50%);
+        color: #333;
+
+        .summaryBoxTop {
+            background-color: rgba(199, 51, 51, 1);
+            border-bottom: 1px #F2F4F4 solid;
+
+            .summaryBoxTopStatus {
+                &::before {
+                    opacity: 0.2;
+                }
+            }
+
+            .summaryBoxTopTitle {
+                color: #fff;
+
+                .summaryBoxTopTitleText {
+                     &.show-decoration {
+                         position: relative; // 通常需要为伪元素设置position
+
+                    &::after {
+                        background: url("./images/more.png") no-repeat center;
+                    }
+                  }
+                }
+            }
+        }
+
+        .topBtn {
+            .topBarClose {
+                background: fade(#000,5%) url("./images/close.png") no-repeat center;
+            }
+        }
+
+        .summaryBoxMainBtn>div{
+            background: #FFFFFF;
+            box-shadow: 0rem -0.3rem 0.67rem 0rem rgba(0,0,0,0.1);
+            color: #666666;
+            &.startVioce>div{
+                background: url("./images/startVioce.png") no-repeat center;
+            }
+            &.endVioce>div{
+                background: url("./images/endVioce.png") no-repeat center;
+            }
+            &.showVioce>div{
+                background: url("./images/showVioce.png") no-repeat center;
+            }
+        }
+
+        .summaryBoxMain {
+
+            &>div {
+                background-color: #fff;
+
+                .summaryBoxMainItem {
+                    border-bottom: 1px fade(#333333,10%) solid;
+
+                    .summaryBoxMainItemTop {
+
+                        .summaryBoxMainItemUser {
+
+                            &::before {
+                                background-image: linear-gradient(to bottom, #ff8282, #df5858);
+                                color: #fff;
+                            }
+
+                            span {
+                                color: #666666;
+                            }
+                        }
+
+                        .summaryBoxMainItemReg{
+                            color: rgba(199, 51, 51, 1);
+                        }
+
+                        .summaryBoxMainItemEdit {
+
+                            span {
+
+                                &.summaryBoxMainItemEditUser {
+                                    &::before {
+                                        background: url("./images/info.png") no-repeat center;
+                                    }
+                                }
+
+                                &.summaryBoxMainItemEditAdd {
+                                    &::before {
+                                        background: url("./images/add.png") no-repeat center;
+                                    }
+
+                                    &::after {
+                                        background-color: fade(#333333,20%);
+                                    }
+
+                                }
+
+                                &.summaryBoxMainItemEditDel {
+                                    &::before {
+                                        background: url("./images/del.png") no-repeat center;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .summaryBoxMainItemBAdd,.summaryBoxMainItemBMerge{
+                        background: #FFFFFF;
+                        border: 0.04rem solid rgba(51,51,51,0.1);
+                    }
+
+                    .summaryBoxMainItemBAdd{
+                        background: #fff url("./images/summaryBoxMainItemBAdd.png") no-repeat center;
+                        background-size: 60%;
+                    }
+
+                    .summaryBoxMainItemBMerge{
+                        background: #fff url("./images/summaryBoxMainItemBMerge.png") no-repeat center;
+                        background-size: 60%;
+                    }
+
+
+                    .summaryBoxMainItemTxtContent {
+                        color: #333;
+                        .activeBg{
+                            background: rgba(199, 51, 51, 0.3);
+                        }
+                        .activeBgColor{
+                            background: rgba(199, 51, 51, 0.3);
+                        }
+                       
+                    }
+                }
+            }
+        }
+
+        .summaryBoxPlay {
+            background-color: #fff;
+            box-shadow: 0 0 1rem fade(#000,10%);
+
+            .summaryBoxPlayTool {
+
+                .audio-player {
+
+                    #playPauseBtn {
+                        box-shadow: 0 0 0 1px fade(#df5858,70%);
+                        background: url("./images/play.png") no-repeat 0.6rem center;
+
+                        &.play {
+                            background: url("./images/pause.png") no-repeat center center;
+                        }
+                    }
+
+                    #timeSlider {
+                        background: linear-gradient(fade(#df5858,30%), fade(#df5858,30%)) no-repeat;
+                    }
+
+                    input[type=range]::-ms-thumb,
+                    input[type=range]::-moz-range-thumb,
+                    input[type=range]::-webkit-slider-thumb,
+                    input[type=range]::-ms-fill-lower,
+                    input[type=range]::-ms-fill-upper {
+                        background: #fff;
+                        box-shadow: inset 0 0 0 0.3rem var(--btn-default-bgcolor), 0 0 0.5rem var(--btn-default-bgcolor);
+                    }
+
+                    input[type=range]::-ms-track,
+                    input[type=range]::-moz-range-track,
+                    input[type=range]::-webkit-slider-runnable-track {
+                        background-color: fade(#000,5%);
+                    }
+                }
+            }
+
+            .summaryBoxPlayBtn {
+                background: #fff url("./images/hide.png") no-repeat center;
+                box-shadow: 0 -0.3rem 0.3rem fade(#000,10%);
+
+                &.hide {
+                    box-shadow: 0 0.3rem 0.3rem fade(#000,10%);
+                }
+
+            }
+
+            .summaryBoxPlayMin {
+                background-color: #fff;
+                box-shadow: 0 0 0.3rem fade(#000,10%);
+
+                #summaryBoxPlayMinBtn {
+                    box-shadow: 0 0 0 1px fade(#df5858,70%);
+                    background: url("./images/play.png") no-repeat 0.6rem center;
+
+                    &.play {
+                        background: url("./images/pause.png") no-repeat center center;
+                    }
+
+                    &::after {
+                        border: 0.5rem #fff solid;
+                    }
+                }
+            }
+        }
+
+        .summaryBoxTopic {
+            background-color: #F2F4F4;
+
+            // &>div {
+
+                & .itemLiTitle {
+                    background: #C73333;
+                    box-shadow: inset 0.04rem 0.04rem 0.04rem 0rem #FF0000;
+                    border: 0.04rem solid #FFE2E2;
+                    color: #FFFFFF;
+                    // background-color: fade(#006DBC, 70%);
+
+                    &>i {
+                        &::before {
+                            // border: 1rem fade(#000, 10%) solid;
+                        }
+                    }
+
+                }
+
+                & .itemLiMore {
+                    // background: fade(#005C9E, 70%);
+                    // color: fade(#fff, 70%);
+                }
+            // }
+
+            & .userCon{
+                color: #333333;
+                background: rgba(255,255,255,0.75);
+                box-shadow: 0rem 0rem 0.3rem 0rem rgba(199,51,51,0.15);
+                border-radius: 0rem 0rem 0rem 0rem;
+                border: 0.04rem solid #F1DBDB;
+            }
+
+            .itemLi {
+                // background-color: #fff;
+
+                // div {
+                //     &:nth-child(n+2) {
+                //         color: #999;
+                //     }
+                // }
+            }
+        }
+
+        .summaryBoxRightBox{
+            
+            background: #FFFFFF;
+            box-shadow: 0px -8px 18px 0px rgba(0, 0, 0, 0.1);
+            color: #666666;
+            
+            .summaryBoxRightBoxItem{
+                border-bottom: 0.01rem solid  rgba(51,51,51,0.1);
+                
+                .addTop{
+                    background: url("./images/addTop.png") no-repeat center center;
+                }
+                .addBotton{
+                    background: url("./images/addBotton.png") no-repeat center center;
+                }
+                .mergeTop{
+                    background: url("./images/mergeTop.png") no-repeat center center;
+                }
+                .mergeBotton{
+                    background: url("./images/mergeBotton.png") no-repeat center center;
+                }
+                .subsection{
+                    background: url("./images/subsection.png") no-repeat center center;
+                }
+                .deleteS{
+                    background: url("./images/deleteS.png") no-repeat center center;
+                }
+                .deleteP{
+                    background: url("./images/deleteP.png") no-repeat center center;
+                }
+            }
+        }
+    }
+}

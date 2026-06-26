@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.tasktopic.mapper.TaskTopicSeatsUserMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.tasktopic.entity.TaskTopicSeatsUser">
+        <id property="pkid" column="PKID" jdbcType="CHAR"/>
+        <result property="taskTopicId" column="task_topic_id" jdbcType="CHAR"/>
+        <result property="userId" column="user_id" jdbcType="CHAR"/>
+    </resultMap>
+
+
+    <delete id="delSeatsUserByTaskTopicIds">
+        DELETE FROM tbl_task_topic_seats_user
+        <where>
+            <if test="taskTopicIds != null and taskTopicIds.size()>0">
+                task_topic_id IN
+                <foreach item="item" index="index" collection="taskTopicIds" open="(" separator="," close=")">
+                    <if test="(index % 999) == 998">
+                        NULL ) OR task_topic_id IN (
+                    </if>
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </delete>
+    <select id="getSeatsUserByTaskTopicIds" resultType="com.deskmedia.business.tasktopic.entity.TaskTopicSeatsUser">
+        SELECT
+        ttsu.*,
+        u.nickName
+        FROM
+            tbl_task_topic_seats_user ttsu
+                LEFT JOIN tbl_user u ON ttsu.user_id = u.PKID
+        <where>
+            <if test="taskTopicIds != null and taskTopicIds.size()>0">
+                ttsu.task_topic_id IN
+                <foreach item="item" index="index" collection="taskTopicIds" open="(" separator="," close=")">
+                    <if test="(index % 999) == 998">
+                        NULL ) OR ttsu.task_topic_id  IN (
+                    </if>
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </select>
+    <select id="getTaskTopicSeatsUserByTaskTopicId" resultType="com.deskmedia.business.tasktopic.entity.TaskTopicSeatsUser">
+        SELECT
+        ttsu.*,
+        u.nickName
+        FROM
+        tbl_task_topic_seats_user ttsu
+        LEFT JOIN tbl_user u ON ttsu.user_id = u.PKID
+        WHERE
+        ttsu.task_topic_id = #{topicId}
+    </select>
+
+
+    <delete id="deleteByTaskTopicIdAndUserIds">
+        DELETE FROM tbl_task_topic_seats_user
+        <where>
+            task_topic_id = #{taskTopicId}
+<!--            <if test="userIds != null and userIds.size()>0">-->
+<!--                And UserId IN-->
+<!--                <foreach item="item" collection="userIds" open="(" separator="," close=")">-->
+<!--                    #{item}-->
+<!--                </foreach>-->
+<!--            </if>-->
+        </where>
+    </delete>
+
+</mapper>

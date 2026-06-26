@@ -1,0 +1,88 @@
+.red {
+    #userDiv {
+
+        .userDivMain {
+
+            .userDivMainDiv {
+                .swiper-slide {
+
+                    li {
+                        color: #333;
+                        background: fade(#FFFFFF, 75%);
+                        box-shadow: 0 0 8px 0 fade(#C73333, 15%), inset 0 0 0 1px #F1DBDB;
+
+                        &>div {
+
+                            &:first-child {
+                                .size(4rem, 4rem);
+                                border-radius: 50%;
+                                border: 1px #E73E3F solid;
+                                // box-shadow: 0 0 8px 0 fade(#C73333, 15%);
+
+                                div{
+                                    background-color: #FFF7F7;
+                                    border: 0.04rem solid #FFFFFF;
+                                    color: #C73333;
+                                }
+                            }
+
+                            &:nth-child(2) {
+                                &>span {
+                                    color: #666;
+
+                                    .tag {
+                                        color: #C73333;
+                                    }
+
+                                    &.userName {
+                                        color: #333;
+                                    }
+
+                                    .userHoster::before {
+                                        background: url("./images/hoster.png") no-repeat center;
+                                    }
+
+                                    .userRank::before {
+                                        background: url("./images/rank.png") no-repeat center;
+                                    }
+
+                                    &.userCompany::before {
+                                        background: url("./images/company.png") no-repeat center;
+                                    }
+
+                                    .userHoster::after {
+                                        background-color: fade(#000, 20%);
+                                    }
+                                }
+                            }
+                        }
+
+                        &.signYes::after {
+                            color: #fff;
+                            background-color: #ff9000;
+                        }
+
+                        &.signNo::after {
+                            color: #fff;
+                            background-color: fade(#333, 20%);
+                        }
+                    }
+                }
+            }
+
+            .userDivMainTag {
+                i {
+                    background: url("./images/usernum.png") no-repeat center;
+                }
+
+                span {
+                    color: #333;
+                }
+
+                span.userDivMainTagNum {
+                    color: #C73333;
+                }
+            }
+        }
+    }
+}

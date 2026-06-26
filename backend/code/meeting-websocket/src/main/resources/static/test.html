@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title></title>
+	<meta charset="utf-8" />
+    <script src="js/jquery.min.js"></script>
+    <script src="js/communication.js?weeew2"></script>
+    <script>
+        var _commSocket;
+        $(function () {
+            _commSocket = $().wsc({
+                onOpen: function () {
+                    $('#tips').text('链接正常！');
+                    $('#txtReceiveContent').val("链接正常\r\n" + $('#txtReceiveContent').val());
+                },
+                onMess: function (evt) {
+                    if (evt.data) {
+                        try {
+                            var _command = JSON.parse(evt.data);
+                            if (_command) {
+                                $('#txtReceiveContent').val(new Date().toDateString() + ":【" + _command.CommandHeader.Visitor.User + "】" + _command.CommandData.Data.DataMarking + "---------" + decodeURI(_command.CommandData.Data.DataContent) + "\r\n" + $('#txtReceiveContent').val());
+
+                                if ($('#txtReceiveContent').val().length > 15000) {
+                                    $('#txtReceiveContent').val("");
+                                }
+
+                                $("#txtRNum").val(parseInt($("#txtRNum").val()) + 1);
+                            }
+                        }
+                        catch (e) {
+                            $('#txtReceiveContent').val(evt.data);
+                        }
+                    }
+                },
+                onClose: function () {
+                    $('#tips').text('已经关闭');
+                    $('#txtReceiveContent').val("已经关闭\r\n" + $('#txtReceiveContent').val());
+                }
+            });
+
+
+            $("#conn").click(function () {
+                var visitor = {
+                    "Room": $("#txtRoom").val(),
+                    "Meeting": $("#txtMeeting").val(),
+                    "Node": $("#txtNode").val(),
+                    "User": $("#txtUser").val()
+                };
+                _commSocket.connect(visitor);
+
+                $('#tips').text('完成连接');
+                $('#txtReceiveContent').val("完成连接\r\n" + $('#txtReceiveContent').val());
+            })
+
+            $('#send').click(function () {
+                var room = $("#txtRoomLimit").val();
+                var meeting = $("#txtMeetingLimit").val();
+                var users = $("#txtUserLimit").val().split(",");
+                var nodes = $("#txtNodeLimit").val().split(",");
+
+                _commSocket.sendTo_Room_Meeting_Nodes_Users("Test", $('#content').val(), room, meeting, users, nodes);
+            });
+
+            $('#btnSend_Storage').click(function () {
+                _commSocket.sendStorage("Test", $('#content').val());
+            });
+
+            $('#btnReceive_Storage').click(function () {
+                _commSocket.receiveStorage();
+            });
+
+            $("#btnReceive").unbind("click").click(function () {
+                _commSocket.receive();
+            });
+
+            $("#btnReplace").unbind("click").click(function () {
+                _commSocket.replace();
+            });
+
+            $('#close').click(function () {
+                _commSocket.close();
+            });
+
+            /*------------------------------------------------------------------------*/
+
+            $("#btnStartLoopSend_Identity_Storage").unbind("click").click(function () {
+            });
+
+            $("#closeLoopSend").unbind("click").click(function () {
+            });
+
+            $("#loopSend").unbind("click").click(function () {
+            });
+        })
+    </script>
+</head>
+<body>
+    <div> 
+        当前会议室：
+        <input id="txtRoom" type="text" value="DEFAULT" />        
+        当前会议：
+        <input id="txtMeeting" type="text" value="0" />
+    </div>
+    <div>        
+        当前终端：
+        <input id="txtNode" type="text" value="0" />
+        当前用户：
+        <input id="txtUser" type="text" value="0" />
+    </div>
+
+    <div style="color:royalblue; line-height:45px">限制【逗号分隔】
+        </div>
+        <div>
+            会议室限制：
+            <input id="txtRoomLimit" type="text" />
+            会议限制：
+            <input id="txtMeetingLimit" type="text" />
+        </div>
+        <div>
+            终端限制：
+            <input id="txtNodeLimit" type="text" />
+            用户限制：
+            <input id="txtUserLimit" type="text" />
+        </div>
+        <div>
+            <input id="conn" type="button" value="连接" />
+            <input id="close" type="button" value="关闭" />
+            <span id="tips"></span>
+            <input id="content" type="text" />
+            <input id="send" type="button" value="发送" />
+            <input id="btnReceive" type="button" value="接收" />
+            <input id="btnSend_Storage" type="button" value="发送&存储" />
+            <input id="btnReceive_Storage" type="button" value="接收&历史" />
+            <input id="loopSend" type="button" value="循环" />
+            <input id="btnStartLoopSend_Identity_Storage" type="button" value="循环累加发送&存储" Val="0" Step="1" StartVal="0" />
+            <input id="closeLoopSend" type="button" value="关闭循环" />
+            <input id="btnReplace" type="button" value="释放" />
+            <br />
+            <textarea id="txtReceiveContent" style=" width:500px;height:300px"></textarea>
+            接收次数：<input id="txtRNum" type="text" style="width:40px" value="0" />
+            <br />
+
+            <input id="btnClear" type="button" onclick="$('#txtReceiveContent').val('');$('#txtRNum').val('0')" value="清除内容" />
+        </div>
+</body>
+</html>

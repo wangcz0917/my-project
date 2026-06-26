@@ -1,0 +1,104 @@
+.artblue {
+    #login {
+
+        .loginMain {
+
+            .loginMainDiv {
+
+                .loginMainDivBox {
+                    background: #fff;
+
+                    .loginLeft {
+
+                        .loginLeftTitle {
+                            .sysTitle {
+                                color: #333;
+                            }
+
+                            .sysVersion {
+                                color: #fff;
+                                background-color: #FF9000;
+                            }
+                        }
+
+                        .loginLeftTxt {
+                            color: #333;
+                            opacity: 0.5;
+                        }
+
+                        .loginLeftImg {
+                            background: url("./images/tag.png") no-repeat center;
+                        }
+                    }
+
+                    .loginForm {
+
+                        &::before {
+                            .bgcolorS3(fade(#286df6, 0%), #286BF6, fade(#286df6, 0%));
+                            opacity: 0.2;
+                        }
+
+                        form {
+                            &>label {
+                                color: #2A86F0;
+
+                                &::before,
+                                &::after {
+                                    background: url("./images/titletag.png") no-repeat center;
+                                }
+                            }
+
+                            &>div {
+
+                                &>label {
+                                    color: #333;
+                                }
+
+                                &.loginFormName label::before {
+                                    background: url("./images/user.png") no-repeat center;
+                                }
+
+                                &.loginFormWord label::before {
+                                    background: url("./images/word.png") no-repeat center;
+                                }
+
+                                &.loginFormName span,
+                                &.loginFormWord span {
+
+                                    border: 1px #DFDFDF solid;
+
+                                    input {
+                                        color: #333;
+
+                                        &::-webkit-input-placeholder {
+                                            color: #DFDFDF;
+                                        }
+                                    }
+                                }
+
+                                &.loginFormBtn {
+                                    color: #fff;
+                                    background: var(--btn-default-bgcolor);
+                                    opacity: 0.5;
+
+                                    &.active {
+                                        opacity: 1;
+
+                                        &:active {
+                                            opacity: 0.8;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .loginOther {
+                    // color: #aeaecc;
+                    color: #fff;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,32 @@
+.artblue {
+    .news {
+        background: fade(#000, 50%);
+        border: 1px fade(#fff, 30%) solid;
+
+        &>i {
+            border-top-color: fade(#000, 50%);
+        }
+
+        &>div.newsClose {
+            background: url("./images/close.png") no-repeat center;
+        }
+
+        &>div.newsMain {
+            color: #fff;
+
+            div.newsMainTxt {
+                color: fade(#fff, 80%);
+            }
+
+            div.newsMainT {
+                color: fade(#fff, 50%);
+
+                &>label {
+                    &>i {
+                        background: url("./images/look.png") no-repeat center;
+                    }
+                }
+            }
+        }
+    }
+}

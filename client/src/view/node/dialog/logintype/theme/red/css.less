@@ -1,0 +1,55 @@
+.red {
+    #loginType {
+
+        &>div.loginTypeMain {
+            background: #fff;
+            box-shadow: 0 0.5em 1em fade(#000, 30%);
+
+            div.loginTypeMaintag {
+
+                i {
+                    background: url("./images/tag.png") no-repeat center;
+                }
+            }
+
+
+
+            div.loginTypeMainBtn {
+
+                li {
+                    background: #fff;
+                    color: #cd4748;
+                    // box-shadow: 0 0.2em 0.5em fade(#000,20%);
+                    border: 1px fade(#fea3a3, 50%) solid;
+
+                    &.card {
+                        i {
+                            background: url("./images/card.png") no-repeat center;
+                        }
+                    }
+
+                    &.face {
+                        i {
+                            background: url("./images/face.png") no-repeat center;
+                        }
+                    }
+
+                    &.hand {
+                        i {
+                            background: url("./images/hand.png") no-repeat center;
+                        }
+                    }
+
+                    &:active {
+                        background: #fc7878;
+                        color: #fff;
+                    }
+                }
+            }
+        }
+
+        &>div.loginTypeBg {
+            background: fade(#000, 25%);
+        }
+    }
+}

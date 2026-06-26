@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.vote.mapper.VoteItemMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.vote.entity.VoteItem">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="vote_id" jdbcType="CHAR" property="voteId"/>
+        <result column="item_name" jdbcType="VARCHAR" property="itemName"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="is_default" jdbcType="INTEGER" property="isDefault"/>
+
+    </resultMap>
+
+    <delete id="delAll">
+        delete from tbl_vote_item WHERE vote_id IN
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+    </delete>
+
+    <select id="findDefaultItem" resultMap="BaseResultMap" parameterType="java.lang.String">
+        select *
+        from tbl_vote_item
+        where vote_id = #{voteId}
+          and is_default = 1
+        order by pkid desc limit 1
+    </select>
+
+    <select id="findVoteItemHistoryByVoteId" resultType="java.util.Map" parameterType="java.lang.String">
+        SELECT
+        CASE t1.vote_item_id WHEN -2 THEN '赞成' WHEN -1 THEN '反对' WHEN 0 THEN '弃权' ELSE IFNULL(t2.item_name,'') END as ItemName,
+        COUNT(t1.vote_item_id) as count
+        FROM tbl_vote_history t1
+        left join tbl_vote_item t2 on t2.PKID = t1.vote_item_id
+        WHERE t1.vote_id =#{voteId}
+        <if test="askOffAndExcludeUserIds != null and askOffAndExcludeUserIds.size > 0">
+            and t1.vote_user_id not in
+            <foreach collection="askOffAndExcludeUserIds" separator="," open="(" close=")" item="userId">
+                #{userId}
+            </foreach>
+        </if>
+        GROUP BY t1.vote_item_id
+    </select>
+
+
+    <resultMap id="findVoteItemByVoteIdMap" type="com.deskmedia.business.vote.entity.VoteItem">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="vote_id" jdbcType="CHAR" property="voteId"/>
+        <result column="item_name" jdbcType="VARCHAR" property="itemName"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="is_default" jdbcType="INTEGER" property="isDefault"/>
+        <result column="vote_count" jdbcType="INTEGER" property="voteCount"/>
+    </resultMap>
+
+    <select id="findVoteItemByVoteId" resultMap="findVoteItemByVoteIdMap" parameterType="java.lang.String">
+
+        SELECT t1.*,
+               count(t2.PKID) AS vote_count
+        FROM tbl_vote_item t1
+                 LEFT JOIN tbl_vote_history t2 ON t2.vote_item_id = t1.PKID
+        WHERE t1.vote_id = #{voteId}
+        GROUP BY t1.PKID
+
+    </select>
+
+    <!--根据投票的id获取投票项集合信息-->
+    <select id="findVoteItemListByVoteId" resultMap="BaseResultMap" parameterType="java.lang.String">
+        select * from tbl_vote_item where vote_id = #{voteId} order by sort asc
+    </select>
+
+    <select id="findVoteItemByVoteIds" resultType="com.deskmedia.business.vote.entity.VoteItem">
+        select vti.* from tbl_vote_item vti where vti.vote_id in
+        <foreach item="item" index="index" collection="voteIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+
+</mapper>

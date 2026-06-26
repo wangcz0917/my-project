@@ -1,0 +1,156 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#calc-wrap {
+    width: 15rem;
+    // border       : 2px solid #47455a;
+    box-shadow: var(--box-shadow);
+    border-radius: var(--box-small-radius);
+    font-family: Arial;
+    // background   : #fff;
+    position: absolute;
+    top: 20%;
+    left: calc(50% - 7rem);
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .calc-top {
+        width: auto;
+        height: 1.5rem;
+        padding-left: 40px;
+        .box();
+        .boxVCenter();
+        position: relative;
+
+        &::before {
+            content: "";
+            .size(0.5rem, 0.5rem);
+            .positionTL(50%, 15px);
+            margin-top: -0.25rem;
+            border-radius: 50%;
+            // background-color: #18ff00;
+        }
+
+        span {
+            .boxNum();
+            display: block;
+            font-size: var(--font-size-x16);
+            // color    : #0062a9;
+        }
+
+        label {
+            .size(1.5rem, 1.5rem);
+            display: block;
+            // background     : url("../images/closebtn.png") no-repeat center;
+            background-size: 50% !important;
+        }
+    }
+
+    .calc-in-out {
+        width: auto;
+        padding: 0.5rem 0.5rem 0 0.5rem;
+        text-align: right;
+        word-break: break-all;
+        // background-color: #e6ecf3;
+
+        p {
+            overflow: hidden;
+            margin: 10px 0;
+
+            &:last-child {
+                margin: 10px 0 0 0;
+            }
+        }
+
+        .calc-history {
+            min-height: 1rem;
+            font-size: var(--font-size-x16);
+            // color        : #2b2b2b;
+            // border-bottom: 1px solid #d3deea;
+        }
+
+        .calc-in,
+        .calc-out {
+            font-size: var(--font-size-x24);
+            // color      : #0062a9;
+            line-height: 1.5rem;
+            min-height: 1.5rem;
+        }
+
+        .calc-in.active,
+        .calc-out.active {
+            font-size: var(--font-size-x32);
+        }
+    }
+
+    .calc-operation {
+        width: 100%;
+        border-collapse: collapse;
+        // border         : 1px #0081e2 solid;
+        border-top: transparent !important;
+
+        td {
+            width: 25%;
+            height: 2.5rem;
+            text-align: center;
+            font-size: var(--font-size-x26);
+            // color     : #555555;
+            cursor: pointer;
+
+
+            i {
+                width: 1.8rem;
+                height: 1.8rem;
+                line-height: 1.8rem;
+                border-radius: 50%;
+                display: block;
+                margin: 0 auto;
+
+                sup {
+                    font-size: var(--font-size-x12);
+                }
+            }
+
+            &[data-ac='sq'] i {
+                line-height: 1.8;
+            }
+
+            &.cls {
+                // color: #ee8956;
+            }
+
+            &:last-child {
+                i {
+                    // background: #f0f0f7;
+                }
+            }
+
+            &:active {
+                i {
+                    // background-color: #e9e9f3 !important;
+                    // color           : #0095ff !important;
+                }
+            }
+        }
+    }
+}

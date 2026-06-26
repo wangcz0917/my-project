@@ -1,0 +1,138 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#zoneDiv {
+    width: 23rem;
+    height: 15rem;
+    box-shadow: var(--box-shadow);
+    border-radius: var(--box-radius);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -7.5rem;
+    margin-left: -11.5rem;
+    .box();
+    .boxV();
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+
+    &::before {
+        content: "";
+        width: 1000%;
+        height: 1000%;
+        // background-color: fade(#000, 30%);
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        transform: translate(-50%, -50%);
+    }
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .zoneDivTop {
+        width: auto;
+        height: var(--box-top-height);
+        line-height: var(--box-top-height);
+        .box();
+        .boxVCenter();
+        position: relative;
+        // background: #FC912B;
+        border-radius: var(--box-radius) var(--box-radius) 0 0;
+
+        div {
+            .boxNum();
+            margin-left: 1rem;
+            font-size: var(--font-size-x22);
+        }
+
+        label {
+            .formBoxClose("../../../../../assets/")
+        }
+    }
+
+    .zoneDivMain {
+        .size(auto, 100%);
+        .boxNum();
+        .box();
+        border-radius: 0 0 var(--box-radius) var(--box-radius);
+
+        .zoneDivMainLeft {
+            width: 5rem;
+            // background-color: red;
+            .contain();
+            margin: 0 2rem;
+        }
+
+        .zoneDivMainRight {
+            .boxNum();
+            margin: 2rem 2rem 2rem 0;
+            box-sizing: border-box;
+
+            .zoneTitle {
+                font-size: var(--font-size-x24);
+                // color: #FC912B;
+                font-weight: bold;
+            }
+
+            .zoneTxt {
+                font-size: var(--font-size-x18);
+                margin: 0.5rem 0;
+                display: block;
+                // color: fade(#999, 80%);
+
+                i {
+                    // color: #FC912B;
+                    margin: 0 0.5rem;
+                }
+            }
+
+            .zoneInfo {
+                font-size: var(--font-size-x18);
+                padding: 0.5rem;
+                box-sizing: border-box;
+
+                label {
+                    .box();
+                    .boxVCenter();
+
+                    // color: fade(#999, 80%);
+                    &::before {
+                        content: "";
+                        width: 0.8rem;
+                        height: 0.8rem;
+                        display: block;
+                        .contain();
+                        margin-right: 0.5rem;
+                    }
+                }
+
+                span {
+                    // color: #333;
+                    display: block;
+                    line-height: 1.8;
+                    margin-left: 1.3rem;
+                }
+            }
+
+        }
+    }
+}

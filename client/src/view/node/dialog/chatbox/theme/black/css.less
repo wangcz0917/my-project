@@ -1,0 +1,51 @@
+.black {
+    #chatBox {
+        background: #ffffff;
+
+        .chatBoxTop {
+            
+            div {
+
+                &::before {
+                    background: url("./images/tag.png") no-repeat center;
+                }
+            }
+        }
+
+        .chatBoxMain {
+
+            li {
+                border-bottom: 1px #eaeaea solid;
+
+                &:active {
+                    background: #f0f1ff;
+                }
+
+                label {
+
+                    &::before {
+                        border: 3px #e6e6e6 solid;
+                    }
+
+                    i {
+                        background: #0060ff;
+                    }
+                }
+
+                div.liR {
+                    color: #848484;
+
+                    &>div {
+
+                        span {
+
+                            &:first-child {
+                                color: #232323;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

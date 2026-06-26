@@ -1,0 +1,331 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#apkCode {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    &>div {
+        width: 32rem;
+        height: 18rem;
+        box-shadow: var(--box-shadow);
+        border-radius: var(--box-radius);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        margin-top: -9rem;
+        margin-left: -16rem;
+        .box();
+        .boxV();
+        // background-color: #fff;
+
+        &#apkCodeDiv {
+
+            &::before {
+                content: "";
+                width: 1000%;
+                height: 1000%;
+                // background-color: fade(#000, 30%);
+                position: absolute;
+                top: 0;
+                left: 0;
+                z-index: -1;
+                transform: translate(-50%, -50%);
+            }
+
+            .apkCodeDivTop {
+                width: auto;
+                height: var(--box-top-height);
+                line-height: var(--box-top-height);
+                .box();
+                .boxVCenter();
+                position: relative;
+                // background: #187FD7;
+                border-radius: var(--box-radius) var(--box-radius) 0 0;
+
+                div {
+                    .boxNum();
+                    margin-left: 1rem;
+                    font-size: var(--font-size-x22);
+                }
+
+                label {
+                    .formBoxClose("../../../../../assets/")
+                }
+            }
+
+            .apkCodeDivMain {
+                .size(auto, 100%);
+                .boxNum();
+                .box();
+                border-radius: 0 0 var(--box-radius) var(--box-radius);
+                padding: 2rem 1rem;
+                box-sizing: border-box;
+
+                .apkCodeDivMainLeft {
+                    width: 45%;
+                    .box();
+                    .boxV();
+                    .boxVCenter();
+
+                    .apkCodeDivMainLeftTitle {
+                        font-size: var(--font-size-x24);
+                        // color: #222;
+                        .box();
+                        .boxCenter();
+
+                        &::before {
+                            content: "01";
+                            width: 1rem;
+                            height: 1rem;
+                            text-align: center;
+                            line-height: 1rem;
+                            font-size: var(--font-size-x14);
+                            // color: #2A86F0;
+                            // background-color: #E3F0FF;
+                            border-radius: 50%;
+                            display: block;
+                            margin-right: 0.5rem;
+                        }
+                    }
+
+                    .apkCodeDivMainLeftCode {
+                        width: 6rem;
+                        height: 6rem;
+                        // background-color: fade(#2A86F0, 0.5%);
+                        // border: 1px #2A86F0 solid;
+                        box-sizing: border-box;
+                        display: block;
+                        margin: 1rem;
+
+                        img {
+                            width: 100%;
+                            padding: 0.3rem;
+                            box-sizing: border-box;
+                            border-radius: var(--box-radius);
+                        }
+                    }
+
+                    .apkCodeDivMainLeftTxt {
+                        font-size: var(--font-size-x18);
+                        // color: #999;
+                        display: block;
+                        height: 1.2rem;
+                    }
+
+                    .apkCodeDivMainLeftMore {
+                        font-size: var(--font-size-x20);
+                        // color: #2A86F0;
+                        display: block;
+                    }
+                }
+
+                .apkCodeDivMainRight {
+                    width: 100%;
+                    .boxNum();
+                    .box();
+                    .boxV();
+                    .boxVCenter();
+
+                    .apkCodeDivMainRightTitle {
+                        width: 100%;
+                        font-size: var(--font-size-x24);
+                        // color: #222;
+                        .box();
+                        .boxCenter();
+
+                        &::before {
+                            content: "02";
+                            width: 1rem;
+                            height: 1rem;
+                            text-align: center;
+                            line-height: 1rem;
+                            font-size: var(--font-size-x14);
+                            // color: #2A86F0;
+                            // background-color: #E3F0FF;
+                            border-radius: 50%;
+                            display: block;
+                            margin-right: 0.5rem;
+                        }
+                    }
+
+                    .apkCodeDivMainRightList {
+                        height: 6rem;
+                        .box();
+                        .boxCenter();
+                        // border: 1px fade(#000, 10%) solid;
+                        border-radius: var(--box-radius);
+                        padding: 1rem;
+                        box-sizing: border-box;
+                        margin: 1rem 0 1rem 1rem;
+
+                        li {
+                            margin: 0 1rem;
+                            box-sizing: border-box;
+                            .box();
+                            .boxV();
+                            .boxVCenter();
+
+                            i {
+                                width: 100%;
+                                .boxNum();
+                                margin-bottom: 0.5rem;
+                                .contain();
+                                display: block;
+                            }
+
+                            span {
+                                display: block;
+                                font-size: var(--font-size-x20);
+                                // color: #333;
+                            }
+                        }
+                    }
+
+                    .apkCodeInfo {
+                        width: 100%;
+                        display: block;
+                        font-size: var(--font-size-x18);
+                        // color: #999;
+                        text-align: center;
+                    }
+                }
+            }
+        }
+
+        &#apkUseDiv {
+            opacity: 0;
+            visibility: hidden;
+
+            &.active {
+                opacity: 1;
+                visibility: visible;
+                z-index: 1;
+            }
+
+            .apkUseDivTop {
+                width: auto;
+                height: var(--box-top-height);
+                line-height: var(--box-top-height);
+                .box();
+                .boxVCenter();
+                position: relative;
+                // background: #187FD7;
+                border-radius: var(--box-radius) var(--box-radius) 0 0;
+
+                div {
+                    .boxNum();
+                    margin-left: 1rem;
+                    font-size: var(--font-size-x22);
+                }
+
+                label {
+                    .formBoxClose("../../../../../assets/")
+                }
+            }
+
+            .apkUseDivMain {
+                .size(auto, 100%);
+                .boxNum();
+                .box();
+                .boxV();
+                border-radius: 0 0 var(--box-radius) var(--box-radius);
+                padding: 2rem 1rem;
+                box-sizing: border-box;
+
+                .apkUseDivMainTop {
+                    .box();
+                    .boxCenter();
+                    position: relative;
+
+                    &::after {
+                        content: "";
+                        width: 20rem;
+                        height: 0;
+                        position: absolute;
+                        top: 0.5rem;
+                        display: block;
+                        z-index: -1;
+                    }
+
+                    li {
+                        width: 8rem;
+                        margin: 0 1rem;
+                        box-sizing: border-box;
+                        .box();
+                        .boxV();
+                        .boxVCenter();
+
+                        i {
+                            width: 1rem;
+                            height: 1rem;
+                            text-align: center;
+                            line-height: 1rem;
+                            font-size: var(--font-size-x14);
+                            // color: #2A86F0;
+                            // background-color: #E3F0FF;
+                            border-radius: 50%;
+                            display: block;
+                            margin-bottom: 0.5rem;
+                        }
+
+                        span {
+                            display: block;
+                            font-size: var(--font-size-x20);
+                            // color: #222;
+                            line-height: 1.2;
+                        }
+                    }
+                }
+
+                .apkUseDivMainBottom {
+                    .boxNum();
+                    .box();
+                    .boxCenter();
+
+                    li {
+                        width: 8rem;
+                        height: 8rem;
+                        margin: 1rem;
+                        // border: 1px fade(#000, 10%) solid;
+                        border-radius: var(--box-radius);
+                        box-sizing: border-box;
+                        .contain();
+
+                        img {
+                            width: 100%;
+                            padding: 0.3rem;
+                            box-sizing: border-box;
+                            border-radius: var(--box-radius);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,60 @@
+.black {
+    #calc-wrap {
+        border: 2px solid #47455a;
+        background: #fff;
+
+        .calc-top {
+
+            &::before {
+                background-color: #18ff00;
+            }
+
+            span {
+                color: #0062a9;
+            }
+
+            label {
+                background: url("./images/closebtn.png") no-repeat center;
+            }
+        }
+
+        .calc-in-out {
+            background-color: #e6ecf3;
+
+            .calc-history {
+                color: #2b2b2b;
+                border-bottom: 1px solid #d3deea;
+            }
+
+            .calc-in,
+            .calc-out {
+                color: #0062a9;
+            }
+        }
+
+        .calc-operation {
+            // border: 1px #0081e2 solid;
+
+            td {
+                color: #555555;
+
+                &.cls {
+                    // color: #ee8956;
+                }
+
+                &:last-child {
+                    i {
+                        background: #f0f0f7;
+                    }
+                }
+
+                &:active {
+                    i {
+                        background-color: #e9e9f3 !important;
+                        color: #0095ff !important;
+                    }
+                }
+            }
+        }
+    }
+}

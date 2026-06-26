@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.mqtt.mapper.IMqttScanSafeGroupMapper">
+    <resultMap id="baseMap" type="com.deskmedia.business.mqtt.entity.IMqttScanSafeGroup">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <!--安全扫描-->
+        <result column="scan_PKID" jdbcType="CHAR" property="imqttScanSafe.pkid"/>
+        <result column="scan_S_Name" jdbcType="VARCHAR" property="imqttScanSafe.name"/>
+        <result column="scan_S_Password" jdbcType="VARCHAR" property="imqttScanSafe.password"/>
+        <result column="scan_Macs" jdbcType="VARCHAR" property="imqttScanSafe.macs"/>
+        <result column="scan_S_Type" jdbcType="INTEGER" property="imqttScanSafe.type"/>
+        <result column="scan_DeviceVersion" jdbcType="VARCHAR" property="imqttScanSafe.deviceVersion"/>
+        <result column="scan_UpdateTime" jdbcType="TIMESTAMP" property="imqttScanSafe.updateTime"/>
+    </resultMap>
+    <select id="findIMqttScanSafeGroupParams" resultType="com.deskmedia.business.mqtt.entity.IMqttScanSafeGroup">
+        SELECT * FROM tbl_mqtt_scansafe_group where 1=1
+        <if test="sName != null and sName != ''">
+            AND name LIKE concat('%',(#{sName}),'%')
+        </if>
+        <if test="openTime != null and openTime != ''">
+            and update_time <![CDATA[>=]]> #{openTime}
+        </if>
+        <if test="closeTime != null and closeTime != ''">
+            and update_time <![CDATA[<=]]> #{closeTime}
+        </if>
+        order by update_time desc
+    </select>
+    <select id="findGroupRelScanSafe" resultMap="baseMap">
+        SELECT mssg.*,
+        scan.PKID as scan_PKID,
+        scan.name as scan_S_Name,
+        scan.password as scan_S_Password,
+        scan.Macs as scan_Macs,
+        scan.type as scan_S_Type,
+        scan.device_version as scan_DeviceVersion,
+        scan.update_time as scan_UpdateTime
+        FROM tbl_mqtt_scansafe_group mssg
+        left join tbl_mqtt_scansafe_group_rel rel on rel.group_id = mssg.PKID
+        left join tbl_mqtt_scansafe scan on scan.PKID = rel.scan_safe_id
+        where mssg.PKID IN
+        <foreach item="item" index="index" collection="groupIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

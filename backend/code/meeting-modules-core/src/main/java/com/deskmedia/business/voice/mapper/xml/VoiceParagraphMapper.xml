@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.voice.mapper.VoiceParagraphMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.voice.entity.VoiceParagraph">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="user_id" jdbcType="CHAR" property="userId"/>
+        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>
+        <result column="topic_id" jdbcType="CHAR" property="topicId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="voice_path" jdbcType="VARCHAR" property="voicePath"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="opinion_status" jdbcType="INTEGER" property="opinionStatus"/>
+        <result column="comment_path" jdbcType="VARCHAR" property="commentPath"/>
+        <result column="finished" jdbcType="BIT" property="finished"/>
+        <association property="user" javaType="com.deskmedia.business.user.entity.User">
+            <id column="us_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="us_Nickname" jdbcType="VARCHAR" property="nickname"/>
+            <result column="us_AvatarPath" jdbcType="VARCHAR" property="avatarPath"/>
+        </association>
+
+
+    </resultMap>
+
+    <resultMap id="findVoiceParagraphListMap" type="com.deskmedia.business.voice.entity.VoiceParagraph" extends="BaseResultMap">
+
+        <association property="user" javaType="com.deskmedia.business.user.entity.User">
+            <id column="us_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="us_Nickname" jdbcType="VARCHAR" property="nickname"/>
+            <result column="us_AvatarPath" jdbcType="VARCHAR" property="avatarPath"/>
+        </association>
+
+        <collection property="voiceSentences" ofType="com.deskmedia.business.voice.entity.VoiceSentence">
+            <id column="vst_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="vst_ParagraphId" jdbcType="CHAR" property="paragraphId"/>
+            <result column="vst_Text" jdbcType="VARCHAR" property="text"/>
+            <result column="vst_Mark" jdbcType="VARCHAR" property="mark"/>
+            <result column="vst_VoiceBeginTimestamp" jdbcType="INTEGER" property="voiceBeginTimestamp"/>
+            <result column="vst_VoiceEndTimestamp" jdbcType="INTEGER" property="voiceEndTimestamp"/>
+            <result column="vst_VoicePath" jdbcType="VARCHAR" property="voicePath"/>
+            <result column="vst_Sort" jdbcType="INTEGER" property="sort"/>
+
+            <collection property="voiceSentenceHistories" ofType="com.deskmedia.business.voice.entity.VoiceSentenceHistory">
+
+                <id column="vsth_PKID" jdbcType="CHAR" property="pkid"/>
+                <result column="vsth_SentenceId" jdbcType="CHAR" property="sentenceId"/>
+                <result column="vsth_BeforeText" jdbcType="VARCHAR" property="beforeText"/>
+                <result column="vsth_UserId" jdbcType="CHAR" property="userId"/>
+                <result column="vsth_CreateTime" property="createTime"/>
+
+                <association property="user" javaType="com.deskmedia.business.user.entity.User">
+                    <id column="vsth_us_PKID" jdbcType="CHAR" property="pkid"/>
+                    <result column="vsth_us_Nickname" jdbcType="VARCHAR" property="nickname"/>
+                </association>
+
+            </collection>
+
+        </collection>
+
+    </resultMap>
+
+    <update id="updateSortIncrementGreaterSort">
+        update tbl_voice_paragraph set sort = sort + 1 where meeting_id = #{meetingId} and sort >= #{sort};
+    </update>
+
+    <select id="findVoiceParagraphList" resultMap="findVoiceParagraphListMap">
+
+
+        SELECT
+            vpg.*,
+            us.PKID as us_PKID,
+            us.Nickname as us_Nickname,
+            us.avatar_path as us_AvatarPath,
+            vst.PKID as vst_PKID,
+            vst.paragraph_id as vst_ParagraphId,
+            vst.Text as vst_Text,
+            vst.Mark as vst_Mark,
+            vst.voice_begin_timestamp as vst_VoiceBeginTimestamp,
+            vst.voice_end_timestamp as vst_VoiceEndTimestamp,
+            vst.voice_path as vst_VoicePath,
+            vst.Sort as vst_Sort,
+            vsth.PKID as vsth_PKID,
+            vsth.sentence_id as vsth_SentenceId,
+            vsth.before_text as vsth_BeforeText,
+            vsth.user_id as vsth_UserId,
+            vsth.create_time as vsth_CreateTime,
+            vsth_us.PKID as vsth_us_PKID,
+            vsth_us.nickname as vsth_us_Nickname
+        FROM
+            tbl_voice_paragraph vpg
+        inner join tbl_user us on us.PKID = vpg.user_id
+        left join tbl_voice_sentence vst on vst.paragraph_id = vpg.PKID
+        left join tbl_voice_sentence_history vsth on vsth.sentence_id = vst.PKID
+        left join tbl_user vsth_us on vsth_us.PKID = vsth.user_id
+
+        where vpg.meeting_id = #{meetingId}
+
+        <if test="opinionStatus != null and opinionStatus != 0">
+            and vpg.opinion_status = #{opinionStatus}
+        </if>
+
+        <if test="topicIds != null and topicIds.size() > 0">
+
+            and vpg.topic_id in
+
+            <foreach collection="topicIds" open="(" close=")" item="topicId" separator=",">
+                #{topicId}
+            </foreach>
+        </if>
+
+        <if test="userIds != null and userIds.size() > 0">
+
+            and vpg.user_id in
+
+            <foreach collection="userIds" open="(" close=")" item="userId" separator=",">
+                #{userId}
+            </foreach>
+        </if>
+
+        order by  vpg.create_time desc
+
+    </select>
+
+    <select id="findParagraphMacSort" resultType="java.lang.Integer">
+        SELECT max(vpg.sort) from tbl_voice_paragraph vpg where vpg.meeting_id = #{meetingId}
+    </select>
+
+
+    <resultMap id="findVoiceParagraphExportStructureMap" type="com.deskmedia.business.voice.entity.VoiceParagraph" extends="BaseResultMap">
+
+        <association property="user" javaType="com.deskmedia.business.user.entity.User">
+            <id column="us_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="us_Nickname" jdbcType="VARCHAR" property="nickname"/>
+            <result column="us_AvatarPath" jdbcType="VARCHAR" property="avatarPath"/>
+        </association>
+
+        <association property="meetingTopic" javaType="com.deskmedia.business.meeting.entity.MeetingTopic">
+            <id column="mtp_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="mtp_Title" jdbcType="VARCHAR" property="title"/>
+        </association>
+
+        <collection property="voiceSentences" ofType="com.deskmedia.business.voice.entity.VoiceSentence">
+            <id column="vst_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="vst_ParagraphId" jdbcType="CHAR" property="paragraphId"/>
+            <result column="vst_Text" jdbcType="VARCHAR" property="text"/>
+            <result column="vst_Mark" jdbcType="VARCHAR" property="mark"/>
+            <result column="vst_VoiceBeginTimestamp" jdbcType="INTEGER" property="voiceBeginTimestamp"/>
+            <result column="vst_VoiceEndTimestamp" jdbcType="INTEGER" property="voiceEndTimestamp"/>
+            <result column="vst_VoicePath" jdbcType="VARCHAR" property="voicePath"/>
+            <result column="vst_Sort" jdbcType="INTEGER" property="sort"/>
+            <result column="vst_Nickname" jdbcType="VARCHAR" property="nickname"/>
+            <result column="vst_CreateTime" property="createTime"/>
+        </collection>
+
+    </resultMap>
+
+    <select id="findVoiceParagraphExportStructure" resultMap="findVoiceParagraphExportStructureMap">
+
+        SELECT
+            vpg.*,
+            mtp.PKID as mtp_PKID,
+            mtp.title as mtp_Title,
+            us.PKID as us_PKID,
+            us.user_name as us_UserName,
+            us.nickname as us_Nickname,
+            us2.user_name as vst_UserName,
+            us2.nickname as vst_Nickname,
+            vst.PKID as vst_PKID,
+            vst.paragraph_id as vst_ParagraphId,
+            vst.Text as vst_Text,
+            vst.Mark as vst_Mark,
+            vst.voice_begin_timestamp as vst_VoiceBeginTimestamp,
+            vst.voice_end_timestamp as vst_VoiceEndTimestamp,
+            vst.create_time as vst_CreateTime,
+            vst.voice_path as vst_VoicePath,
+            vst.Sort as vst_Sort
+        FROM
+            tbl_voice_paragraph vpg
+        INNER join tbl_meeting_topic mtp on mtp.PKID = vpg.topic_id
+        left join tbl_user us on us.PKID = vpg.user_id
+        left join tbl_voice_sentence vst on vst.paragraph_id = vpg.PKID
+        left join tbl_user us2 on us2.PKID = vst.user_id
+        WHERE vpg.topic_id = #{meetingTopicId}
+        <if test="opinionStatus != null and opinionStatus != ''">
+            and vpg.opinion_status = #{opinionStatus}
+        </if>
+        GROUP BY vpg.PKID
+        order by  vpg.sort asc,vpg.create_time asc
+    </select>
+
+    <resultMap id="findMeetingVoiceParagraphListMap" type="com.deskmedia.business.voice.entity.VoiceParagraph" extends="BaseResultMap">
+
+    </resultMap>
+
+    <select id="findMeetingVoiceParagraphList" resultMap="BaseResultMap">
+
+
+        SELECT
+            vpg.*,
+            us.PKID as us_PKID,
+            us.nickname as us_Nickname
+        FROM
+            tbl_voice_paragraph vpg
+
+        LEFT JOIN tbl_user us on us.PKID = vpg.user_id
+
+        where vpg.Finished = 1 and vpg.meeting_id = #{meetingId}
+
+        <if test="search !=null and search != ''">
+            and us.Nickname LIKE CONCAT('%',#{search},'%')
+        </if>
+
+        ORDER BY vpg.topic_id asc, vpg.create_time desc
+
+    </select>
+    <select id="findVoiceParagraphWhereIn" resultMap="BaseResultMap">
+        SELECT
+        vpg.*,
+        us.PKID as us_PKID,
+        us.nickname as us_Nickname
+        FROM
+        tbl_voice_paragraph vpg
+        LEFT JOIN tbl_user us on us.PKID = vpg.user_id
+        where vpg.meeting_id = #{meetingId}
+        <if test="opinionStatus != null and opinionStatus.size() > 0">
+
+            and vpg.opinion_status in
+
+            <foreach collection="opinionStatus" open="(" close=")" item="status" separator=",">
+                #{status}
+            </foreach>
+        </if>
+
+        <if test="topicIds != null and topicIds.size() > 0">
+
+            and vpg.topic_id in
+
+            <foreach collection="topicIds" open="(" close=")" item="topicId" separator=",">
+                #{topicId}
+            </foreach>
+        </if>
+
+        <if test="userIds != null and userIds.size() > 0">
+
+            and vpg.user_id in
+
+            <foreach collection="userIds" open="(" close=")" item="userId" separator=",">
+                #{userId}
+            </foreach>
+        </if>
+        GROUP BY vpg.PKID
+        order by  vpg.sort desc,vpg.create_time asc
+    </select>
+
+    <update id="incrementSortForMeeting">
+        UPDATE tbl_voice_paragraph
+        SET sort = sort + 1
+        WHERE meeting_id = #{meetingId} AND sort > #{sort};
+    </update>
+</mapper>

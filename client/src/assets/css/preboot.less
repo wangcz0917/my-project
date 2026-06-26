@@ -1,0 +1,216 @@
+// 公共样式
+
+.size(@Wsize: 0px, @Hsize: 0px) {
+    width: @Wsize  !important;
+    height: @Hsize  !important;
+}
+
+// 定位
+.positionTL(@top: 0px, @left: 0px) {
+    position: absolute;
+    top: @top;
+    left: @left;
+}
+
+.positionTR(@top: 0px, @right: 0px) {
+    position: absolute;
+    top: @top;
+    right: @right;
+}
+
+.positionBL(@bottom: 0px, @left: 0px) {
+    position: absolute;
+    bottom: @bottom;
+    left: @left;
+}
+
+.positionBR(@bottom: 0px, @right: 0px) {
+    position: absolute;
+    bottom: @bottom;
+    right: @right;
+}
+
+// 居中定位
+.middle1() {
+    .positionTL(50%, 50%);
+    transform: translate(-50%, -50%);
+}
+
+.sticky() {
+    position: -webkit-sticky;
+    position: -moz-sticky;
+    position: -ms-sticky;
+    position: -o-sticky;
+    position: sticky;
+}
+
+// 背景色、图
+.background(@url, @top: 0px, @left: 0px) {
+    background: url(@url) no-repeat @top @left;
+}
+
+// 背景图显示效果
+.contain() {
+    background-size: contain !important;
+}
+
+.cover() {
+    background-size: cover !important;
+}
+
+// 渐变 H横向，S竖向　　
+.bgcolorH(@startColor: #555, @endColor: #333) {
+    background-color: @endColor;
+    background-image: -moz-linear-gradient(left, @startColor, @endColor); // FF 3.6+
+    background-image: -webkit-gradient(linear, 0 0, 100% 0, from(@startColor), to(@endColor)); // Safari 4+, Chrome 2+
+    background-image: -webkit-linear-gradient(left, @startColor, @endColor); // Safari 5.1+, Chrome 10+
+    background-image: -o-linear-gradient(left, @startColor, @endColor); // Opera 11.10
+    background-image: linear-gradient(to right, @startColor, @endColor); // Standard, IE10
+    background-repeat: repeat-x;
+    // filter: e(%('progid:DXImageTransform.Microsoft.gradient(startColorstr='%d', endColorstr='%d', GradientType=1)', argb(@startColor), argb(@endColor))); // IE9 and down
+}
+
+.bgcolorH3(@startColor: #555, @centerColor: #333, @endColor: #333) {
+    background-image: -moz-linear-gradient(left, @startColor, @centerColor, @endColor); // FF 3.6+
+    background-image: -webkit-gradient(linear, 0 0, 0 50%, 0 100%, from(@startColor), to(@endColor)); // Safari 4+, Chrome 2+
+    background-image: -webkit-linear-gradient(left, @startColor, @centerColor, @endColor); // Safari 5.1+, Chrome 10+
+    background-image: -o-linear-gradient(left, @startColor, @centerColor, @endColor); // Opera 11.10
+    background-image: linear-gradient(to right, @startColor, @centerColor, @endColor); // Standard, IE10
+    background-repeat: repeat-x;
+    // filter: e(%('progid:DXImageTransform.Microsoft.gradient(startColorstr='%d', endColorstr='%d', GradientType=1)', argb(@startColor), argb(@centerColor), argb(@endColor))); // IE9 and down
+}
+
+.bgcolorS(@startColor: #555, @endColor: #333) {
+    background-color: @endColor;
+    background-image: -moz-linear-gradient(top, @startColor, @endColor); // FF 3.6+
+    background-image: -webkit-gradient(linear, 0 0, 0 100%, from(@startColor), to(@endColor)); // Safari 4+, Chrome 2+
+    background-image: -webkit-linear-gradient(top, @startColor, @endColor); // Safari 5.1+, Chrome 10+
+    background-image: -o-linear-gradient(top, @startColor, @endColor); // Opera 11.10
+    background-image: linear-gradient(to bottom, @startColor, @endColor); // Standard, IE10
+    background-repeat: repeat-x;
+    // filter: e(%('progid:DXImageTransform.Microsoft.gradient(startColorstr='%d', endColorstr='%d', GradientType=0)', argb(@startColor), argb(@endColor))); // IE9 and down
+}
+
+.bgcolorS3(@startColor: #555, @centerColor: #333, @endColor: #333) {
+    background-image: -moz-linear-gradient(top, @startColor, @centerColor, @endColor); // FF 3.6+
+    background-image: -webkit-gradient(linear, 0 0, 0 50%, 0 100%, from(@startColor), to(@endColor)); // Safari 4+, Chrome 2+
+    background-image: -webkit-linear-gradient(top, @startColor, @centerColor, @endColor); // Safari 5.1+, Chrome 10+
+    background-image: -o-linear-gradient(top, @startColor, @centerColor, @endColor); // Opera 11.10
+    background-image: linear-gradient(to bottom, @startColor, @centerColor, @endColor); // Standard, IE10
+    background-repeat: repeat-x;
+    // filter: e(%('progid:DXImageTransform.Microsoft.gradient(startColorstr='%d', endColorstr='%d', GradientType=0)', argb(@startColor), argb(@centerColor), argb(@endColor))); // IE9 and down
+}
+
+// 超出用...代替
+.libr() {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+// .librmore(@line) {
+//     text-overflow: ellipsis;
+//     display: -webkit-box;
+//     -webkit-line-clamp: @line;
+//     -webkit-box-orient: vertical;
+//     overflow: hidden;
+// }
+
+.librmore(@line) {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+
+    -webkit-line-clamp: @line;
+    -webkit-box-orient: vertical;
+    -ms-flex-direction: column;
+    flex-direction: column;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    // 解决Safari渲染问题
+    @supports (-webkit-line-clamp: 1) {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+    }
+}
+
+// 去默认样式
+.noFormDefault() {
+    -webkit-appearance: none;
+}
+
+// 清浮动 
+.clearFix() {
+    *zoom: 1;
+
+    &:after {
+        content: '.';
+        clear: both;
+        height: 0px;
+        display: block;
+        overflow: hidden;
+        visibility: hidden;
+    }
+}
+
+.box() {
+    // display: -webkit-box;
+    // display: -ms-flexbox;
+    display: flex;
+}
+
+.boxV() {
+    // -webkit-box-orient: vertical;
+    flex-direction: column;
+}
+
+.boxCenter(@center: center) {
+    // -webkit-box-pack: @center;
+    justify-content: @center;
+}
+
+.boxVCenter(@center: center) {
+    // -webkit-box-align: @center;
+    align-items: @center;
+}
+
+.boxNum(@num: 1) {
+    // -webkit-box-flex: @num;
+    flex-grow: @num;
+}
+
+.blur() {
+    -webkit-filter: blur(10px);
+    -moz-filter: blur(10px);
+    -ms-filter: blur(10px);
+    -o-filter: blur(10px);
+    filter: blur(10px);
+}
+
+// 边距
+@paddingLen: 1.125rem;
+// 显示动画时长
+@animteTime : 500ms;
+// 短动画时长
+@animteTimeSmall : 200ms;
+
+// 是否引入主题
+@loadThemeBlue: true;
+@loadThemeRed: true;
+@loadThemeBlack: false;
+
+// 门牌端是否引入主题
+@doorLoadThemeBlue: true;
+@doorLoadThemeRed: false;
+@doorLoadThemeBlack: true;
+
+// 浮框关闭按钮
+.formBoxClose(@url: '') {
+    width: var(--box-top-height);
+    height: var(--box-top-height);
+    background: url("@{url}images/boxclose.png") no-repeat center;
+    background-size: 50% !important;
+    display: block;
+}

@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.UserMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.user.entity.User">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="tenant_id" property="tenantId" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="external_key" jdbcType="VARCHAR" property="externalKey"/>
+        <result column="user_code" jdbcType="VARCHAR" property="userCode"/>
+        <result column="user_pwd" jdbcType="VARCHAR" property="userPwd"/>
+        <result column="user_name" jdbcType="VARCHAR" property="userName"/>
+        <result column="nickname" jdbcType="VARCHAR" property="nickname"/>
+        <result column="user_name_pinyin" jdbcType="VARCHAR" property="userNamePinyin"/>
+        <result column="user_initials" jdbcType="VARCHAR" property="userInitials"/>
+        <result column="user_type" jdbcType="INTEGER" property="userType"/>
+        <result column="user_sex" jdbcType="INTEGER" property="userSex"/>
+        <result column="user_rank" jdbcType="VARCHAR" property="userRank"/>
+        <result column="user_status" jdbcType="INTEGER" property="userStatus"/>
+        <result column="source_type" jdbcType="INTEGER" property="sourceType"/>
+        <result column="company" jdbcType="VARCHAR" property="company"/>
+        <result column="email" jdbcType="VARCHAR" property="email"/>
+        <result column="phone" jdbcType="VARCHAR" property="phone"/>
+        <result column="avatar_path" jdbcType="VARCHAR" property="avatarPath"/>
+        <result column="small_avatar_path" jdbcType="VARCHAR" property="smallAvatarPath"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="contact_info" jdbcType="VARCHAR" property="contactInfo"/>
+        <result column="encrypt_level" jdbcType="INTEGER" property="encryptLevel"/>
+        <result column="office_location" jdbcType="VARCHAR" property="officeLocation"/>
+        <result column="user_card_number" jdbcType="VARCHAR" property="userCardNumber"/>
+        <result column="borrow_return_card_id" jdbcType="CHAR" property="borrowReturnCardId"/>
+        <result column="address_ip" jdbcType="VARCHAR" property="addressIp"/>
+        <result column="address_mac" jdbcType="VARCHAR" property="addressMac"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="creator" property="creator" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="updater" property="updater" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="deleted" property="deleted" jdbcType="BOOLEAN" javaType="java.lang.Boolean"/>
+        <result column="ext1" jdbcType="VARCHAR" property="ext1"/>
+        <result column="ext2" jdbcType="VARCHAR" property="ext2"/>
+        <result column="ext3" jdbcType="VARCHAR" property="ext3"/>
+
+    </resultMap>
+
+
+
+    <select id="selectlikeByDept" resultType="com.deskmedia.business.user.entity.User">
+        SELECT u.* from tbl_user u where 1=1
+
+        <if test="params.userType!=null">
+            AND u.user_type in (#{params.userType})
+        </if>
+        <if test="params.userStatus!=null">
+            AND u.user_status in (#{params.userStatus})
+        </if>
+        <if test="params.searchVal!=null and params.searchVal!=''">
+            AND (u.user_name LIKE CONCAT('%',#{params.searchVal},'%') OR u.nickname LIKE CONCAT('%',#{params.searchVal},'%') OR
+            u.company LIKE CONCAT('%',#{params.searchVal},'%'))
+        </if>
+        <if test="params.userBindStatus!=null and params.userBindStatus!='' and params.userBindStatus==1">
+            AND u.borrow_return_card_id is null
+        </if>
+        <if test="params.userBindStatus!=null and params.userBindStatus!='' and params.userBindStatus==2">
+            AND u.borrow_return_card_id is not null
+        </if>
+
+        <if test="params.deptId != null and params.deptId != ''">
+            <choose>
+                <when test="params.deptId == '-1'">
+                    and not exists(select 1 from tbl_user_department_rel usdpet where usdpet.user_id = u.PKID)
+                </when>
+                <otherwise>
+                    and exists(select 1 from tbl_user_department_rel usdpet where usdpet.department_id = #{params.deptId} and usdpet.user_id = u.PKID)
+                </otherwise>
+            </choose>
+        </if>
+        ORDER BY u.sort
+    </select>
+
+    <select id="findUserPage" resultMap="BaseResultMap" parameterType="java.util.Map">
+        select u.* from tbl_user u where u.user_code != 'admin' and u.user_type in (1,2)
+        <if test="userSearch!=null and userSearch!=''">
+            and (u.user_name like CONCAT('%',#{userSearch},'%')
+            or u.user_code like CONCAT('%',#{userSearch},'%'))
+        </if>
+        order by u.sort
+    </select>
+
+    <select id="findUserPageByDept" resultMap="BaseResultMap" parameterType="java.util.Map">
+        select
+        u.*
+        from tbl_user u
+        where u.user_code != 'admin' and u.user_code != 'xtadmin' and u.user_code != 'sqadmin' and u.user_code != 'sjadmin' and u.user_type in (1,2)
+        <if test="params.deptId != null and params.deptId != ''">
+            <choose>
+                <when test="params.deptId == '-1'">
+                    and not exists(select 1 from tbl_user_department_rel usdpet where usdpet.user_id = u.PKID)
+                </when>
+                <otherwise>
+                    and exists(select 1 from tbl_user_department_rel usdpet where usdpet.department_id = #{params.deptId} and usdpet.user_id = u.PKID)
+                </otherwise>
+            </choose>
+        </if>
+        <if test="params.userSearch!=null and params.userSearch!=''">
+            and (u.user_name like CONCAT('%',#{params.userSearch},'%')or u.user_code like CONCAT('%',#{params.userSearch},'%'))
+        </if>
+        order by u.sort
+    </select>
+
+
+
+
+    <select id="findUserByNickName" resultType="com.deskmedia.business.user.entity.User">
+        SELECT *
+        FROM tbl_user
+        WHERE Nickname = #{name}
+        LIMIT 1
+    </select>
+
+    <select id="findNormalUserByNickName" resultType="com.deskmedia.business.user.entity.User">
+        SELECT * FROM tbl_user
+        WHERE nickname = #{nickName}
+        AND user_status = 1
+        <if test="userIds != null and userIds.size() > 0">
+            and pkid not in
+            <foreach collection="userIds" item="userId" open="(" separator="," close=")">
+                #{userId}
+            </foreach>
+        </if>
+        LIMIT 1
+    </select>
+
+
+    <select id="getEmcee" resultType="com.deskmedia.business.user.entity.User">
+        SELECT distinct u.*
+        FROM tbl_topic_user tu
+                 LEFT JOIN tbl_role r ON r.PKID = tu.participants_type
+                 LEFT JOIN tbl_user u ON tu.user_id = u.PKID
+        WHERE tu.meeting_id = #{meetingId}
+          AND tu.participants_type = #{MIdentity}
+        limit 1
+    </select>
+
+
+    <!--根据部门编号查询所有人员-->
+    <select id="findUserByDeptIds" resultMap="noDeptUserList">
+        SELECT DISTINCT
+        t1.PKID as PKID,
+        IF ( #{isShowName}, t1.user_name, t1.nickname ) AS Nickname,
+        t1.Sort AS Sort,
+        t1.user_status AS userStatus,
+        t1.user_type AS userType,
+        t1.encrypt_level AS encryptLevel
+
+        FROM tbl_user t1
+
+        <if test="param.deptIds != null and param.deptIds != ''">
+            INNER JOIN tbl_user_department_rel t2 ON t1.PKID = t2.user_id
+        </if>
+        WHERE 1=1
+        <if test="param.deptIds != null and param.deptIds != ''">
+            AND t2.department_id IN (${param.deptIds})
+        </if>
+        <if test="param.userStatus != null and param.userStatus != ''">
+            AND t1.user_status IN (${param.userStatus})
+        </if>
+        <if test="param.userTypes != null and param.userTypes != ''">
+            AND t1.user_type not in (${param.userTypes})
+        </if>
+        ORDER BY t1.sort
+    </select>
+
+    <!--根据昵称模糊查询所有人员-->
+    <select id="getUsersByName" resultType="com.deskmedia.business.user.entity.User">
+        SELECT *
+        FROM tbl_user
+        WHERE user_status = 8
+          AND nickname like CONCAT('%', #{userName}, '%')
+    </select>
+
+
+
+
+
+
+
+
+    <resultMap id="noDeptUserList" type="com.deskmedia.business.user.entity.User">
+
+        <id column="PKID" jdbcType="INTEGER" property="pkid"/>
+        <result column="Nickname" jdbcType="VARCHAR" property="nickname"/>
+        <result column="userStatus" jdbcType="INTEGER" property="userStatus"/>
+        <result column="userType" jdbcType="INTEGER" property="userType"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="encryptLevel" jdbcType="INTEGER" property="encryptLevel"/>
+
+        <collection property="departmentList" ofType="com.deskmedia.business.user.entity.Department">
+
+            <id column="deptId" jdbcType="INTEGER" property="pkid"/>
+            <id column="dptName" jdbcType="VARCHAR" property="name"/>
+            <id column="dptSort" jdbcType="INTEGER" property="sort"/>
+        </collection>
+
+        <collection property="positionList" ofType="com.deskmedia.business.user.entity.Position">
+
+            <id column="posiId" jdbcType="INTEGER" property="pkid"/>
+            <id column="pstName" jdbcType="VARCHAR" property="name"/>
+            <id column="poisSort" jdbcType="INTEGER" property="sort"/>
+        </collection>
+
+    </resultMap>
+
+
+    <!--根据用户名与密码查询人员信息-->
+    <select id="findUserDataByUserCodeAndPwd" resultMap="BaseResultMap">
+        select *
+        from tbl_user
+        where 1 = 1
+          and user_code = #{userCode}
+          and user_pwd = #{userPwd}
+        LIMIT 1
+    </select>
+
+    <!--根据账号查询人员信息-->
+    <select id="findOneUserCode" resultMap="BaseResultMap">
+        select *
+        from tbl_user
+        where 1 = 1
+          and user_code = #{userCode}
+        LIMIT 1
+    </select>
+
+
+    <select id="findUsersList" resultType="com.deskmedia.business.user.entity.User">
+
+        select us.* from tbl_user us where 1=1
+
+        and user_type in
+        <foreach collection="userTypes" item="item" separator="," open="(" close=")">
+            #{item}
+        </foreach>
+
+        and user_status in
+        <foreach collection="userStatuses" item="item" separator="," open="(" close=")">
+            #{item}
+        </foreach>
+
+        <if test="optionalCondition.search != null and optionalCondition.search != ''">
+            and (us.nickname like CONCAT('%',#{optionalCondition.search},'%') or us.user_name like
+            CONCAT('%',#{optionalCondition.search},'%'))
+        </if>
+        <if test="optionalCondition.departmentId != null and optionalCondition.departmentId != ''">
+            and exists (select 1 from tbl_user_department_rel deptr where deptr.department_id = #{optionalCondition.departmentId} and deptr.user_id = us.PKID)
+        </if>
+
+        ORDER BY sort
+    </select>
+
+    <select id="findUserInfoByUserType" resultMap="BaseResultMap">
+        select PKID,
+               user_code,
+               user_name,
+               nickname,
+               user_type,
+               user_sex,
+               user_rank,
+               company,
+               user_status
+        from tbl_user where 1=1
+        <if test="userType != null">
+            and user_type in
+            <foreach collection="userType" item="item" separator="," open="(" close=")">
+                #{item}
+            </foreach>
+        </if>
+        and user_status = 1 limit 1
+    </select>
+
+    <select id="findNormalUserList" resultType="com.deskmedia.business.user.entity.User">
+        select pkid, user_name, nickname
+        from tbl_user
+        where user_type = 4
+          and user_status = 1
+    </select>
+
+    <select id="findTempUserListByNickName" resultType="com.deskmedia.business.user.entity.User">
+        select pkid, user_name, nickname
+        from tbl_user
+        where user_type = 4
+          and user_status = 8
+          and nickname = #{nickname}
+    </select>
+
+
+    <!--获取没分配机构的人员-->
+    <select id="getUserListWithNoDepart" resultType="com.deskmedia.business.user.entity.User">
+        SELECT *
+        FROM tbl_user tu
+        WHERE PKID NOT IN (SELECT user_id FROM tbl_user_department_rel tudr GROUP BY user_id)
+          AND user_type = 2
+    </select>
+    <select id="getUserList" resultType="com.deskmedia.business.user.entity.User">
+        SELECT
+        *
+        FROM tbl_user WHERE 1=
+        <if test="userTypes != null">
+            AND user_type IN (${userTypes})
+        </if>
+        <if test="userName != '' and userName!=null">
+            AND user_name LIKE concat('%',#{userName},'%')
+        </if>
+        ORDER BY update_time DESC
+    </select>
+    <select id="getUsersByDeptId" parameterType="java.util.HashMap" resultType="com.deskmedia.business.user.entity.User">
+        SELECT tu.*
+        FROM
+        tbl_user_department_rel tudr
+        LEFT JOIN tbl_user tu ON (tudr.user_id = tu.PKID)
+        <where>
+            <if test="userType != null">
+                AND tu.user_type IN (${userType})
+            </if>
+            <if test="userStatus != null">
+                AND tu.user_status IN (${userStatus})
+            </if>
+            <if test="deptId != null">
+                AND tudr.department_id = #{deptId}
+            </if>
+        </where>
+    </select>
+    <select id="getUserIdsByDepartmentIds" resultType="java.lang.String">
+        select distinct u.PKID from tbl_user u LEFT JOIN tbl_user_department_rel ud on u.PKID=ud.user_id
+        where u.user_type &lt;> 3 and ud.department_id in
+        <foreach collection="departmentIds" item="departmentId" index="index" open="(" close=")" separator=",">
+            #{departmentId}
+        </foreach>
+    </select>
+    <select id="getUserName" resultType="java.lang.String">
+        select user_name
+        from tbl_user
+        where PKID = #{id}
+    </select>
+
+    <select id="selectByDepartmentId" resultMap="BaseResultMap">
+        SELECT DISTINCT *
+        FROM tbl_user u
+                 LEFT JOIN tbl_user_department_rel ud ON u.PKID = ud.user_id
+        WHERE u.user_status = 1
+          AND u.user_type <![CDATA[<>]]> 3
+          AND u.user_type <![CDATA[<>]]> 1
+          AND ud.department_id = #{departmentId}
+    </select>
+
+    <select id="findListByUserCode" resultMap="BaseResultMap">
+        SELECT *
+        FROM tbl_user
+        WHERE user_code = #{userCode}
+    </select>
+
+    <!-- 根据用户人员id集合查询人员集合数据 -->
+    <select id="findUserListByUserIds" resultType="com.deskmedia.business.user.entity.User">
+        SELECT * FROM tbl_user
+        WHERE 1=1
+        <if test="userIds != null and userIds.size() != 0">
+            AND PKID IN
+            <foreach collection="userIds" item="userId" open="(" separator="," close=")" index="index">
+                <if test="(index % 999) == 998">
+                    NULL ) OR PKID IN (
+                </if>
+                #{userId}
+            </foreach>
+        </if>
+        <if test="userIds == null or userIds.size() == 0">
+            AND 1=0
+        </if>
+        ORDER BY sort
+    </select>
+
+    <select id="findTopicUserByMeetingId" resultType="com.deskmedia.business.user.entity.User">
+        SELECT *
+        FROM tbl_user u
+                 LEFT JOIN tbl_topic_user tu ON u.PKID = tu.user_id
+        WHERE tu.meeting_id = #{meetingId}
+        GROUP BY tu.user_id
+    </select>
+
+
+    <select id="findExternalUser" resultType="com.deskmedia.business.user.entity.User">
+        SELECT
+        tu.*
+        FROM tbl_user tu left join tbl_user_detail tud
+        ON tu.PKID = tud.user_id
+        <where>
+            <if test="param.userGuid != null and param.userGuid != ''">
+                AND tu.external_key = #{param.userGuid}
+            </if>
+            <if test="param.userName != null and param.userName != ''">
+                AND tu.nickname = #{param.userName}
+            </if>
+            <if test="param.userStatus != null  and param.userStatus != ''">
+                AND tu.user_status = #{param.userStatus}
+            </if>
+            <if test="param.userTypes != null and param.userTypes != ''">
+                AND tu.user_type = #{param.userTypes}
+            </if>
+            <if test="param.dingUserId != null and param.dingUserId != ''">
+                AND tud.ding_user_id = #{param.dingUserId}
+            </if>
+        </where>
+    </select>
+    <!--将指定身份卡ID的人员清除身份卡字段-->
+    <update id="updateNodeByBrUserCardID">
+        UPDATE tbl_user set borrow_return_card_id=null WHERE borrow_return_card_id in
+        <foreach item="cardID" index="index" collection="cardIDs" open="(" separator="," close=")">
+            #{cardID}
+        </foreach>
+    </update>
+
+
+
+    <select id="findListByParams" resultType="com.deskmedia.business.user.entity.User">
+        select us.* from tbl_user us where 1=1
+
+        <if test="userTypes != null and userTypes.size() > 0">
+            AND us.user_type in
+            <foreach item="item" index="index" collection="userTypes" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="userStatuses != null and userStatuses.size() > 0">
+            AND us.user_status in
+            <foreach item="item" index="index" collection="userStatuses" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="search!=null and search!=''">
+            AND (user_name LIKE CONCAT('%',#{search},'%') OR nickname LIKE CONCAT('%',#{search},'%'))
+        </if>
+
+        <if test="departmentId != null and departmentId != ''">
+            <choose>
+                <when test="departmentId == '-1'">
+                    and not exists(select 1 from tbl_user_department_rel usdpet where usdpet.user_id = us.PKID)
+                </when>
+                <otherwise>
+                    and exists(select 1 from tbl_user_department_rel usdpet where usdpet.department_id = #{departmentId} and usdpet.user_id = us.PKID)
+                </otherwise>
+            </choose>
+        </if>
+
+        /*指定用户id*/
+        <if test="userIds != null and userIds.size() > 0">
+             and us.PKID in
+            <foreach item="item" index="index" collection="userIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        /*排除用户id*/
+        <if test="excludeUserIds != null and excludeUserIds.size() > 0">
+            and us.PKID not in
+            <foreach item="item" index="index" collection="excludeUserIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+
+        order by us.sort
+
+    </select>
+
+    <select id="findPageByParams" resultType="com.deskmedia.business.user.entity.User">
+        select us.* from tbl_user us where 1=1
+
+        <if test="params.userTypes != null and params.userTypes.size() > 0">
+            AND us.user_type in
+            <foreach item="item" index="index" collection="params.userTypes" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.userStatuses != null and params.userStatuses.size() > 0">
+            AND us.user_status in
+            <foreach item="item" index="index" collection="params.userStatuses" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.search!=null and params.search!=''">
+            AND (user_name LIKE CONCAT('%',#{params.search},'%') OR nickname LIKE CONCAT('%',#{params.search},'%'))
+        </if>
+
+        <if test="params.departmentId != null and params.departmentId != ''">
+            <choose>
+                <when test="params.departmentId == '-1'">
+                    and not exists(select 1 from tbl_user_department_rel usdpet where usdpet.user_id = us.PKID)
+                </when>
+                <otherwise>
+                    and exists(select 1 from tbl_user_department_rel usdpet where usdpet.department_id = #{params.departmentId} and usdpet.user_id = us.PKID)
+                </otherwise>
+            </choose>
+        </if>
+
+        /*指定用户id*/
+        <if test="params.userIds != null and params.userIds.size() > 0">
+            and us.PKID in
+            <foreach item="item" index="index" collection="params.userIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        /*排除用户id*/
+        <if test="params.excludeUserIds != null and params.excludeUserIds.size() > 0">
+            and us.PKID not in
+            <foreach item="item" index="index" collection="params.excludeUserIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        order by us.sort
+
+    </select>
+
+    <select id="findListByRoleIds" resultType="com.deskmedia.business.user.entity.User">
+        select * from tbl_user us where exists(select 1 from tbl_role_user rlus where rlus.user_id = us.PKID and rlus.role_id in
+        <foreach item="item" index="index" collection="roleIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        )
+    </select>
+
+    <select id="selectLikeByOutTime" resultType="com.deskmedia.business.user.entity.User">
+        SELECT u.*
+        FROM tbl_user u
+        WHERE 1=1
+        <if test="params.outTime!=null">
+            AND u.out_time is not null
+        </if>
+    </select>
+
+    <update id="updateUnbindSecureLogin">
+        UPDATE tbl_user
+        SET out_time = NULL, user_status = 1
+        WHERE PKID = #{userId}
+    </update>
+
+</mapper>

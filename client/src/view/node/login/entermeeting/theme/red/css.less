@@ -1,0 +1,101 @@
+.red {
+    #enterMeeting {
+
+        .enterMeetingTitle {
+            span {
+                color: #333;
+            }
+        }
+
+        .enterMeetingMain {
+
+            .enterMeetingMainBtn {
+                &.swiper-wrapper {
+                    .swiper-slide {
+
+                        &>div {
+                            background: fade(#fff, 75%);
+                            box-shadow: 0 0 0.3rem 0px fade(#C73333, 15%);
+                            border: 1px #F1DBDB solid;
+                            border-radius: 0;
+
+                            &::before {
+                                top: -3px;
+                                left: -3px;
+                            }
+
+                            &>div.lTitle {
+                                color: #333;
+                            }
+
+                            &>div.lList {
+
+                                li {
+                                    color: #666;
+
+                                    &:first-child::before {
+                                        background: url("./images/status.png") no-repeat top center;
+                                    }
+
+                                    &:nth-child(2)::before {
+                                        background: url("./images/time.png") no-repeat top center;
+                                    }
+
+                                    &:nth-child(3)::before {
+                                        background: url("./images/room.png") no-repeat top center;
+                                    }
+                                }
+                            }
+
+                            &>div.lBtn {
+                                background-color: #C73333;
+                                color: #fff;
+                                border-radius: 0;
+                            }
+
+                            & {
+
+                                &::after {
+                                    background: url("./images/tag2.png") no-repeat top center;
+                                }
+
+                                &>div.lList {
+                                    li:first-child span {
+                                        color: #999;
+                                    }
+                                }
+                            }
+
+                            &.status0 {
+
+                                &::after {
+                                    background: url("./images/tag0.png") no-repeat top center;
+                                }
+
+                                &>div.lList {
+                                    li:first-child span {
+                                        color: #FC912B;
+                                    }
+                                }
+                            }
+
+                            &.status1,
+                            &.status5 {
+
+                                &::after {
+                                    background: url("./images/tag1.png") no-repeat top center;
+                                }
+
+                                &>div.lList {
+                                    li:first-child span {
+                                        color: #2EE80D;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

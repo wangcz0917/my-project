@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.nodelayout.mapper.RoomNodeLayoutMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.nodelayout.entity.RoomNodeLayout">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="room_node_id" jdbcType="CHAR" property="roomNodeId"/>
+        <result column="node_id" jdbcType="CHAR" property="nodeId"/>
+        <result column="layout_obj_id" jdbcType="CHAR" property="layoutObjId"/>
+        <result column="obj_type" jdbcType="INTEGER" property="objType"/>
+        <result column="layout_point" jdbcType="VARCHAR" property="layoutPoint"/>
+        <result column="whole_sort" jdbcType="INTEGER" property="wholeSort"/>
+
+    </resultMap>
+
+    <select id="getListByRnlIDAndNodeID" resultMap="BaseResultMap">
+        SELECT * FROM tbl_room_node_layout WHERE room_node_id = #{rnlId} AND node_id = #{nodeId}
+    </select>
+
+    <select id="findRoomNodeLayout" resultMap="BaseResultMap" resultType="java.util.Map">
+        SELECT
+            rnl.layout_point
+        FROM
+            tbl_node n
+        LEFT JOIN tbl_room_node_rel rnr on n.PKID = rnr.node_id
+        LEFT JOIN tbl_room_node_layout rnl on rnr.pkid = rnl.room_node_id
+        WHERE room_no = #{roomNo}
+        AND rnr.node_id = #{nodeId} AND obj_type = #{layoutObjType}
+    </select>
+    <select id="findByRoomNodeIds" resultType="com.deskmedia.business.nodelayout.entity.RoomNodeLayout">
+        SELECT * FROM tbl_room_node_layout WHERE room_node_id in
+        <foreach item="item" index="index" collection="roomNodeIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+</mapper>

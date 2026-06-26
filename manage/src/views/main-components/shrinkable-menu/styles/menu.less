@@ -1,0 +1,134 @@
+@boxWidth: 40px;
+.ivu-shrinkable-menu {
+    height: 100%;
+    width: 100%;
+    .sidebar-menu-title {
+        height: 40px;
+        background-color: rgb(30, 137, 229);
+        padding-top: 8px;
+        color: #ffff;
+        text-align: center;
+        font-size: 14px;
+        line-height: 23px;
+    }
+}
+
+.IconBox {
+    display: inline-block;
+    margin-right: 10px;
+    width: 16px;
+    height: 16px;
+}
+
+.full-screen-btn-con {
+    display: inline-block;
+    width: @boxWidth;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    &:after {
+        content: " ";
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 0px;
+        width: 1px;
+        height: 20px;
+        background: #CFCFCF;
+        opacity: .2;
+    }
+    i {
+        vertical-align: middle;
+    }
+    .ivu-icon-arrow-expand:before {
+        color: #ffffff;
+    }
+}
+
+.lock-screen-btn-con {
+    display: inline-block;
+    width: @boxWidth; // padding: 18px 0;
+    text-align: center;
+    cursor: pointer; // position: relative;
+    //   &:after{
+    //     content: " ";
+    //     position: absolute;
+    //     top: 50%;
+    //     transform: translateY(-50%);
+    //     right: 0px;
+    //     width: 1px;
+    //     height: 20px;
+    //     background: #CFCFCF;
+    //     opacity: .2;
+    // }
+    i {
+        vertical-align: middle;
+    }
+    .ivu-icon-locked:before {
+        color: #ffffff;
+    }
+}
+
+.message-con {
+    display: inline-block;
+    width: @boxWidth; // padding: 18px 0;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    &:after {
+        content: " ";
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 0px;
+        width: 1px;
+        height: 20px;
+        background: #CFCFCF;
+        opacity: .2;
+    }
+    .ivu-badge-dot {
+        box-shadow: 0 0 0 0;
+    }
+    i {
+        vertical-align: middle;
+    }
+    .ivu-icon-ios-bell:before {
+        color: #ffffff;
+    }
+}
+
+.ivu-dropdown-rel {
+    .ivu-icon-paintbucket:before {
+        color: #ffffff;
+    }
+}
+
+.theme-switch-icon {
+    display: inline-block;
+    padding: 0 5px 0 20px;
+    position: relative;
+    &:after {
+        content: " ";
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 0px;
+        width: 1px;
+        height: 20px;
+        background: #CFCFCF;
+        opacity: .2;
+    }
+    .ivu-select-dropdown {
+        z-index: 99999;
+    }
+}
+
+.sidebar-menu-box {
+    height: calc(~ '100vh - 90px'); //~禁用less解析
+    overflow-y: auto;
+    width: 200px;
+}
+
+.sidebar-menu-box::-webkit-scrollbar {
+    display: none
+}

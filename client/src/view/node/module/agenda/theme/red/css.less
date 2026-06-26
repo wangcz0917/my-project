@@ -1,0 +1,66 @@
+.red {
+    #agenda {
+
+        .agendaDiv {
+
+            .agendaDivTop {
+                color: #B00000;
+
+                // text-shadow: 0 2px 6px fade(#000,20%);
+                // background: fade(#000,10%);
+                .agendaDivTopTitle i {
+                    font-weight: 500;
+                }
+
+                &::after {
+                    background-color: #F1DBDB;
+                }
+
+                .agendaDivTopTxt {
+                    color: #333;
+                    text-shadow: none;
+
+                    span {
+                        &::before {
+                            background-size: 80% !important;
+                        }
+
+                        &.agendaDivTopTxtTime::before {
+                            background: url("./images/time.png") no-repeat center;
+                        }
+
+                        &.agendaDivTopTxtAddr::before {
+                            background: url("./images/room.png") no-repeat center;
+                        }
+
+                        &.agendaDivTopTxtHoster::before {
+                            background: url("./images/hoster.png") no-repeat center;
+                        }
+                    }
+                }
+            }
+
+            .agendaDivMain {
+
+                .itemLi {
+                    // background: #aa0003;
+                    // box-shadow: 0px 0.1em 0.2em 0px fade(#000,40%);
+
+                    &::before {
+                        // border: 1px #8a0104 solid;
+                        border-bottom: 1px #FDEDED solid;
+                    }
+
+                    &>div {
+                        color: #999999;
+
+                        &:first-child {
+                            color: #333;
+                            font-weight: 500;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

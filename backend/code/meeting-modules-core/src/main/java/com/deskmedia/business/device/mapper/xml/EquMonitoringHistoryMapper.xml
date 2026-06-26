@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.device.mapper.EquipmentMonitoringHistoryMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.device.entity.EquipmentMonitoringHistory">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="equmonitoring_id" jdbcType="CHAR" property="equmonitoringId"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result column="network" jdbcType="VARCHAR" property="network"/>
+        <result column="wifi_ssid" jdbcType="VARCHAR" property="wifiSsid"/>
+        <result column="fill_time" jdbcType="TIMESTAMP" property="fillTime"/>
+        <result column="more_information" jdbcType="VARCHAR" property="moreInformation"/>
+        <result column="ext1" jdbcType="VARCHAR" property="ext1"/>
+
+    </resultMap>
+    <select id="findPageByParams" resultMap="BaseResultMap">
+        SELECT h.*
+        FROM tbl_equipment_monitoring_history  h
+        left join tbl_equipment_monitoring e on h.equmonitoring_id = e.pkid
+        WHERE 1=1
+        <if test="equmonitoringID != null and equmonitoringID != ''">
+            AND h.equmonitoring_id = #{equmonitoringID}
+        </if>
+        <if test="beginTime != null and beginTime != ''">
+            and h.fill_time <![CDATA[>=]]> #{beginTime}
+        </if>
+        <if test="endTime != null and endTime != ''">
+            and h.fill_time <![CDATA[<=]]> #{endTime}
+        </if>
+        order by h.fill_time desc
+    </select>
+    <delete id="deleteEqumonitoringhistoryByDay">
+        DELETE FROM tbl_equipment_monitoring_history WHERE TIMESTAMPDIFF(DAY,fill_time,NOW())>=
+        <if test="day>0">
+            ${day}
+        </if>
+        <if test="day == null">
+            60
+        </if>
+    </delete>
+    <select id="equmonitoringhistoryOuttimeCount" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM tbl_equipment_monitoring_history where TIMESTAMPDIFF(DAY,fill_time,NOW()) >=
+        <if test="day>0">
+            ${day}
+        </if>
+        <if test="day == null">
+            60
+        </if>
+    </select>
+</mapper>

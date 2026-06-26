@@ -1,0 +1,645 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.TopicUserMapper">
+    
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.TopicUser">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="external_key" jdbcType="VARCHAR" property="externalKey"/>
+
+        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>
+        <result column="topic_id" jdbcType="CHAR" property="topicId"/>
+        <result column="user_id" jdbcType="CHAR" property="userId"/>
+        <result column="participants_type" jdbcType="INTEGER" property="participantsType"/>
+        <result column="node_id" jdbcType="CHAR" property="nodeId"/>
+        <result column="user_layout_point" jdbcType="VARCHAR" property="userLayoutPoint"/>
+        <result column="the_front_screen" jdbcType="BIGINT" property="theFrontScreen"/>
+        <result column="after_the_screen" jdbcType="BIGINT" property="afterTheScreen"/>
+        <result column="user_sign_status" jdbcType="INTEGER" property="userSignStatus"/>
+        <result column="user_sign_time" jdbcType="TIMESTAMP" property="userSignTime"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="NodeRelID" jdbcType="CHAR" property="nodeRelID"/>
+
+    </resultMap>
+    
+
+    <select id="getTopicUserIdsDistinctByMeetingId" resultType="java.lang.String">
+     select DISTINCT(user_id) from tbl_topic_user WHERE meeting_id = #{meetingId}
+    </select>
+
+    <select id="findTopicUserByMeetingIdAndTopicIdAndUserId" resultMap="BaseResultMap">
+        SELECT
+        tu.*
+        FROM
+        tbl_topic_user tu
+        WHERE 1=1
+        <if test="meetingId !=null">
+            and tu.meeting_id = #{meetingId}
+        </if>
+        <if test="@com.deskmedia.base.BaseEntity@validPrimaryKey(topicId)">
+            and tu.topic_id = #{topicId}
+        </if>
+        <if test="userId !=null">
+            and tu.user_id = #{userId}
+        </if>
+    </select>
+
+    <select id="findTopicUserByMeetingIdAndTopicIdAndUserIds" resultMap="BaseResultMap">
+        SELECT
+        tu.*
+        FROM
+        tbl_topic_user tu
+        WHERE 1 = 1
+        <if test="meetingId != null">
+            and tu.meeting_id = #{meetingId}
+        </if>
+        <if test="topicId != null">
+            and tu.topic_id = #{topicId}
+        </if>
+        and tu.user_id in
+        <foreach collection="userIds" item="userId" open="(" close=")" separator=",">
+            #{userId}
+        </foreach>
+    </select>
+
+    <select id="findApiNodeJoinUserInfo" resultMap="BaseResultMap">
+        select t.* from tbl_topic_user t WHERE 1 = 1
+        <if test="meetingId !=null">
+            and t.meeting_id = #{meetingId}
+        </if>
+        <if test="topicId !=null">
+            and t.topic_id = #{topicId}
+        </if>
+        <if test="nodeId !=null">
+            and t.node_id = #{nodeId}
+        </if>
+    </select>
+
+    <select id="findTopicUserMapInfoList" resultType="java.util.Map">
+
+        SELECT
+            t1.pkid as pkid,
+            t1.user_id AS userId,
+            if(#{showNameIs},t2.user_name,t2.Nickname) AS nickname
+        FROM
+            tbl_topic_user t1
+            LEFT JOIN tbl_user t2 ON t2.PKID = t1.user_id
+        WHERE
+            t1.topic_id = #{topicId} AND t2.PKID IS NOT NULL
+        GROUP BY
+            UserID
+    </select>
+
+    <select id="findTopicUserListByMeetingId" resultMap="BaseResultMap">
+        SELECT t1.* FROM tbl_topic_user t1 WHERE meeting_id = #{meetingId} GROUP BY user_id
+    </select>
+
+    <update id="updateNodeLeave">
+        update tbl_topic_user set node_id = null,update_time = now() WHERE meeting_id = #{meetingId}
+        <if test="topicId != null">
+            and topic_id = #{topicId}
+        </if>
+        and node_id = #{nodeId}
+    </update>
+
+    <delete id="delAll" parameterType="java.util.Map">
+        delete from tbl_topic_user WHERE meeting_id IN
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+
+    </delete>
+
+    <delete id="delUserIdAll" parameterType="java.util.Map">
+        delete from tbl_topic_user WHERE user_id IN
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+    </delete>
+
+
+    <select id="findTopicUserByMeetingIdAndUsersId" resultType="String">
+        SELECT pkid FROM tbl_topic_user WHERE 1=1
+        <if test="meetingId != null">
+            AND meeting_id = #{meetingId}
+        </if>
+        <if test="userIds != null and userIds != ''">
+            AND user_id IN (${userIds});
+        </if>
+    </select>
+
+
+    <select id="findCountJoinMeetingUser" resultType="java.lang.Long">
+
+        SELECT COUNT(*) FROM (SELECT * FROM tbl_topic_user WHERE meeting_id = #{meetingId}
+
+        and node_id is not null and node_id != '0'
+        <if test="topicId !=null">
+            and topic_id = #{topicId}
+        </if>
+
+        GROUP BY user_id) as temp
+
+    </select>
+
+
+    <select id="findJoinUserSignListByMeetingId" resultType="java.util.Map">
+
+        SELECT
+            t2.PKID,
+            t2.nickname,
+            t2.user_rank,
+            t2.company,
+            t1.user_sign_time,
+            t3.user_sign_status as isSign
+
+        FROM
+            tbl_topic_user t1
+            LEFT JOIN tbl_user t2 ON t2.PKID = t1.user_id
+            LEFT join (
+                SELECT DISTINCT t1.user_id, t1.user_sign_status FROM tbl_topic_user t1 WHERE t1.meeting_id = #{meetingId}  AND t1.user_sign_status IS NOT NULL
+            )t3 on t2.PKID = t3.user_id
+
+        WHERE
+            t1.meeting_id = #{meetingId} AND t1.user_id IS NOT NULL
+        GROUP BY
+            t1.user_id
+
+    </select>
+
+    <select id="getTopicUserList" resultMap="BaseResultMap">
+        select t.* from tbl_topic_user t WHERE 1 = 1
+        <if test="meetingId !=null">
+            and t.meeting_id = #{meetingId}
+        </if>
+        <if test="userId !=null">
+            and t.user_id = #{userId}
+        </if>
+    </select>
+    <!--根据会议id、当前议题id、切换的议题id判断议题中人员位置是否移动了 true:没有移动，false:移动了-->
+    <select id="getWhetherTheMobile" resultType="boolean">
+     select count(t1.pkid) from tbl_topic_user t1,tbl_topic_user t2
+	 where 1=1
+	 and t1.meeting_id=#{meetingId}
+	 and t2.meeting_id=#{meetingId}
+	 and t1.topic_id=#{currentTopicId}
+	 and t2.topic_id=#{handoverTopicId}
+	 and t1.user_id=#{userId}
+	 and t2.user_id=#{userId}
+	 and t1.node_id=t2.node_id
+	 LIMIT 1
+    </select>
+
+    <!--根据会议id、当前议题id、切换的议题id判断议题中人员角色是否修改了 true:没有修改，false:修改了-->
+    <select id="getIsChangeRole" resultType="java.lang.Boolean">
+     select count(t1.pkid) from tbl_topic_user t1,tbl_topic_user t2
+	 where 1=1
+	 and t1.meeting_id=#{meetingId}
+	 and t2.meeting_id=#{meetingId}
+	 and t1.topic_id=#{currentTopicId}
+	 and t2.topic_id=#{handoverTopicId}
+	 and t1.user_id=#{userId}
+	 and t2.user_id=#{userId}
+	 and t1.node_id=t2.node_id
+	 and t1.participants_type = t2.participants_type
+	 LIMIT 1
+    </select>
+
+
+
+
+
+    <update id="resetSignStatus" parameterType="java.lang.String">
+		 UPDATE  tbl_topic_user
+			SET
+                user_sign_status = null,
+				user_sign_time = null
+	        WHERE meeting_id = #{meetingId};
+    </update>
+
+    <!--根据会议id、议题id、主持人的字段标识查询当前会议议题中是否有主持人-->
+    <select id="getIsThereAModerator" resultType="java.lang.Integer">
+	 select count(role_id) from tbl_topic_user ttu
+	 LEFT JOIN tbl_role_permiss_rel trp on ttu.participants_type = trp.role_id
+	 and trp.permiss_id =(SELECT PKID from tbl_permission where identity = #{compereEntity})
+	 and ttu.meeting_id = #{meetingId}
+	 and ttu.topic_id = #{topicId}
+	 and ttu.node_id is not null and ttu.node_id != '0'
+    </select>
+
+
+
+    <select id="getSignedUserIdsByMeetignIdAndTopicId" resultType="java.lang.String">
+        select
+        user_id
+        from tbl_topic_user
+        where user_sign_status = 1
+        <if test="meetingId !=null">
+            and meeting_id = #{meetingId}
+        </if>
+        <if test="topicId !=null">
+            and topic_id = #{topicId}
+        </if>
+    </select>
+
+    <update id="updateSignedUsers">
+        update
+        tbl_topic_user
+        set user_sign_status = 1,user_sign_time = now(),update_time = now()
+        where user_sign_status is NULL
+        <if test="meetingId !=null">
+            and meeting_id = #{meetingId}
+        </if>
+        <if test="topicId !=null">
+            and topic_id = #{topicId}
+        </if>
+        and user_id in
+        <foreach collection="userIds" item="userId" open="(" close=")" separator=",">
+            #{userId}
+        </foreach>
+    </update>
+
+
+
+    <select id="getHostTopicUserIds" resultType="java.lang.String">
+        select ttu.pkid
+        from tbl_topic_user ttu
+        LEFT JOIN tbl_role_permiss_rel trp on ttu.participants_type = trp.role_id
+        LEFT JOIN tbl_permission tp on tp.PKID = trp.permiss_id
+        where ttu.meeting_id = #{meetingId}
+          and ttu.topic_id = #{topicId}
+          and tp.`identity` = ${@com.deskmedia.base.ConstKit@ADMINMENU_FLAG}
+          and ttu.node_id is not null and ttu.node_id != '0'
+    </select>
+
+
+    <select id="getTopicUserIdsByUserIds" resultType="java.lang.String">
+        SELECT
+        *
+        FROM
+        tbl_topic_user
+        WHERE
+        meeting_id = #{meetingId}
+        AND topic_id = #{topicId}
+        AND user_id IN
+        <foreach collection="userIds" item="userId" open="(" close=")" separator=",">
+            #{userId}
+        </foreach>
+
+    </select>
+
+    <update id="updateNodeIdToNullByParam">
+
+        UPDATE tbl_topic_user tu SET tu.node_id = NULL, tu.user_layout_point = null, tu.update_time = now() WHERE 1=1
+
+        <if test="params.nodeIds != null and params.nodeIds.size() > 0">
+            and tu.node_id in
+            <foreach item="item" index="index" collection="params.nodeIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+
+        <if test="params.meetingIds != null and params.meetingIds.size() > 0">
+            and tu.meeting_id in
+            <foreach item="item" index="index" collection="params.meetingIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.topicIds != null and params.topicIds.size() > 0">
+            and tu.topic_id in
+            <foreach item="item" index="index" collection="params.topicIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.userIds != null and params.userIds.size() > 0">
+            and tu.user_id in
+            <foreach item="item" index="index" collection="params.userIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="params.meetingRoomNos != null and params.meetingRoomNos.size() > 0">
+            and exists(select 1 from tbl_room_meeting rmt  where rmt.meeting_id = tu.meeting_id and rmt.room_no in
+            <foreach item="item" index="index" collection="params.meetingRoomNos" open="(" separator="," close=")">
+                #{item}
+            </foreach>)
+        </if>
+
+    </update>
+
+
+    <resultMap id="findSimpleAttendUserInfoByMeetingIdMap" type="com.deskmedia.business.meeting.entity.TopicUser" extends="BaseResultMap">
+
+
+        <association property="user" javaType="com.deskmedia.business.user.entity.User">
+            <id column="us_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="us_Nickname" jdbcType="VARCHAR" property="nickname"/>
+            <result column="us_UserName" jdbcType="VARCHAR" property="userName"/>
+            <result column="us_Phone" jdbcType="VARCHAR" property="phone"/>
+            <result column="us_Email" jdbcType="VARCHAR" property="email"/>
+            <result column="u_EncryptLevel" jdbcType="INTEGER" property="encryptLevel"/>
+
+            <association property="userDetail" javaType="com.deskmedia.business.user.entity.UserDetail">
+                <id column="usd_PKID" jdbcType="CHAR" property="pkid"/>
+                <result column="usd_ding_user_id" jdbcType="VARCHAR" property="dingUserId"/>
+            </association>
+
+            <collection property="departmentList" ofType="com.deskmedia.business.user.entity.Department">
+                <id column="d_PKID" jdbcType="CHAR" property="pkid"/>
+                <result column="d_DptName" jdbcType="VARCHAR" property="name"/>
+                <result column="d_Sort" jdbcType="INTEGER" property="sort"/>
+            </collection>
+
+            <collection property="positionList" ofType="com.deskmedia.business.user.entity.Position">
+                <id column="p_PKID" jdbcType="CHAR" property="pkid"/>
+                <result column="p_PstName" jdbcType="VARCHAR" property="name"/>
+                <result column="p_Sort" jdbcType="INTEGER" property="sort"/>
+            </collection>
+        </association>
+
+
+
+    </resultMap>
+
+    <select id="findSimpleAttendUserInfoByMeetingId" resultMap="findSimpleAttendUserInfoByMeetingIdMap">
+
+        SELECT
+            tpus.*,
+            us.PKID as us_PKID,
+            us.nickname as us_Nickname,
+            us.user_name as us_UserName,
+            us.phone as us_Phone,
+            us.email as us_Email,
+            IFNULL(td.PKID,0) AS deptId,
+            IFNULL(td.name,'') AS dptName,
+            IFNULL(td.sort,9999) AS dptSort,
+            IFNULL(tp.PKID,0) AS posiId,
+            IFNULL(tp.name,'') AS pstName,
+            IFNULL(tp.Sort,999) AS poisSort
+
+        FROM
+            tbl_topic_user tpus
+        left join tbl_user us on tpus.user_id = us.PKID
+        LEFT JOIN tbl_user_department_rel t2 ON t2.user_id = us.PKID
+        LEFT JOIN tbl_department td ON t2.department_id = td.PKID
+        LEFT JOIN tbl_user_position_rel up ON us.PKID = up.user_id
+        LEFT JOIN tbl_position tp ON up.position_id = tp.PKID
+
+        where tpus.meeting_id = #{meetingId}
+        ORDER BY poisSort ASC,dptSort ASC ,us.Sort ASC,us.PKID ASC
+    </select>
+
+    <select id="findTopicUserByMeetingIdAndTopicIdAndNickname" resultType="com.deskmedia.business.meeting.entity.TopicUser">
+        select *
+        from tbl_topic_user tu left join tbl_user u on tu.user_id = u.pkid
+        where
+        tu.meeting_id = #{meetingId}
+        and u.nickname = #{nickname}
+        <if test="topicId != null">
+            and tu.topic_id = #{topicId}
+        </if>
+        <if test="selectedUserIds != null and selectedUserIds.size &gt; 0">
+            and tu.user_id not in
+            <foreach collection="selectedUserIds" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+
+
+
+
+    <select id="getMeetingUserIds" resultType="java.lang.String">
+        SELECT DISTINCT
+            user_id
+        FROM
+            tbl_topic_user
+        WHERE
+            meeting_id = #{meetingId}
+    </select>
+    <select id="getMeetingIdsByUserId" resultType="java.lang.String">
+        SELECT
+            ttu.meeting_id
+        FROM
+            tbl_topic_user ttu
+        WHERE
+            ttu.user_id = #{userId}
+    </select>
+
+
+
+
+    <resultMap id="getUsersByMeetingIdMap" type="com.deskmedia.business.user.entity.User">
+
+        <id column="tu_PKID" jdbcType="CHAR" property="pkid"/>
+        <id column="tu_phone" jdbcType="CHAR" property="phone"/>
+        <id column="tu_userName" jdbcType="CHAR" property="userName"/>
+        <association property="userDetail" javaType="com.deskmedia.business.user.entity.UserDetail">
+            <id column="usd_PKID" jdbcType="CHAR" property="pkid"/>
+            <id column="usd_dingUserId" jdbcType="CHAR" property="dingUserId"/>
+        </association>
+
+    </resultMap>
+
+    <select id="getUsersByMeetingId" parameterType="java.lang.String" resultMap="getUsersByMeetingIdMap">
+       SELECT
+        tu.PKID as tu_PKID,
+        tu.Phone as tu_phone,
+        tu.user_name as tu_userName,
+        usd.PKID as usd_PKID,
+        usd.ding_user_id as usd_dingUserId
+       FROM
+	    tbl_topic_user AS tpu
+	   LEFT JOIN tbl_user AS tu ON tpu.user_id = tu.PKID
+       left join tbl_user_detail usd on usd.user_id = tu.PKID
+       WHERE
+	    tpu.meeting_id = #{meetingId}
+    </select>
+
+    <select id="getEmceeByMeetingId" resultType="java.lang.String">
+        SELECT distinct tu.pkid
+        FROM tbl_topic_user tu
+                 LEFT JOIN tbl_role r ON r.PKID = tu.participants_type
+        WHERE tu.meeting_id = #{meetingId}
+          AND tu.participants_type = #{roleId}
+    </select>
+
+    <select id="findAllTopicUserByMeetingId" resultMap="findSimpleAttendUserInfoByMeetingIdMap">
+        SELECT
+            tu.*,
+            u.PKID as us_PKID,
+            u.nickname as us_Nickname,
+            u.user_name as us_UserName,
+            u.phone as us_Phone,
+            u.email as us_Email,
+            usd.PKID as usd_PKID,
+            usd.ding_user_id as usd_ding_user_id
+        FROM tbl_topic_user tu
+        LEFT JOIN tbl_user u ON u.PKID = tu.user_id
+        LEFT JOIN tbl_user_detail usd ON usd.user_id = u.PKID
+        WHERE tu.meeting_id = #{meetingId}
+        GROUP BY tu.user_id
+    </select>
+    <select id="findAllTopicSignUserByMeetingId" resultMap="findSimpleAttendUserInfoByMeetingIdMap">
+        SELECT
+            tu.*,
+            u.PKID as us_PKID,
+            u.nickname as us_Nickname,
+            u.user_name as us_UserName,
+            u.phone as us_Phone,
+            u.email as us_Email,
+            usd.PKID as usd_PKID,
+            usd.ding_user_id as usd_ding_user_id
+        FROM tbl_topic_user tu
+        LEFT JOIN tbl_user u ON u.PKID = tu.user_id
+        LEFT JOIN tbl_user_detail usd ON usd.user_id = u.PKID
+
+        WHERE tu.meeting_id = #{meetingId} and tu.user_sign_status = 1
+        GROUP BY tu.user_id
+    </select>
+
+
+    <select id="findAllTopicLeaveUserByMeetingId" resultMap="findSimpleAttendUserInfoByMeetingIdMap">
+        SELECT
+            tu.*,
+            u.PKID as us_PKID,
+            u.nickname as us_Nickname,
+            u.user_name as us_UserName,
+            u.phone as us_Phone,
+            u.email as us_Email,
+            usd.PKID as usd_PKID,
+            usd.ding_user_id as usd_ding_user_id
+        FROM tbl_topic_user tu
+        LEFT JOIN tbl_user u ON u.PKID = tu.user_id
+        LEFT JOIN tbl_user_detail usd ON usd.user_id = u.PKID
+        WHERE tu.meeting_id = #{meetingId} and tu.user_sign_status = 2
+        GROUP BY tu.user_id
+    </select>
+
+
+
+    <select id="findTopicUserByMeetingIdsAndUserIds" resultMap="BaseResultMap">
+        SELECT
+        *
+        FROM
+        tbl_topic_user tu
+        <where>
+            <if test="meetingIds != null and meetingIds.size() > 0">
+                tu.meeting_id IN
+                <foreach collection="meetingIds" item="item" open="(" close=")" separator=",">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="userIds != null and userIds.size() > 0">
+                AND tu.user_id IN
+                <foreach collection="userIds" item="item" open="(" close=")" separator=",">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+
+
+    </select>
+    <select id="findTopicUserByTopicIds" resultType="com.deskmedia.business.meeting.entity.TopicUser">
+        select tpu.* from tbl_topic_user tpu where tpu.topic_id in
+        <foreach collection="topicIds" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+    </select>
+
+    <select id="getMeetingStatistics" resultType="java.util.Map">
+        SELECT
+            MONTH(create_time) AS month,
+            COUNT(*) AS meetingCount
+        FROM
+            tbl_topic_user
+        WHERE
+            user_id = #{userId}
+          AND YEAR(create_time) = #{year}
+        GROUP BY
+            MONTH(create_time)
+        ORDER BY
+            month;
+    </select>
+
+    <resultMap id="findTopicUserMap" type="com.deskmedia.business.meeting.entity.TopicUser">
+
+        <id column="PKID" jdbcType="INTEGER" property="pkid"/>
+        <result column="meeting_id" jdbcType="VARCHAR" property="meetingId"/>
+        <result column="topic_id" jdbcType="VARCHAR" property="topicId"/>
+        <result column="user_id" jdbcType="VARCHAR" property="userId"/>
+        <result column="participants_type" jdbcType="VARCHAR" property="participantsType"/>
+        <result column="node_id" jdbcType="VARCHAR" property="nodeId"/>
+        <result column="user_layout_point" jdbcType="VARCHAR" property="userLayoutPoint"/>
+        <result column="the_front_screen" jdbcType="BIGINT" property="theFrontScreen"/>
+        <result column="after_the_screen" jdbcType="BIGINT" property="afterTheScreen"/>
+        <result column="user_sign_status" jdbcType="INTEGER" property="userSignStatus"/>
+        <result column="user_sign_time" jdbcType="TIMESTAMP" property="userSignTime"/>
+        <result column="external_key" jdbcType="VARCHAR" property="externalKey"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+
+        <association property="user" javaType="com.deskmedia.business.user.entity.User">
+            <id column="u_PKID" jdbcType="INTEGER" property="pkid"/>
+            <result column="u_UserCode" jdbcType="VARCHAR" property="userCode"/>
+            <result column="u_UserPwd" jdbcType="VARCHAR" property="userPwd"/>
+            <result column="u_UserName" jdbcType="VARCHAR" property="userName"/>
+            <result column="u_Nickname" jdbcType="VARCHAR" property="nickname"/>
+            <result column="u_UserType" jdbcType="INTEGER" property="userType"/>
+            <result column="u_UserSex" jdbcType="INTEGER" property="userSex"/>
+            <result column="u_UserRank" jdbcType="VARCHAR" property="userRank"/>
+            <result column="u_Company" jdbcType="VARCHAR" property="company"/>
+            <result column="u_Email" jdbcType="VARCHAR" property="email"/>
+            <result column="u_Phone" jdbcType="VARCHAR" property="phone"/>
+            <result column="u_AvatarPath" jdbcType="VARCHAR" property="avatarPath"/>
+            <result column="u_SmallAvatarPath" jdbcType="VARCHAR" property="smallAvatarPath"/>
+            <result column="u_UserStatus" jdbcType="INTEGER" property="userStatus"/>
+            <result column="u_ContactInfo" jdbcType="VARCHAR" property="contactInfo"/>
+            <result column="u_Sort" jdbcType="INTEGER" property="sort"/>
+            <result column="u_Ext1" jdbcType="VARCHAR" property="ext1"/>
+            <result column="u_Ext2" jdbcType="VARCHAR" property="ext2"/>
+            <result column="u_Ext3" jdbcType="VARCHAR" property="ext3"/>
+            <result column="u_EncryptLevel" jdbcType="INTEGER" property="encryptLevel"/>
+        </association>
+    </resultMap>
+
+    <select id="findMeetingTopicUserData" resultMap="findTopicUserMap">
+        SELECT
+        tu.*,
+        u.PKID AS u_PKID,
+        u.user_code AS u_UserCode,
+        u.user_pwd AS u_UserPwd,
+        u.user_name AS u_UserName,
+        u.nickname AS u_Nickname,
+        u.user_type AS u_UserType,
+        u.user_sex AS u_UserSex,
+        u.user_rank AS u_UserRank,
+        u.company AS u_Company,
+        u.email AS u_Email,
+        u.phone AS u_Phone,
+        u.avatar_path AS u_AvatarPath,
+        u.small_avatar_path AS u_SmallAvatarPath,
+        u.user_status AS u_UserStatus,
+        u.contact_info AS u_ContactInfo,
+        u.sort AS u_Sort
+        FROM
+        tbl_topic_user tu
+        LEFT JOIN tbl_user u ON u.PKID = tu.user_id
+        WHERE 1 = 1
+        <if test="meetingId != null">
+            and tu.meeting_id = #{meetingId}
+        </if>
+        <if test="topicId != null">
+            and tu.topic_id = #{topicId}
+        </if>
+        and tu.user_id in
+        <foreach collection="userIds" item="userId" open="(" close=")" separator=",">
+            #{userId}
+        </foreach>
+    </select>
+
+
+</mapper>

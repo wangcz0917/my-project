@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.mqtt.mapper.IMqttScanSafeGroupRelMapper">
+    <resultMap id="baseMap" type="com.deskmedia.business.mqtt.entity.IMqttScanSafeGroupRel">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="group_id" jdbcType="CHAR" property="groupId"/>
+        <result column="scan_safe_id" jdbcType="CHAR" property="scanSafeId"/>
+        <result column="Sort" jdbcType="INTEGER" property="sort"/>
+        <association property="imqttScanSafe" javaType="com.deskmedia.business.mqtt.entity.IMqttScanSafe">
+            <id column="scan_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="scan_S_Name" jdbcType="VARCHAR" property="name"/>
+            <result column="scan_S_Password" jdbcType="VARCHAR" property="password"/>
+            <result column="scan_Macs" jdbcType="VARCHAR" property="macs"/>
+            <result column="scan_S_Type" jdbcType="INTEGER" property="type"/>
+            <result column="scan_DeviceVersion" jdbcType="VARCHAR" property="deviceVersion"/>
+            <result column="scan_UpdateTime" jdbcType="TIMESTAMP" property="updateTime"/>
+        </association>
+    </resultMap>
+    <select id="findIMqttScanSafeGroupRelParams" resultMap="baseMap">
+        SELECT sfr.*,
+        sf.PKID as scan_PKID,
+        sf.name as scan_S_Name,
+        sf.password as scan_S_Password,
+        sf.Macs as scan_Macs,
+        sf.type as scan_S_Type,
+        sf.device_version as scan_DeviceVersion,
+        sf.update_time as scan_UpdateTime
+        FROM tbl_mqtt_scansafe_group_rel sfr
+        LEFT JOIN tbl_mqtt_scansafe sf ON(sf.PKID = sfr.scan_safe_id)
+        where 1=1
+        <if test="groupId != null">
+            AND sfr.group_id = #{groupId} AND sf.PKID is not null
+        </if>
+        <if test="sName != null and sName != ''">
+            AND sf.name like concat('%',#{sName},'%')
+        </if>
+        <if test="sType != null and sType != ''">
+            AND sf.type = #{sType}
+        </if>
+        <if test="scanSafeId != null">
+            AND sfr.scan_safe_id = #{scanSafeId}
+        </if>
+        <if test="groupId == null and scanSafeId == null">
+            group by sfr.scan_safe_id
+        </if>
+    </select>
+    <select id="findRelByGroupAndScans" resultType="com.deskmedia.business.mqtt.entity.IMqttScanSafeGroupRel">
+        SELECT * FROM tbl_mqtt_scansafe_group_rel
+        WHERE 1=1
+        <if test="groupIds != null and groupIds.size() > 0">
+            and group_id IN
+            <foreach item="item" index="index" collection="groupIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="scanSafeIds != null and scanSafeIds.size() > 0">
+            and scan_safe_id IN
+            <foreach item="item" index="index" collection="scanSafeIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+    <delete id="deleteScanSafeGroupRelList">
+        delete from tbl_mqtt_scansafe_group_rel where scan_safe_id in
+        <foreach collection="scanSafeIds" item="scanSafeId" open="(" separator="," close=")">
+            #{scanSafeId}
+        </foreach>
+    </delete>
+</mapper>

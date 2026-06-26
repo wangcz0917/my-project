@@ -1,0 +1,35 @@
+.red {
+    .news {
+        background: #fff;
+        box-shadow: 0 0 0.3rem fade(#000, 10%);
+
+        &>i {
+            border-top-color: #fff;
+        }
+
+        &>div.newsClose {
+            background: url("./images/close.png") no-repeat center;
+        }
+
+        &>div.newsMain {
+
+            color: #333;
+
+            div.newsMainTxt {
+                color: #333;
+            }
+
+            div.newsMainT {
+                color: #999;
+
+                &>label {
+                    color: #999;
+
+                    &>i {
+                        background: url("./images/look.png") no-repeat center;
+                    }
+                }
+            }
+        }
+    }
+}

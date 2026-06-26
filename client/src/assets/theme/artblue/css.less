@@ -1,0 +1,473 @@
+.theme-artblue {
+
+    // 业务状态色，会议、议题
+    // 未开始
+    --logic-status-0: #FC912B;
+    // 进行中
+    --logic-status-1: #2EE80D;
+    // 已结束
+    --logic-status-2: fade(#fff, 50%);
+
+    // 通过
+    --appove-status-0: #19D300;
+    // 驳回
+    --appove-status-1: #FF5B5B;
+    // 等待
+    --appove-status-2: #FC912B;
+
+    // 按钮    
+    --btn-default-bgcolor: #2A86F0; // 默认    
+    --btn-default2-bgcolor: fade(#fff, 20%); // 默认-弱化    
+    --btn-cancel-bgcolor: #B7C5D3; // 取消    
+    --btn-warning-bgcolor: #FF5B5B; // 警告    
+    --btn-edit-bgcolor: #19D300; // 编辑    
+    --btn-danger-bgcolor: #FC912B; // 危险    
+    --btn-ok-bgcolor: #19D300; // 同意
+
+    // 圆角
+    --box-small-radius: 0.1rem;
+    --box-radius: 0.2rem;
+    --box-big-radius: 0.3rem;
+
+    // 弹窗
+    --box-shadow: 0 0.1rem 1rem 0.2rem fade(#000, 20%);
+    --box-top-height: 2.3rem;
+    --box-top-bgcolor: #187FD7;
+}
+
+.artblue {
+
+    &.hideLogo {
+        .topBarLogo, .bottomLogo,#taskBarLogo {
+            background: none !important;
+        }
+    }
+
+    .theme-artblue();
+
+    .bg {
+        background: url("./images/bg.jpg") no-repeat center;
+        .cover();
+        background-attachment: fixed;
+    }
+
+    .topLine::before {
+        background: fade(#0091ff, 50%);
+    }
+
+    // 头部栏
+    .topBar,
+    .topBtn {
+
+         .topMeetingLogo{
+            color: #005399;
+            background: url("./images/topMeetingLogo.png") no-repeat center left;
+        }
+
+        .topBarLogo {
+            color: #fff;
+            background: url("./images/logo1.png") no-repeat center left;
+        }
+
+        .topBarShareStatus {
+
+            background: fade(#00257A, 30%);
+            box-shadow: inset 0px 0px 0 1px rgba(255, 255, 255, 0.13);
+            color: #fff;
+
+            i {
+                background: url("./images/iconshare.png") no-repeat center;
+            }
+        }
+
+        .topBarBack {
+            background: fade(#00257A, 30%);
+            color: #fff;
+            box-shadow: inset 0px 0px 0 1px rgba(255, 255, 255, 0.13);
+
+            i {
+                background: url("./images/back.png") no-repeat center;
+            }
+        }
+
+        .topLogin {
+            i {
+                width: 1rem !important;
+                height: 1rem !important;
+                background: url("./images/login.png") no-repeat center;
+            }
+
+            &.user i {
+                background: url("./images/userlogin.png") no-repeat center;
+            }
+        }
+
+        .topUser {
+            i {
+                width: 1rem !important;
+                height: 1rem !important;
+                background: url("./images/user.png") no-repeat center;
+            }
+        }
+
+        .topMeet {
+            i {
+                width: 1rem !important;
+                height: 1rem !important;
+                background: url("./images/meet.png") no-repeat center;
+            }
+        }
+
+        .topBarClose {
+            background: fade(#00257A, 30%);
+
+            i {
+                background: url("./images/close.png") no-repeat center;
+            }
+        }
+    }
+
+    .logoShow {
+
+        &::before,
+        &::after {
+            opacity: 0.2;
+        }
+
+        &::before {
+            background: linear-gradient(-90deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        &::after {
+            background: linear-gradient(90deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+        }
+    }
+
+    i.bottomLogo {
+        background: url("./images/logo.png") no-repeat center;
+        opacity: 0.1;
+    }
+
+    .logoShow i.bottomLogo,
+    #taskBarLogo {
+        opacity: 0.1 !important;
+
+        span {
+            color: #FFF;
+        }
+    }
+
+    .swiper-pagination {
+
+        &-bullet {
+            background-color: fade(#fff, 30%) !important;
+
+            &-active {
+                background-color: #2DD2FC !important;
+            }
+        }
+    }
+
+    // 菜单图标
+    .menu {
+        &HYQD {
+            background: url("./images/submenu/submenu5.png") no-repeat center;
+        }
+
+        &YTRW {
+            background: url("./images/submenu/submenu26.png") no-repeat center;
+        }
+
+        &HYYC {
+            background: url("./images/submenu/submenu1.png") no-repeat center;
+        }
+
+        &YTWJ {
+            background: url("./images/submenu/submenu2.png") no-repeat center;
+        }
+
+        &HYTP {
+            background: url("./images/submenu/submenu7.png") no-repeat center;
+        }
+
+        &CHRY {
+            background: url("./images/submenu/submenu3.png") no-repeat center;
+        }
+
+        &HJFW {
+            background: url("./images/submenu/submenu4.png") no-repeat center;
+        }
+
+        &JLTS {
+            background: url("./images/submenu/submenu21.png") no-repeat center;
+        }
+
+        &LMT {
+            background: url("./images/submenu/submenu17.png") no-repeat center;
+        }
+
+        &DZBB {
+            background: url("./images/submenu/submenu23.png") no-repeat center;
+        }
+
+        &USB {
+            background: url("./images/submenu/submenu11.png") no-repeat center;
+        }
+
+        &JSQ {
+            background: url("./images/submenu/submenu6.png") no-repeat center;
+        }
+
+        &CQXT {
+            background: url("./images/submenu/submenu15.png") no-repeat center;
+        }
+
+        &XH {
+            background: url("./images/submenu/submenu22.png") no-repeat center;
+        }
+
+        &ZCKZ {
+            background: url("./images/submenu/submenu9.png") no-repeat center;
+        }
+
+        &XHKZ {
+            background: url("./images/submenu/submenu20.png") no-repeat center;
+        }
+
+        &QHHY {
+            background: url("./images/submenu/submenu24.png") no-repeat center;
+        }
+
+        &QHYT {
+            background: url("./images/submenu/submenu13.png") no-repeat center;
+        }
+
+        &SFRZ {
+            background: url("./images/submenu/submenu10.png") no-repeat center;
+        }
+
+        &HYJL {
+            background: url("./images/submenu/submenu19.png") no-repeat center;
+        }
+
+        &HYJY {
+            background: url("./images/submenu/submenu28.png") no-repeat center;
+        }
+
+        &TYGJ {
+            background: url("./images/submenu/submenu12.png") no-repeat center;
+        }
+
+        &SQ {
+            background: url("./images/submenu/submenu14.png") no-repeat center;
+        }
+
+        &FOLD {
+            background: url("./images/submenu/submenu2.png") no-repeat center;
+        }
+
+        &WZLL {
+            background: url("./images/submenu/submenu27.png") no-repeat center;
+        }
+
+        &GBCX {
+            background: url("./images/submenu/submenu29.png") no-repeat center;
+        }
+    }
+
+    // 用户头像
+    .userAvatar {
+        background-image: url("./images/man.png");
+        background-repeat: no-repeat;
+
+        &.woman {
+            background-image: url("./images/woman.png");
+            background-repeat: no-repeat;
+        }
+    }
+
+    // 子页面背景
+    .subPageBg {
+        background: fade(#005c9e, 70%);
+        border: 1px #0878C8 solid;
+        box-shadow: 0 0 0.3rem fade(#000, 20%);
+        border-radius: var(--box-radius);
+        margin-top: var(--topBarHeight);
+        margin-left: 1rem;
+        margin-right: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    // 文件按钮
+    .pFileBtn {
+        color: #fff;
+        background: fade(#16476B, 60%);
+        box-shadow: 0px 0.1rem 0.3rem 0px fade(#000, 15%);
+
+        &.active,
+        &:active {
+            background: fade(#2A86F0, 80%);
+        }
+    }
+
+    // 列表展开
+    .listpage {
+
+        .listpageMain {
+
+            .itemLi {
+                color: #fff;
+                border: 1px #0878C8 solid;
+                box-shadow: 0px 0 0.3em 0px fade(#000, 20%);
+
+                .itemLiTop {
+                    background: fade(#006DBC, 70%);
+                    border: 1px #0878C8 solid;
+
+                    // 左边标题区域
+                    .itemLiTopL {
+
+                        // 标题
+                        .itemLiTopLTxt {
+
+                            .topTag {
+                                margin-left: 0.5rem;
+                            }
+                        }
+                    }
+
+                    // 右边图标描述
+                    .itemLiTopR {
+
+                        span {
+                            background-image: url("./images/tag0.png");
+                        }
+                    }
+                }
+
+                .itemLiMainF {
+                    background: fade(#005C9E, 70%);
+                }
+
+                // 展开状态
+                &.active {
+                    .itemLiTopR span {
+                        background-image: url("./images/tag1.png");
+                    }
+                }
+            }
+        }
+    }
+
+    .fileExt {
+        background: url('./images/ext/other.png');
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+
+        &.xls {
+            background: url('./images/ext/xls.png');
+        }
+
+        &.xlsx {
+            background: url('./images/ext/xlsx.png');
+        }
+
+        &.ppt {
+            background: url('./images/ext/ppt.png');
+        }
+
+        &.pptx {
+            background: url('./images/ext/pptx.png');
+        }
+
+        &.pdf {
+            background: url('./images/ext/pdf.png');
+        }
+
+        &.doc {
+            background: url('./images/ext/doc.png');
+        }
+
+        &.docx {
+            background: url('./images/ext/docx.png');
+        }
+
+        &.jpg,
+        &.jpeg {
+            background: url('./images/ext/jpg.png');
+        }
+
+        &.png {
+            background: url('./images/ext/png.png');
+        }
+
+        &.bmp {
+            background: url('./images/ext/bmp.png');
+        }
+
+        &.gif {
+            background: url('./images/ext/gif.png');
+        }
+
+        &.tif {
+            background: url('./images/ext/tif.png');
+        }
+
+        &.dwg {
+            background: url('./images/ext/dwg.png');
+        }
+
+        &.dps {
+            background: url('./images/ext/dps.png');
+        }
+
+        &.et {
+            background: url('./images/ext/et.png');
+        }
+
+        &.wps {
+            background: url('./images/ext/wps.png');
+        }
+
+        &.ofd {
+            background: url('./images/ext/ofd.png');
+        }
+
+        &.mp4 {
+            background: url('./images/ext/mp4.png');
+        }
+
+        &.mp3 {
+            background: url('./images/ext/mp3.png');
+        }
+
+        &.fold {
+            background: url('./images/ext/fold.png');
+        }
+    }
+
+    // 缺省图-有底色
+    .nullStyle1 {
+
+        &::before {
+            background: url("./images/null1.png") no-repeat center;
+        }
+
+        label {
+            color: fade(#fff, 80%);
+        }
+    }
+
+    //  缺省图-无底色
+    .nullStyle2 {
+
+        &::before {
+            background: url("./images/null2.png") no-repeat center;
+        }
+
+        label {
+            color: fade(#999, 70%);
+        }
+    }
+}
+

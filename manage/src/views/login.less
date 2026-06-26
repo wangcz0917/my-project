@@ -1,0 +1,256 @@
+.login{
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/login/loginWaitBack.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    &-con{
+        width: 690px;
+        height: 435px;
+        background: #fff;
+        border-radius:10px;
+        padding: 9px;
+        background-image: url('../images/login/loginWait.png');
+        background-repeat: no-repeat;
+        background-size: cover;
+        transition: all .3s;
+        position: relative;
+        .isCheckboxTop{
+          margin-bottom: 0;
+          margin-top: 25px;
+        }
+        &.isvaerFiy{
+          height: 490px;
+          .isCheckboxTop{
+            margin-bottom: 0;
+          }
+        }
+    }
+}
+
+.bg2{
+    background-position: -765px 0;
+}
+.tabPane{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    &-left{
+        margin-left: 45px;
+        &-title{
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            font-size: 0;
+            .tit{
+                font-size:28px;
+                font-family:NotoSansHans-Medium;
+                font-weight:500;
+                color:rgba(103,112,123,1);
+                margin-right: 8px;
+            }
+            .name{
+                font-size:17px;
+                font-family:NotoSansHans-Medium;
+                font-weight:500;
+                color:rgba(45,140,240,1);
+                margin-right: 6px;
+            }
+            .versions{
+                width: 40px;
+                height: 13px;
+                font-size: 12px;
+                color: #fff;
+                background: rgba(45,140,240,1);
+                padding: 0 3px;
+                // background-image: url('../images/login/version10.jpg');
+                position: relative;
+                top: -1.5px;
+            }
+        }
+        &-english{
+            font-size:12px;
+            font-family:NotoSansHans-Medium;
+            font-weight:500;
+            color:rgba(197,197,197,1);
+        }
+    }
+    &-right{
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        margin-right: 83px;
+        &-code{
+            margin-top: 64px;
+            position: relative;
+        }
+        p{
+            margin-top: 3px;
+            font-size:14px;
+            font-family:NotoSansHans-Medium;
+            font-weight:500;
+            color:rgba(90,94,99,1);
+        }
+        span{
+            margin-top: 49px;
+            width:168px;
+            height:26px;
+            background:rgba(247,247,247,1);
+            border:1px solid rgba(197,200,206,1);
+            border-radius:13px;
+            text-align: center;
+            line-height: 26px;
+            font-size:12px;
+            font-family:NotoSansHans-Regular;
+            font-weight:400;
+            color:rgba(103,112,123,1);
+            padding:0 5px;
+            box-sizing: content-box;
+        }
+    }
+}
+
+.about{
+    padding: 13.5px 22px 0 24px;
+    &-title{
+        position: relative;
+        font-size:20px;
+        font-family:NotoSansHans-Medium;
+        font-weight:500;
+        color:rgba(0,0,0,1);
+        margin-left: 15px;
+        &::before{
+            content: "";
+            position: absolute;
+            left: -14px;
+            top: 6px;
+            width:7px;
+            height:19px;
+            background:rgba(33,150,243,1);
+        }
+    }
+    &-englishtitle{
+        font-size:12px;
+        font-family:NotoSansHans-Regular;
+        font-weight:400;
+        color:rgba(33,150,243,1);
+    }
+    &-content{
+        margin-top: 22px;
+        font-size:14px;
+        font-family:NotoSansHans-Medium;
+        font-weight:500;
+        color:rgba(84,84,84,1);
+        line-height:25px;
+    }
+    &-product{
+        margin-top: 32px;
+    }
+}
+
+.system{
+    padding: 13px 10px 0px 21px;
+    &-title{
+        font-size:20px;
+        font-family:NotoSansHans-Medium;
+        font-weight:500;
+        color:rgba(0,0,0,1);
+        position: relative;
+        margin-left: 15px;
+        &::before{
+            content: "";
+            position: absolute;
+            left: -14px;
+            top: 6px;
+            width:7px;
+            height:19px;
+            background:rgba(33,150,243,1);
+        }
+        span{
+            font-size:12px;
+            font-family:NotoSansHans-Regular;
+            font-weight:400;
+            color:rgba(33,150,243,1);
+            margin-left: 9px;
+        }
+    }
+    &-content{
+        font-size:14px;
+        font-family:NotoSansHans-Medium;
+        font-weight:500;
+        color:rgba(84,84,84,1);
+        line-height:25px;
+        margin-top: 19px;
+    }
+    &-img{
+        margin-top: 21px;
+        margin-left: 11px;
+    }
+}
+
+.activationInfo {
+  padding: 13px 10px 0px 21px;
+  &-title{
+    font-size:20px;
+    font-family:NotoSansHans-Medium;
+    font-weight:500;
+    color:rgba(0,0,0,1);
+    position: relative;
+    margin-left: 15px;
+    &::before{
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: 6px;
+      width:7px;
+      height:19px;
+      background:rgba(33,150,243,1);
+    }
+    span{
+      font-size:12px;
+      font-family:NotoSansHans-Regular;
+      font-weight:400;
+      color:rgba(33,150,243,1);
+      margin-left: 9px;
+    }
+  }
+}
+
+.footer{
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    img {
+        //width: 146px;
+        //height: 15px;
+        margin: 0 auto;
+        display: inherit;
+        margin-bottom: 15px;
+    }
+    p{
+        font-size:12px;
+        font-family:NotoSansHans-Regular;
+        font-weight:400;
+        color:rgba(255,255,255,1);
+        margin: 0 auto;
+        text-align: center;
+        margin-bottom: 42px;
+    }
+}
+
+.ivu-tabs-nav .ivu-tabs-tab{
+    padding-bottom: 17px !important;
+}
+.ivu-tabs-bar{
+    margin-bottom: 10px;
+}
+.tabPane-left-tishi{
+    height: 32px;
+    color: red;
+}

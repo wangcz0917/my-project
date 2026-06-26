@@ -1,0 +1,175 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+// 文件查看
+#xlsxPage {
+    .size(100%, 100%);
+    .positionTL();
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0ms;
+    z-index: 12;
+    background: #fff;
+
+    &.active {
+        visibility: visible;
+        opacity: 1;
+        transition: opacity @animteTimeSmall/2;
+
+        &>div {
+            display: block;
+        }
+    }
+
+    &>div {
+        .size(100%, 100%);
+        display: none;
+        position: relative;
+
+        &::before {
+            content: "";
+            .size(100%, 100%);
+            .positionTL();
+            z-index: -1;
+            border: 1px fade(#51516d, 25%) solid;
+        }
+
+        .xlsxPage {
+            .size(100%, 100%);
+            .box();
+            .boxV();
+
+            // 遮罩
+            .filePageShade {
+                .size(100%, 100%);
+                position: absolute;
+                top: 0;
+                left: 0;
+                z-index: 4;
+                display: none
+            }
+
+            // 功能按钮
+            .filePageBtn {
+                visibility: visible;
+                opacity: 1;
+                transition: opacity @animteTimeSmall;
+                position: static;
+                z-index: 5;
+
+                .filePageBtnBR {
+                    position: absolute;
+                    bottom: 2rem;
+                    right: 1rem;
+                    z-index: 2;
+
+                    &>div {
+                        margin-top: 0.5rem;
+
+                        &.fShareBtn {
+                            i {}
+
+                            &.active i,
+                            &:active i {}
+                        }
+
+                        &.fFileBtn {
+                            i {}
+
+                            &.active,
+                            &:active {
+
+                                i {}
+                            }
+                        }
+
+                        &.hideFileBtn{
+                            display: none !important;
+                        }
+                    }
+                }
+            }
+
+            .xlsxPageDiv {
+                .size(100%, 100%);
+                position: absolute;
+                top: 0;
+                left: 0;
+                background: #fff;
+            }
+
+            &.active {
+                .topLine::before {
+                    // background: transparent;
+                }
+
+                .fZoomBtn1 i {
+                    // background-image: url("../images/zoom2.png") !important;
+                }
+            }
+
+            &.hide {
+                .filePageBtn {
+                    visibility: hidden !important;
+                    opacity: 0 !important;
+                }
+            }
+        }
+
+    }
+
+    .crosswiseMarkLine {
+        .size(100%, 1px);
+        position: absolute;
+        top: 0px;
+        // background: red;
+        z-index: 3;
+        opacity: 0.5;
+
+        label {
+            .size(100px, 100px);
+            margin-top: -50px;
+            line-height: 100px;
+            text-align: center;
+            color: #fff;
+            border-radius: 50%;
+            // background: fade(#000,50%);
+            display: block;
+        }
+    }
+
+    .verticalMarkLine {
+        .size(1px, 100%);
+        position: absolute;
+        left: 0px;
+        top: 0px;
+        // background: red;
+        z-index: 3;
+
+        label {
+            .size(100px, 100px);
+            margin-top: -50px;
+            line-height: 100px;
+            text-align: center;
+            color: #fff;
+            border-radius: 50%;
+            // background: fade(#000,50%);
+            display: block;
+        }
+    }
+
+}

@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.vote.mapper.VoteMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.vote.entity.Vote">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="external_key" jdbcType="VARCHAR" property="externalKey"/>
+        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>
+        <result column="topic_id" jdbcType="CHAR" property="topicId"/>
+        <result column="title" jdbcType="VARCHAR" property="title"/>
+        <result column="is_multiple" jdbcType="INTEGER" property="isMultiple"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+        <result column="item_type" jdbcType="INTEGER" property="itemType"/>
+        <result column="method" jdbcType="INTEGER" property="method"/>
+        <result column="total_num" jdbcType="INTEGER" property="totalNum"/>
+        <result column="is_anonymous" jdbcType="INTEGER" property="isAnonymous"/>
+        <result column="done_type" jdbcType="INTEGER" property="doneType"/>
+        <result column="timing" jdbcType="INTEGER" property="timing"/>
+        <result column="open_time" jdbcType="TIMESTAMP" property="openTime"/>
+        <result column="close_time" jdbcType="TIMESTAMP" property="closeTime"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <result column="creator" jdbcType="CHAR" property="creator"/>
+        <result column="Ext1" jdbcType="VARCHAR" property="ext1"/>
+        <result column="Ext2" jdbcType="VARCHAR" property="ext2"/>
+        <result column="Ext3" jdbcType="VARCHAR" property="ext3"/>
+
+    </resultMap>
+
+
+    <select id="findListByParams" resultType="com.deskmedia.business.vote.entity.Vote">
+        SELECT t1.* FROM (
+        SELECT
+        t1.*,
+        CASE WHEN t1.status = 1 THEN -1 ELSE t1.status END AS sortStatus
+        FROM
+        tbl_vote t1
+        WHERE 1=1
+
+        <if test="params.meetingId != null and params.meetingId != ''">
+            and t1.meeting_id=#{params.meetingId}
+        </if>
+
+        <if test="params.topicId != null and params.topicId != ''">
+            and t1.topic_id=#{params.topicId}
+        </if>
+
+        <if test="params.voteSearch != null and params.voteSearch != ''">
+            and t1.title LIKE CONCAT('%',#{params.voteSearch},'%')
+        </if>
+
+        <if test="params.creator != null and params.creator != ''">
+            and t1.creator =#{params.creator}
+        </if>
+
+        <if test="params.isTiming != null">
+
+            <if test="params.isTiming == 0">
+                and t1.timing = 0
+            </if>
+
+            <if test="params.isTiming >= 1">
+                and t1.timing > 0
+            </if>
+
+        </if>
+
+        <if test="params.meetingIds != null and params.meetingIds.size > 0">
+            and t1.meeting_id IN
+            <foreach item="meetingId" index="index" collection="params.meetingIds" open="(" separator="," close=")">
+                #{meetingId}
+            </foreach>
+        </if>
+
+        <if test="params.topicIds != null and params.topicIds.size>0">
+            and t1.topic_id IN
+            <foreach item="topicId" index="index" collection="params.topicIds" open="(" separator="," close=")">
+                #{topicId}
+            </foreach>
+        </if>
+
+        <if test="params.excludeUserIds != null and params.excludeUserIds.size>0">
+            and not exists(select 1 from tbl_vote_exclude vtec where vtec.vote_id = t1.PKID and vtec.user_id in
+            <foreach item="item" index="index" collection="params.excludeUserIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>)
+        </if>
+
+        )t1 ORDER BY t1.sortStatus ASC, t1.sort asc
+    </select>
+
+    <select id="findPageByParams" resultType="com.deskmedia.business.vote.entity.Vote">
+        SELECT t1.* FROM (
+        SELECT
+        t1.*,
+        CASE WHEN t1.status = 1 THEN -1 ELSE t1.status END AS sortStatus
+        FROM
+        tbl_vote t1
+        WHERE 1=1
+
+        <if test="params.meetingId != null and params.meetingId != ''">
+            and t1.meeting_id=#{params.meetingId}
+        </if>
+
+        <if test="params.topicId != null and params.topicId != ''">
+            and t1.topic_id=#{params.topicId}
+        </if>
+
+        <if test="params.voteSearch != null and params.voteSearch != ''">
+            and t1.title LIKE CONCAT('%',#{params.voteSearch},'%')
+        </if>
+
+        <if test="params.creator != null and params.creator != ''">
+            and t1.creator =#{params.creator}
+        </if>
+
+        <if test="params.isTiming != null">
+
+            <if test="params.isTiming == 0">
+                and t1.timing = 0
+            </if>
+
+            <if test="params.isTiming >= 1">
+                and t1.timing > 0
+            </if>
+
+        </if>
+
+        <if test="params.meetingIds != null and params.meetingIds.size > 0">
+            and t1.meeting_id IN
+            <foreach item="meetingId" index="index" collection="params.meetingIds" open="(" separator="," close=")">
+                #{meetingId}
+            </foreach>
+        </if>
+
+        <if test="params.topicIds != null and params.topicIds.size>0">
+            and t1.topic_id IN
+            <foreach item="topicId" index="index" collection="params.topicIds" open="(" separator="," close=")">
+                #{topicId}
+            </foreach>
+        </if>
+
+        <if test="params.excludeUserIds != null and params.excludeUserIds.size>0">
+            and not exists(select 1 from tbl_vote_exclude vtec where vtec.vote_id = t1.PKID and vtec.user_id in
+            <foreach item="item" index="index" collection="params.excludeUserIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>)
+        </if>
+
+        )t1 ORDER BY t1.sortStatus ASC, t1.sort asc
+    </select>
+
+
+
+
+
+
+
+
+    <select id="findVoteMaxSort" resultType="java.lang.Integer">
+        SELECT IFNULL(max(Sort), 0) + 1
+        FROM tbl_vote
+        WHERE meeting_id = #{meetingId}
+    </select>
+
+    <delete id="delAll" parameterType="java.util.Map">
+        delete from tbl_vote WHERE meeting_id IN
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+    </delete>
+
+
+
+
+
+    <select id="findNotVoteNicknameList" resultType="java.lang.String">
+        SELECT
+        if(t3.is_anonymous=0,t2.Nickname,'匿名') as Nickname
+        FROM
+        tbl_topic_user t1
+        LEFT join tbl_user t2 on t2.PKID = t1.user_id
+        LEFT Join tbl_vote t3 on t3.PKID = #{voteId}
+
+        WHERE
+        t1.meeting_id = #{meetingId}
+        AND t1.topic_id IS NOT NULL
+        AND t1.node_id != '0'
+        AND t1.node_id IS NOT NULL
+        AND t1.topic_id = #{topicId}
+        <if test="excludeUserIds != null and excludeUserIds.size > 0">
+            AND t2.PKID NOT IN
+            <foreach collection="excludeUserIds" open="(" close=")" separator="," item="userId">
+                #{userId}
+            </foreach>
+        </if>
+        AND NOT EXISTS ( SELECT 1 FROM tbl_vote_history t2 WHERE t2.vote_id = #{voteId} AND t2.vote_user_id = t1.user_id )
+        GROUP BY
+        t1.user_id
+
+    </select>
+
+    <select id="findVotesByMeetingIds" resultType="com.deskmedia.business.vote.entity.Vote">
+        select t1.* FROM tbl_vote t1 WHERE t1.meeting_id in
+        <foreach item="item" index="index" collection="meetingIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        ORDER BY t1.sort asc
+    </select>
+
+
+
+    <update id="updateSortList">
+        update tbl_vote
+        <trim prefix="set" suffixOverrides=",">
+            <trim prefix="sort =case" suffix="end,">
+                <foreach collection="list" item="cus">
+                    <if test="cus.sort!=null">
+                        when pkid=#{cus.pkid} then #{cus.sort}
+                    </if>
+                </foreach>
+            </trim>
+        </trim>
+        <where>
+            <foreach collection="list" separator="or" item="cus">
+                pkid = #{cus.pkid}
+            </foreach>
+        </where>
+    </update>
+
+
+</mapper>

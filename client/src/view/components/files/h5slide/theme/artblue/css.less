@@ -1,0 +1,106 @@
+.artblue {
+
+    .h5Div {
+
+        .h5BoxClose {
+            background: fade(#00257A, 30%);
+
+            i {
+                background: url("./images/close.png") no-repeat center;
+            }
+        }
+
+        .h5PageModal {}
+
+        .h5PageBox {
+            background: #fff;
+
+            &.active {
+                box-shadow: -5px 0 5px 0 fade(#000, 10%);
+            }
+
+            .h5PageBoxTitle {
+                color: #999;
+            }
+
+            .h5PageBoxContent {
+
+                .pageNumList {
+                    color: #333;
+                    box-shadow: inset 0 0 0 1px fade(#000, 10%);
+
+                    &.active {
+                        color: #fff;
+                        background: #2A86F0;
+                    }
+                }
+            }
+        }
+
+
+        .h5BtnDiv {
+            background: url("./images/btnbg.png");
+            border: 1px fade(#000, 10%) solid;
+            color: #333;
+
+            .btnPrev i {
+                background: url("./images/turn.png") no-repeat center;
+                transform: rotate(180deg);
+            }
+
+            .btnPage {}
+
+            .btnNext i {
+                background: url("./images/turn.png") no-repeat center;
+            }
+
+            .fPenBtn {
+                i {
+                    background: url("./images/pen.png") no-repeat center;
+                }
+
+                &.active {
+                    i {
+                        background: url("./images/pen2.png") no-repeat center;
+                    }
+                }
+            }
+
+            .fShareBtn {
+                i {
+                    background: url("./images/share.png") no-repeat center;
+
+                }
+
+                &.active {
+                    i {
+                        background: url("./images/share2.png") no-repeat center;
+                    }
+                }
+            }
+        }
+
+        .leftBtnPrev,
+        .rightBtnNext {
+            background: url("./images/btnbg.png");
+            border: 1px fade(#000, 10%) solid;
+        }
+
+        .leftBtnPrev i {
+            background: url("./images/turn.png") no-repeat center;
+            transform: rotate(180deg) translateX(0.1rem);
+        }
+
+        .rightBtnNext i {
+            background: url("./images/turn.png") no-repeat center;
+            transform: translateX(0.1rem);
+        }
+
+
+        .h5CanvasDiv {}
+
+        .h5Frame {
+            background: #000;
+        }
+    }
+}

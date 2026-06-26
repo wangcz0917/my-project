@@ -1,0 +1,151 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#mdmInfoBox {
+    .formBoxMain {
+        padding: 1rem 1.5rem;
+    }
+
+    #mdmInfoBoxMain {
+        height: 100%;
+        .box();
+        .boxV();
+
+        .mdmInfoBoxMainTop {
+            .box();
+            .boxVCenter();
+            margin-bottom: 0.5rem;
+
+            div:first-child {
+                width: 2rem;
+                height: 2rem;
+                .contain();
+                margin-right: 0.5rem;
+            }
+
+            div:nth-child(2) {
+                .box();
+                .boxV();
+                width: calc(100% - 3rem);
+                word-break:break-all;
+
+                .groupTitle {
+                    line-height: 1.5;
+                    font-size: var(--font-size-x24);
+                    font-weight: bold;
+                    display: block;
+                }
+
+                .groupTxt {
+                    height: 1rem;
+                    font-size: var(--font-size-x20);
+                    display: block;
+                    line-height: 1.5;
+                }
+            }
+        }
+
+        .mdmInfoBoxMainList {
+            height: 100%;
+            .boxNum();
+            .box();
+            .boxV();
+
+            .mdmInfoBoxMainListHeader {
+                height: 1rem;
+                font-size: var(--font-size-x18);
+                padding: 0.5rem 1rem;
+                .box();
+                .boxVCenter();
+
+                span {
+                    display: block;
+
+                    &:first-child {
+                        .boxNum();
+                    }
+
+                    &:nth-child(2) {
+                        width: 5rem;
+                        text-align: right;
+                    }
+                }
+            }
+
+            .mdmInfoBoxMainListBody {
+                .boxNum();
+                overflow: hidden;
+                overflow-y: auto;
+                position: relative;
+
+                li {
+                    padding: 0.8rem 1rem;
+                    .box();
+                    .boxVCenter();
+                    box-sizing: border-box;
+
+                    div:first-child {
+                        .boxNum();
+
+                        span {
+                            display: block;
+
+                            &.listTitle {
+                                font-weight: bold;
+                                margin-bottom: 0.5rem;
+                                font-size: var(--font-size-x22);
+                            }
+
+                            &.listTxt {
+                                font-size: var(--font-size-x18);
+                            }
+                        }
+                    }
+
+                    .listStatus {
+                        width: 5rem;
+                        text-align: right;
+                        font-size: var(--font-size-x22);
+                        .box();
+                        .boxVCenter();
+                        .boxCenter(flex-end);
+
+                        &::before {
+                            content: "";
+                            width: 0.5rem;
+                            height: 0.5rem;
+                            display: block;
+                            margin-right: 0.5rem;
+                            border-radius: 50%;
+                        }
+                    }
+                }
+
+                .null {
+                    width: 4rem;
+                    height: 4rem;
+                    display: block;
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    margin: -2rem 0 0 -2rem;
+                    .contain();
+                }
+            }
+        }
+    }
+}

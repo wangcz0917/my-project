@@ -1,0 +1,108 @@
+// 加载主题样式
+.loadThemeLess() {
+  & when (@doorLoadThemeBlue =true) {
+    @import "../theme/artblue/css.less";
+  }
+
+  & when (@doorLoadThemeRed =true) {
+    @import "../theme/red/css.less";
+  }
+
+  & when (@doorLoadThemeBlack =true) {
+    @import "../theme/black/css.less";
+  }
+}
+
+.loadThemeLess();
+
+#changeThemeBg {
+  height: 100%;
+  background-color: fade(#000, 70%);
+
+  .changeThemeBox {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 1.47rem;
+
+    .themeListImg {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1.04rem;
+      padding: 0.81rem;
+      border: 1px solid fade(#fff, 40%);
+      background: fade(#fff, 10%);
+      border-radius: 0.7rem;
+      width: 17.39rem;
+      height: 13.3rem;
+      box-sizing: border-box;
+
+      img {
+        width: 100%;
+        height: 100%;
+      }
+
+      .themeBlack,
+      .themeBlue,
+      .themeGreen {
+        width: 100%;
+        height: 100%;
+        background-size: 100% !important;
+        background-position: center !important;
+      }
+
+      .themeBlack {
+        //   .background("@{imgurlNew}/bg.png");
+      }
+
+      .themeBlue {
+        //   .background("@{index_newBlue}/bg.png");
+      }
+
+      .themeGreen {
+        //   .background("@{imgurlNew}/bg1.png");
+      }
+
+      span {
+        margin-top: 0.8rem;
+      }
+    }
+
+    .themeListNew {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-right: 2.61rem;
+
+      .themeText {
+        font-size: 1.39rem;
+        color: #FFFFFF;
+      }
+    }
+
+    .themeNoSelected {
+      width: 1.39rem;
+      height: 1.39rem;
+      // .background("@{imgurlNew}/themeNoSelected.png");
+      background-size: 100%;
+    }
+
+    .themeListSelected {
+
+      .themeNoSelected {
+        //   .background("@{imgurlNew}/themeSelected.png");
+        background-size: 100%;
+      }
+
+      .themeListImg {
+        border: 1px solid #FFA100;
+      }
+
+      .themeText {
+        color: #FFA200;
+      }
+    }
+  }
+}

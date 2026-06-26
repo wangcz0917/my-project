@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.UserDetailMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.user.entity.UserDetail">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="user_id" jdbcType="CHAR" property="userId"/>
+        <result column="ding_user_id" jdbcType="VARCHAR" property="dingUserId"/>
+        <result column="wechat_user_id" jdbcType="VARCHAR" property="wechatUserId"/>
+        <result column="wechat_public_open_id" jdbcType="VARCHAR" property="wechatPublicOpenId"/>
+        <result column="wechat_mini_open_id" jdbcType="VARCHAR" property="wechatMiniOpenId"/>
+        <result column="wechat_union_id" jdbcType="VARCHAR" property="wechatUnionId"/>
+        <result column="wecom_user_id" jdbcType="VARCHAR" property="wecomUserId"/>
+        <result column="mac_check_click" jdbcType="VARCHAR" property="macCheckClick"/>
+        <result column="mac_check_usb" jdbcType="VARCHAR" property="macCheckUsb"/>
+
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="creator" jdbcType="VARCHAR" property="creator"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+        <result column="updater" jdbcType="VARCHAR" property="updater"/>
+        <result column="deleted" jdbcType="BIT" property="deleted"/>
+
+    </resultMap>
+
+
+    <select id="findByUserId" resultMap="BaseResultMap">
+        select * from tbl_user_detail usd where usd.user_id = #{userId}
+    </select>
+
+    <select id="findListByUserIds" resultMap="BaseResultMap">
+        select * from tbl_user_detail usd where usd.user_id in
+        <foreach item="userId" index="index" collection="userIds" open="(" separator="," close=")">
+            #{userId}
+        </foreach>
+    </select>
+
+
+
+</mapper>

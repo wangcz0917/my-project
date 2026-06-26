@@ -1,0 +1,76 @@
+.artblue {
+    #chatBox {
+        background: #ffffff;
+
+        .chatBoxTop {
+            div {}
+        }
+
+        .chatBoxMain {
+
+            &>div {
+                border-bottom: 1px #eaeaea solid;
+
+                input {
+                    border: 1px #DFDFDF solid;
+
+                    &::-webkit-input-placeholder {
+                        color: fade(#999, 80%);
+                    }
+
+                    &:focus::-webkit-input-placeholder {
+                        color: fade(#999, 30%);
+                    }
+                }
+
+                &::before {
+                    background: url("./images/search.png") no-repeat center;
+                }
+            }
+
+            li {
+
+                &:active {
+                    background: #ccdce8;
+                }
+
+                label {
+
+                    &::before {
+                        border: 3px #e6e6e6 solid;
+                    }
+
+                    i {
+                        background: #0060ff;
+                    }
+
+                    div{
+                        background-color: #CFE6FF;
+                        border: 0.04rem solid #FFFFFF;
+                        color: #2A86F0;
+                    }
+
+                }
+
+                div.liR {
+                    color: #999;
+                    border-bottom: 1px #eaeaea solid;
+
+                    &>div {
+
+                        span {
+
+                            &:first-child {
+                                color: #333;
+                            }
+
+                            &:last-child {
+                                color: fade(#999, 70%);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.mqtt.mapper.IMqttUserGroupRelMapper">
+    <resultMap id="baseMap" type="com.deskmedia.business.mqtt.entity.IMqttUserGroupRel">
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="group_id" jdbcType="CHAR" property="groupId"/>
+        <result column="node_id" jdbcType="CHAR" property="nodeId"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+        <association property="imqttUserGroup" javaType="com.deskmedia.business.mqtt.entity.IMqttUserGroup">
+            <id column="ug_PKID" jdbcType="CHAR" property="pkid"/>
+            <result column="ug_Name" jdbcType="VARCHAR" property="name"/>
+            <result column="ug_FillTime" jdbcType="TIMESTAMP" property="fillTime"/>
+        </association>
+        <association property="borrowReturnRegister" javaType="com.deskmedia.business.user.entity.BorrowReturnRegister">
+            <id property="pkid" column="borrow_PKID" jdbcType="CHAR"/>
+            <result property="nodeId" column="borrow_NodeID" jdbcType="CHAR"/>
+            <result property="userId" column="borrow_UserID" jdbcType="CHAR"/>
+            <result property="tempName" column="borrow_TempName" jdbcType="VARCHAR"/>
+            <result property="status" column="borrow_Status" jdbcType="INTEGER"/>
+            <result property="borrowTime" column="borrow_BorrowTime" jdbcType="TIMESTAMP"/>
+            <result property="returnTime" column="borrow_ReturnTime" jdbcType="TIMESTAMP"/>
+            <result property="fillTime" column="borrow_FillTime" jdbcType="TIMESTAMP"/>
+            <result property="ext1" column="borrow_Ext1" jdbcType="VARCHAR"/>
+            <result property="ext2" column="borrow_Ext2" jdbcType="VARCHAR"/>
+            <result property="ext3" column="borrow_Ext3" jdbcType="VARCHAR"/>
+            <association property="user" javaType="com.deskmedia.business.user.entity.User">
+                <id column="u_PKID" jdbcType="CHAR" property="pkid"/>
+                <result column="u_UserName" jdbcType="VARCHAR" property="userName"/>
+                <result column="u_Nickname" jdbcType="VARCHAR" property="nickname"/>
+            </association>
+            <association property="node" javaType="com.deskmedia.business.node.entity.Node">
+                <id column="node_PKID" jdbcType="CHAR" property="pkid"/>
+                <result column="node_NodeNo" jdbcType="VARCHAR" property="nodeNo"/>
+                <result column="node_deviceNo" jdbcType="VARCHAR" property="deviceNo"/>
+                <result column="node_Mac" jdbcType="VARCHAR" property="mac"/>
+                <result column="node_NodeType" jdbcType="INTEGER" property="nodeType"/>
+                <result column="node_NodeStatus" jdbcType="INTEGER" property="nodeStatus"/>
+            </association>
+        </association>
+    </resultMap>
+    <select id="findIMqttUserGroupRelParams" resultMap="baseMap">
+        SELECT ugr.*,
+        u.PKID as u_PKID,
+        u.user_name as u_UserName,
+        node.PKID as node_PKID,
+        node.node_no as node_NodeNo,
+        node.device_no as node_deviceNo,
+        node.Mac as node_Mac,
+        node.node_type as node_NodeType,
+        node.node_status as node_NodeStatus,
+        brr.temp_name as borrow_TempName
+        FROM tbl_mqtt_user_group_rel ugr
+        LEFT JOIN tbl_node node ON(node.PKID = ugr.node_id)
+        left join tbl_borrow_return_register brr on brr.node_id = ugr.node_id and status = 1
+        left join tbl_user u on brr.user_id = u.pkid
+        where 1=1
+        <if test="groupId != null">
+            AND ugr.group_id = #{groupId} AND node.PKID is not null
+        </if>
+        <if test="mac != null and mac != ''">
+            AND node.Mac like concat('%',#{mac},'%')
+        </if>
+        <if test="userName != null and userName != ''">
+            AND u.user_name like concat('%',#{userName},'%')
+        </if>
+        <if test="tempName != null and tempName != ''">
+            AND brr.temp_name like concat('%',#{tempName},'%')
+        </if>
+        <if test="nodeId != null">
+            AND ugr.node_id = #{nodeId}
+        </if>
+        <if test="nodeId == null and groupId == null">
+            group by ugr.node_id
+        </if>
+    </select>
+    <select id="findRelByGroupAndNodes" resultType="com.deskmedia.business.mqtt.entity.IMqttUserGroupRel">
+        SELECT * FROM tbl_mqtt_user_group_rel
+        WHERE 1=1
+        <if test="groupIds != null and groupIds.size() > 0">
+            and group_id IN
+            <foreach item="item" index="index" collection="groupIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="nodeIds != null and nodeIds.size() > 0">
+            and node_id IN
+            <foreach item="item" index="index" collection="nodeIds" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+    <delete id="deleteUserGroupRelList">
+        delete from tbl_mqtt_user_group_rel where node_id in
+        <foreach collection="nodeIds" item="nodeId" open="(" separator="," close=")">
+            #{nodeId}
+        </foreach>
+    </delete>
+</mapper>

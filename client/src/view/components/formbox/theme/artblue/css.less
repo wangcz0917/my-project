@@ -1,0 +1,53 @@
+.artblue {
+    .formBoxDiv {
+
+        &>div.formBoxMain {
+            background: #fff;
+
+            div.formBoxMainTxt {
+                color: #5a5a5a;
+            }
+
+            div.formBoxMainBtn {
+                li {
+                    &.close {
+                        &::before {
+                            background: url("./images/exit.png") no-repeat center;
+                        }
+                    }
+
+                    &.submit {
+                        &::before {
+                            background: url("./images/submit.png") no-repeat center;
+                        }
+                    }
+
+                    &.del {
+                        &::before {
+                            background: url("./images/del.png") no-repeat center;
+                        }
+                    }
+
+                    &.no {
+                        &::before {
+                            background: url("./images/exit.png") no-repeat center;
+                        }
+                    }
+
+                    &.yes {
+                        &::before {
+                            background: url("./images/submit.png") no-repeat center;
+                        }
+                    }
+
+                    &.edit {
+                        &::before {
+                            background: url("./images/edit.png") no-repeat center;
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+}

@@ -1,0 +1,129 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#taskInfoEdit {
+    width: 100%;
+    .boxNum();
+    overflow: hidden;
+    overflow-y: auto;
+    // color: #333;
+    font-size: var(--font-size-x22);
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+
+    .line {
+        position: relative;
+
+        &::after {
+            content: "";
+            width: 100%;
+            height: 1px;
+            position: absolute;
+            bottom: 0;
+            // background-color: #F2F2F2;
+            display: block;
+        }
+    }
+
+    .taskInfoTitle {
+        font-size: var(--font-size-x26);
+        line-height: 1.5;
+        margin-bottom: 0.5rem;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .taskInfoInput {
+        width: 100%;
+        .line();
+
+        &.isSure {
+            &>label {
+                &::after {
+                    content: "*";
+                    width: 12px;
+                    height: 12px;
+                    // color: red;
+                    font-size: var(--font-size-x14);
+                    position: absolute;
+                    left: -12px;
+                    top: 0;
+                }
+            }
+        }
+
+        &>label {
+            margin: 1rem 0 0;
+            display: block;
+            font-size: var(--font-size-x20);
+        }
+
+        &>div {
+            padding: 0.25rem 0;
+            width: 100%;
+
+            label {
+                width: 100%;
+                .box();
+                .boxVCenter();
+
+                &.selectBtn::after {
+                    content: "";
+                    width: 2rem;
+                    height: 2rem;
+                    display: block;
+                    background-size: 60% !important;
+                }
+
+                input {
+                    width: 100%;
+                    height: 2rem;
+                    .boxNum();
+                    border: none;
+                    font-size: var(--font-size-x22);
+                    display: block;
+                    padding-right: 1rem;
+
+                    &::placeholder {
+                        // color: #999;
+                    }
+                }
+
+                textarea {
+                    border: none;
+                    background: none;
+                    font-size: var(--font-size-x22);
+                    margin-bottom: 0.5rem;
+                    resize: none;
+                }
+            }
+        }
+
+        .taskContent {
+            width: 100%;
+            min-height: 2rem;
+            line-height: 1.5;
+            padding: 0.5rem 0;
+            border: none;
+            font-size: var(--font-size-x22);
+            display: block;
+            padding-right: 1rem;
+            box-sizing: border-box;
+            resize: none;
+        }
+    }
+}

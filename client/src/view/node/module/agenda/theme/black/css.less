@@ -1,0 +1,55 @@
+.black {
+    #agenda {
+
+        .agendaDiv {
+
+            .agendaDivTop {
+                // background: fade(#000,20%);
+
+                &::after {
+                    background-image: linear-gradient(to right, fade(#fff,30%) 0%, fade(#fff,30%) 50%, transparent 50%);
+                }
+
+                .agendaDivTopTxt {
+                    color: #78789a;
+                    text-shadow: 0 0.05em 0.1em fade(#000,20%);
+
+                    span {
+
+                        &.agendaDivTopTxtTime::before {
+                            background: url("./images/time.png") no-repeat center;
+                        }
+
+                        &.agendaDivTopTxtAddr::before {
+                            background: url("./images/room.png") no-repeat center;
+                        }
+
+                        &.agendaDivTopTxtHoster::before {
+                            background: url("./images/hoster.png") no-repeat center;
+                        }
+                    }
+                }
+            }
+
+            .agendaDivMain {
+
+                .itemLi {
+                    // background: #2f2e40;
+                    // box-shadow: 0px 0.1em 0.2em 0px fade(#000,40%);
+
+                    &::before {
+                        border-bottom: 1px fade(#fff,10%) solid;
+                    }
+
+                    &>div {
+                        color: fade(#fff,50%);
+
+                        &:first-child {
+                            color: #fff;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

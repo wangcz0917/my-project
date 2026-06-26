@@ -1,0 +1,49 @@
+.red {
+    #taskInfoEdit {
+        color: #222;
+
+        .taskInfoInput {
+            &::after {
+                background-color: fade(#000, 7%);
+            }
+
+            &.isSure {
+                &>label {
+                    &::after {
+                        color: #E84F50;
+                    }
+                }
+            }
+
+            &>label {
+                color: #999;
+            }
+
+            &>div {
+
+                label {
+
+                    &.selectBtn::after {
+                        background: url("./images/userchange.png") no-repeat center right;
+                    }
+
+                    input {
+                        background-color: transparent;
+
+                        &::placeholder {
+                            color: fade(#999, 50%);
+                        }
+                    }
+
+                    textarea {
+                        &::placeholder {
+                            color: fade(#999, 50%);
+                        }
+                    }
+                }
+            }
+
+            .taskContent {}
+        }
+    }
+}

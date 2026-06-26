@@ -1,0 +1,149 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#userFiles {
+    width: 100%;
+    .box();
+    .boxV();
+
+    .userFilesHeader {
+        .box();
+        .boxVCenter();
+        padding-bottom: 1rem;
+
+        .userFilesHeaderSearch {
+            width: 18rem;
+            height: 1.8rem;
+            line-height: 1.8rem;
+            // border: 1px fade(#dedede,50%) solid;
+            .box();
+            .boxVCenter();
+
+            &::before {
+                content: "";
+                width: 1rem;
+                height: 1rem;
+                display: block;
+                .contain();
+                // background: red;
+                margin: 0 0.5rem;
+            }
+
+            .userFilesHeaderSearchInput {
+                width: 100%;
+                display: block;
+                .boxNum();
+                // color: #fff;
+                opacity: 1;
+                border: none;
+                font-size: var(--font-size-x20);
+                background: none;
+                box-shadow: none;
+                margin-right: 0.5rem;
+
+                &::-webkit-input-placeholder {
+                    // color: #fff;
+                }
+            }
+        }
+    }
+
+    .userFilesTop {
+        .box();
+        .boxCenter();
+        height: 2.2rem;
+        line-height: 2.2rem;
+
+        &>div {
+            width: 7rem;
+            font-size: var(--font-size-x18);
+            text-align: left;
+
+            &:first-child {
+                padding-left: 3.4rem;
+                .boxNum();
+            }
+        }
+    }
+
+    .userFilesMain {
+        height: 100%;
+        .boxNum();
+        overflow: hidden;
+        overflow-y: auto;
+
+        .userFilesItem {
+            width: 100%;
+            min-height: 3rem;
+            box-sizing: border-box;
+            .box();
+            .boxVCenter();
+            font-size: var(--font-size-x22);
+            position: relative;
+
+            &::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 3.4rem;
+                right: 0;
+                // border-bottom: 1px red solid;
+                display: block;
+            }
+
+            &>div {
+                width: 7rem;
+                text-align: left;
+
+                &.userFilesItemImg {
+                    width: 3.4rem;
+
+                    span.fileExt {
+                        height: 1.4rem;
+                        display: block;
+                        background-size: contain !important;
+                    }
+                }
+
+                &.userFilesItemMain {
+                    .boxNum();
+                    line-height: 1.5;
+                    padding: 0.5rem 1rem 0.5rem 0;
+                }
+
+            }
+        }
+
+        .notData {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 9rem;
+
+            .notDataImg {
+                width: 5rem;
+                height: 5rem;
+                margin-bottom: 1rem;
+            }
+
+            .notDataText{
+                font-size: var(--font-size-x20);;
+            }
+        }
+    }
+
+}

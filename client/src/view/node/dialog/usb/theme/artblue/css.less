@@ -1,0 +1,90 @@
+.artblue {
+    #usbDiv {
+        background: #fff;
+
+        .usbDivMain {
+
+            .usbDivMainTop {
+                color: #5a5a5a;
+                background: #e1e5ef;
+                // border    : 1px #cdd4ee solid;
+
+                span {
+                    color: #5a5a5a;
+
+                    &::before {
+                        background: url("./images/right.png") no-repeat center;
+                    }
+
+                    &:first-child {
+
+                        &::before {
+                            background: url("./images/tag.png") no-repeat center;
+                        }
+                    }
+                }
+            }
+
+            .usbDivMainTxt {
+                background: #e8ecef;
+                color: #8d8d8d;
+            }
+
+            .usbDivMainBox {
+                background: #e8ecef;
+
+                li {
+                    color: #5a5a5a;
+
+                    &.active,
+                    &.active:hover {
+                        &:before {
+                            // border: 1px fade(#3e5092, 12%) solid;
+                            background: fade(#008cff, 10%);
+                        }
+                    }
+
+                    &:hover {
+                        &:before {
+                            background: fade(#008cff, 4%);
+                        }
+                    }
+                }
+            }
+
+            .usbDivMainBtn {
+                background: #e8ecef;
+
+                span {
+
+                    &.usbDivMainBtnRefesh {
+                        background: #ff9000 !important;
+
+                        i {
+                            background: url("./images/refash.png") no-repeat center;
+                        }
+                    }
+
+                    &.usbDivMainBtnUp {
+                        i {
+                            background: url("./images/up.png") no-repeat center;
+                        }
+                    }
+                }
+            }
+        }
+
+        .usbDivBottom {
+            color: #5a5a5a;
+            border-top: 1px #cdd4ee solid;
+            background: #e8ecef;
+
+            span {
+
+                &.userDivBottomTag::before {
+                    background: url("./images/fold.png") no-repeat center;
+                }
+            }
+        }
+    }
+}

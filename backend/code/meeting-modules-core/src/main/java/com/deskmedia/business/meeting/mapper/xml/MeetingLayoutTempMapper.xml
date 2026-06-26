@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.MeetingLayoutTempMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.MeetingLayoutTemp">
+
+        <result column="template_id" jdbcType="CHAR" property="templateId"/>
+        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>
+
+    </resultMap>
+
+    <select id="findMeetingLayoutTempByMeetingId" resultMap="BaseResultMap">
+        select * from tbl_meeting_layout_template where meeting_id = #{meetingId}
+    </select>
+
+    <delete id="delAll" parameterType="java.util.Map">
+        delete from tbl_meeting_layout_template WHERE meeting_id IN
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+    </delete>
+
+    <delete id="delByTempid">
+        delete from tbl_meeting_layout_template where template_id=#{tempId}
+    </delete>
+</mapper>

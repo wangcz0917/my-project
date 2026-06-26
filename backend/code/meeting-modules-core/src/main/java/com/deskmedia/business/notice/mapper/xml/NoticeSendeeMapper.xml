@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.notice.mapper.NoticeSendeeMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.notice.entity.NoticeSendee">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="notice_id" jdbcType="CHAR" property="noticeId"/>
+        <result column="receiver_id" jdbcType="CHAR" property="receiverId"/>
+        <result column="is_read" jdbcType="BOOLEAN" property="isRead"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="creator" property="creator" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="updater" property="updater" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="deleted" property="deleted" jdbcType="BOOLEAN" javaType="java.lang.Boolean"/>
+
+    </resultMap>
+
+
+
+
+    <select id="getOneByUserAndNotice" resultMap="BaseResultMap">
+        SELECT t1.* FROM tbl_notice_sendee t1 WHERE t1.receiver_id = #{userId} AND t1.notice_id = #{noticeId}
+    </select>
+
+    <delete id="delAll" parameterType="java.util.Map">
+        delete from tbl_notice_sendee WHERE notice_id IN
+
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+
+    </delete>
+
+    <delete id="delUserIdAll" parameterType="java.util.Map">
+        delete from tbl_notice_sendee WHERE receiver_id IN
+
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+          #{cus.pkid}
+        </foreach>
+
+    </delete>
+
+
+
+
+
+    <delete id="deleteByNoticeId">
+        delete from tbl_notice_sendee
+        WHERE notice_id = #{noticeId}
+    </delete>
+
+    <resultMap id="getNoticeSendeeByNoticeIdMap" type="com.deskmedia.business.notice.entity.NoticeSendee" extends="BaseResultMap">
+
+
+        <association property="user" javaType="com.deskmedia.business.user.entity.User">
+            <result column="user_pkid" jdbcType="CHAR" property="pkid"/>
+            <result column="Nickname" jdbcType="VARCHAR" property="nickname"/>
+        </association>
+
+    </resultMap>
+
+    <select id="getNoticeSendeeByNoticeId" resultMap="getNoticeSendeeByNoticeIdMap">
+        SELECT
+        ns.*,
+        u.pkid as user_pkid,
+        u.Nickname
+        FROM
+        tbl_notice_sendee ns
+        LEFT JOIN tbl_user u ON ns.receiver_id = u.PKID
+         WHERE notice_id = #{noticeId}
+    </select>
+
+    <select id="findUserUnreadCount" resultType="java.lang.Integer">
+        SELECT count(1) from tbl_notice_sendee nts INNER JOIN tbl_notice nt on nts.notice_id = nt.PKID where is_read = 0 and nts.receiver_id = #{userId}
+
+        <if test="@com.deskmedia.base.BaseEntity@validPrimaryKey(meetingId)">
+            and nt.meeting_id = #{meetingId}
+        </if>
+
+        <if test="@com.deskmedia.base.BaseEntity@validPrimaryKey(topicId)">
+            and nt.topic_id = #{topicId}
+        </if>
+
+        <if test="noticeTypes != null and noticeTypes.length > 0">
+            AND nt.type in
+            <foreach item="noticeType" index="index" collection="noticeTypes" open="(" separator="," close=")">
+                #{noticeType}
+            </foreach>
+        </if>
+
+    </select>
+
+    <update id="updateReadByNoticeId">
+        UPDATE tbl_notice_sendee set is_read = 1 WHERE receiver_id = #{userId} and notice_id IN
+        <foreach item="noticeId" index="index" collection="noticeIds" open="(" separator="," close=")">
+            #{noticeId}
+        </foreach>
+    </update>
+
+
+</mapper>

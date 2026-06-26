@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.meeting.mapper.MeetingTemplateExtendRelationMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.meeting.entity.MeetingTemplateExtendRelation">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="extend_field_group_id" jdbcType="CHAR" property="extendFieldGroupId"/>
+        <result column="meeting_template_id" jdbcType="CHAR" property="meetingTemplateId"/>
+
+    </resultMap>
+
+    <update id="deleteByMeetingTemplateIdAndGroupIds">
+        update tbl_meeting_template_extend_relation set deleted = 1 where meeting_template_id = #{meetingTemplateId}
+        and extend_field_group_id in
+        <foreach item="item" index="index" collection="groupIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+
+    </update>
+    <update id="deleteByMeetingTemplateId">
+        update tbl_meeting_template_extend_relation set deleted = 1 where meeting_template_id = #{meetingTemplateId}
+    </update>
+    <select id="findExtendFieldGroupByMeetingTemplateIdAndUseType" resultType="com.deskmedia.business.meeting.entity.ExtendFieldGroup">
+        select tefg.* from tbl_extend_field_group tefg where tefg.use_type = #{useType.value} and exists(select 1 from tbl_meeting_template_extend_relation tmter where tmter.meeting_template_id = #{meetingTemplateId} and tmter.extend_field_group_id = tefg.PKID )
+    </select>
+
+
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.other.mapper.TimingTaskMapper">
+  <resultMap id="BaseResultMap" type="com.deskmedia.business.other.entity.TimingTask">
+    <!--
+      WARNING - @mbg.generated
+    -->
+    <result column="PKID" jdbcType="CHAR" property="pkid" />
+    <result column="task_name" jdbcType="VARCHAR" property="taskName" />
+    <result column="task_time" jdbcType="TIMESTAMP" property="taskTime" />
+    <result column="is_cycle" jdbcType="INTEGER" property="isCycle" />
+    <result column="task_cycle" jdbcType="VARCHAR" property="taskCycle" />
+    <result column="task_cron" jdbcType="VARCHAR" property="taskCron" />
+    <result column="task_type" jdbcType="INTEGER" property="taskType" />
+    <result column="status" jdbcType="INTEGER" property="status" />
+  </resultMap>
+</mapper>

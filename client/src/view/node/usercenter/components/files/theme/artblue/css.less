@@ -1,0 +1,55 @@
+.artblue {
+    #userFiles {
+
+        .userFilesHeader {
+
+            .userFilesHeaderSearch {
+                border: 1px fade(#DFDFDF, 20%) solid;
+
+                &::before {
+                    background: url("./images/search.png") no-repeat center center;
+                }
+
+                .userFilesHeaderSearchInput {
+                    color: #fff;
+
+                    &::-webkit-input-placeholder {
+                        color: fade(#fff, 50%)
+                    }
+                }
+            }
+        }
+
+        .userFilesTop {
+            border-top: 1px fade(#fff, 10%) solid;
+            background: fade(#fff, 5%);
+            color: fade(#fff, 80%);
+        }
+
+        .userFilesMain {
+
+            .userFilesItem {
+                color: fade(#fff, 42%);
+
+                &::after {
+                    border-bottom: 1px fade(#fff, 8%) solid;
+                }
+
+
+                .userFilesItemMain {
+                    color: #fff;
+                }
+
+            }
+
+            .notData {
+                color: #ccc;
+
+                .notDataImg {
+                    background: url("./images/notDate.png") no-repeat center;
+                    background-size: 100% 100%;
+                }
+            }
+        }
+    }
+}

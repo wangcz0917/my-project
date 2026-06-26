@@ -1,0 +1,57 @@
+.red {
+    .boxDiv {
+
+        &>div.boxMain {
+            box-shadow: 0 4px 10px 0 fade(#000, 30%);
+
+            .boxMainClose {
+                background: url("./images/close.png") no-repeat center;
+            }
+
+            div.boxMaintag {
+                background: url("./images/taginfo.png") no-repeat center;
+            }
+
+            div.boxMainTxt {
+                color: #333;
+            }
+        }
+
+        &.loading {
+            div.boxMaintag {
+                background-image: url("./images/tagloading.png") !important;
+            }
+        }
+
+        &.info {
+            div.boxMaintag {
+                background-image: url("./images/taginfo.png") !important;
+            }
+        }
+
+        &.warning {
+            div.boxMaintag {
+                background-image: url("./images/tagwarning.png") !important;
+            }
+        }
+
+        &.error {
+            div.boxMaintag {
+                background-image: url("./images/tagerror.png") !important;
+            }
+        }
+
+
+        &.password {
+
+            .boxMainTop {
+                background: #B00000;
+
+                .boxMainTopI {
+                    background-image: url("./images/boxMainTopI.png") !important;
+                }
+            }
+        }
+
+    }
+}

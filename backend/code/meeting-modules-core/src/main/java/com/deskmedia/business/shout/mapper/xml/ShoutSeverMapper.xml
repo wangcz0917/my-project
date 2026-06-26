@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.shout.mapper.ShoutSeverMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.shout.entity.ShoutSever">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="meeting_id" jdbcType="CHAR" property="meetingId"/>
+        <result column="user_id" jdbcType="CHAR" property="userId"/>
+        <result column="node_id" jdbcType="CHAR" property="nodeId"/>
+        <result column="define_id" jdbcType="CHAR" property="defineId"/>
+        <result column="cellTime" jdbcType="TIMESTAMP" property="cellTime"/>
+        <result column="status" jdbcType="INTEGER" property="status"/>
+        <result column="memo" jdbcType="VARCHAR" property="memo"/>
+        <result column="type" jdbcType="INTEGER" property="type"/>
+
+        <result column="creator" jdbcType="INTEGER" property="creator"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+        <result column="updater" jdbcType="INTEGER" property="updater"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+        <result column="deleted" jdbcType="BOOLEAN" property="deleted" />
+
+    </resultMap>
+
+    <select id="findApiShoutSeverAll" resultMap="BaseResultMap">
+        SELECT t1.*, t2.type as type FROM tbl_shout_sever t1 LEFT JOIN tbl_shout_define t2 on t2.PKID = t1.define_id WHERE t1.meeting_id = #{meetingId} AND t1.user_id = #{userId}
+
+        <if test="status != null">
+            and t1.`status` = #{status}
+        </if>
+
+        order by t1.create_time desc
+
+    </select>
+
+    <select id="findApiShoutSeverByMeetingIdAndUserIdAndDefineId" resultMap="BaseResultMap">
+        SELECT * FROM tbl_shout_sever WHERE meeting_id = #{meetingId} AND user_id = #{userId} AND define_id = #{defineShoutId}
+        limit 1
+    </select>
+
+    <select id="findApiShoutSeverAllByMeetingIdAndUserIdAndDefineId" resultMap="BaseResultMap">
+        SELECT * FROM tbl_shout_sever WHERE meeting_id = #{meetingId} AND user_id = #{userId} AND define_id = #{defineShoutId}
+    </select>
+
+    <select id="getUntreatedShoutList" resultMap="BaseResultMap">
+        select t.*, tds.type as type from tbl_shout_sever t LEFT JOIN tbl_shout_define tds on tds.PKID = t.define_id  where t.meeting_id = #{meetingId} and t.status = 0
+
+        <if test="userId != null">
+            and t.user_id = #{userId}
+        </if>
+
+    </select>
+
+    <select id="findShoutSeverPage" parameterType="java.util.Map" resultType="java.util.Map">
+        SELECT t1.*, if(#{params.showNameIs},t2.user_name,t2.Nickname) AS userName, t3.type as type,tu.pkid as topicUserId
+        FROM tbl_shout_sever t1
+        LEFT JOIN tbl_user t2 ON t1.user_id = t2.PKID
+        LEFT JOIN tbl_topic_user tu ON t2.pkid = tu.user_id
+        LEFT JOIN tbl_shout_define t3 on t3.PKID = t1.define_id
+
+        WHERE 1=1
+        <if test="params.meetingId != null and params.meetingId!=''">
+            AND t1.meeting_id = #{params.meetingId}
+            AND tu.meeting_id = #{params.meetingId}
+        </if>
+        <if test="params.topicId != null and params.topicId!=''">
+            AND tu.topic_id = #{params.topicId}
+        </if>
+        <if test="params.showNameIs">
+            <if test="params.searchVal != null and params.searchVal!=''">
+                AND t2.user_name LIKE concat('%', #{params.searchVal},'%')
+            </if>
+        </if>
+        <if test="!params.showNameIs">
+            <if test="params.searchVal != null and params.searchVal!=''">
+                AND t2.nickname LIKE concat('%', #{params.searchVal},'%')
+            </if>
+        </if>
+        ORDER BY t1.status ASC, t1.cell_time DESC
+    </select>
+
+    <delete id="delAll" parameterType="java.util.Map">
+        delete from tbl_shout_sever WHERE meeting_id IN
+
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+
+    </delete>
+
+    <delete id="delUserIdAll" parameterType="java.util.Map">
+        delete from tbl_shout_sever WHERE user_id IN
+
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+
+    </delete>
+
+    <select id="getUserShoutSever" resultMap="BaseResultMap">
+
+        SELECT t1.*, tds.type as type FROM tbl_shout_sever t1 LEFT JOIN tbl_shout_define tds on tds.PKID = t1.define_id WHERE t1.Status = #{status}
+
+
+        <if test="meetingId != null and meetingId!=''">
+            AND t1.meeting_id = #{meetingId}
+        </if>
+
+
+        <if test="userId != null and userId!=''">
+            AND t1.user_id = #{userId}
+        </if>
+
+
+        <if test="shoutId != null and shoutId!=''">
+            AND t1.PKID = #{shoutId}
+        </if>
+
+        ORDER BY cell_time asc
+
+        limit 1
+
+    </select>
+
+    <!--根据会议meetingId删除呼叫的内容-->
+    <delete id="delContentOfCallByPkId">
+        delete from tbl_shout_sever where meeting_id = #{meetingId}
+    </delete>
+
+    <delete id="delShoutSever">
+        DELETE FROM tbl_shout_sever WHERE meeting_id = #{meetingId} and user_id = #{userId} and define_id = #{defineId}
+    </delete>
+
+    <update id="updateContentOfCallByMeetingId">
+        UPDATE tbl_shout_sever set status = 1 WHERE meeting_id = #{meetingId}
+    </update>
+
+
+</mapper>

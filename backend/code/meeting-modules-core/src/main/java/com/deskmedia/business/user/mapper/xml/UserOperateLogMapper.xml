@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.user.mapper.UserOperateLogMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.user.entity.UserOperateLog">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="user_id" jdbcType="CHAR" property="userId"/>
+        <result column="actioin_time" jdbcType="TIMESTAMP" property="actioinTime"/>
+        <result column="action_log" jdbcType="VARCHAR" property="actionLog"/>
+
+    </resultMap>
+</mapper>

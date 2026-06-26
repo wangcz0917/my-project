@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.system.mapper.WebSocketConfigMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.system.entity.WebSocketConfig">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="websocket_name" jdbcType="VARCHAR" property="websocketName"/>
+        <result column="websocket_no" jdbcType="VARCHAR" property="websocketNo"/>
+        <result column="websocket_use" jdbcType="INTEGER" property="websocketUse"/>
+        <result column="address" jdbcType="VARCHAR" property="address"/>
+        <result column="internal_address" jdbcType="VARCHAR" property="internalAddress"/>
+        <result column="is_open_internal_address" jdbcType="VARCHAR" property="isOpenInternalAddress"/>
+        <result column="encoding" jdbcType="INTEGER" property="encoding"/>
+        <result column="is_default" jdbcType="INTEGER" property="isDefault"/>
+        <result column="is_enable" jdbcType="INTEGER" property="isEnable"/>
+        <result column="Ext1" jdbcType="VARCHAR" property="ext1"/>
+
+    </resultMap>
+
+    <delete id="delAll" parameterType="java.util.Map">
+        delete from tbl_websocket_config WHERE pkid IN
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+    </delete>
+
+    <select id="selectFuzzyName" resultType="com.deskmedia.business.system.entity.WebSocketConfig">
+        select * from tbl_websocket_config
+        where 1=1
+        <if test="boardroom.wName != null and boardroom.wName != ''">
+            and (websocket_name LIKE concat('%',(#{boardroom.wName}),'%'))
+        </if>
+        ORDER BY is_default desc
+    </select>
+
+    <select id="findRoomWebSocketConfig" resultType="com.deskmedia.business.system.entity.WebSocketConfig">
+
+        SELECT
+            t1.*,
+            t2.room_id
+        FROM
+            tbl_websocket_config t1
+            LEFT JOIN tbl_room_websocket_rel t2 ON t2.websocket_id = t1.PKID
+            <if test="roomId != null">
+                AND t2.room_id = #{roomId}
+            </if>
+
+        WHERE
+            t1.is_enable = 1
+        ORDER BY
+            t2.room_id DESC,
+            t1.is_default DESC
+            LIMIT 1
+
+    </select>
+
+    <update id="modifyWebSocketDefaultValue">
+        UPDATE tbl_websocket_config set is_default = 0 where is_default=1
+    </update>
+
+    <select id="findWebSocketConfigByMeetingId" resultMap="BaseResultMap">
+        SELECT
+        *
+        FROM tbl_websocket_config wsc
+        LEFT JOIN tbl_room_websocket_rel wsr on wsc.pkid = wsr.websocket_id
+        WHERE
+        wsr.room_id IN
+        (
+        SELECT br.pkid
+        FROM
+        tbl_boardroom br
+        LEFT JOIN tbl_room_meeting rm ON br.room_no = rm.room_no
+        WHERE rm.meeting_id = #{meetingId}
+        )
+        ORDER BY wsc.is_default DESC
+        LIMIT 1
+    </select>
+
+    <select id="findWebSocketConfigByRoomNo" resultMap="BaseResultMap">
+        SELECT
+            *
+        FROM tbl_websocket_config wsc
+                 LEFT JOIN tbl_room_websocket_rel wsr on wsc.pkid = wsr.websocket_id
+        WHERE
+                wsr.room_id IN
+                (
+                    SELECT br.pkid
+                    FROM
+                        tbl_boardroom br
+                    WHERE br.room_no = #{roomNo}
+                )
+        ORDER BY wsc.is_default DESC
+        LIMIT 1
+    </select>
+</mapper>

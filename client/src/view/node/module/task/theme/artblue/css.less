@@ -1,0 +1,114 @@
+.artblue {
+
+    #topicTask {
+        .topicTaskDiv {
+
+            .topicTaskDivMain {
+                .topicTaskDivMainLeft {
+
+                    &:after {
+                        background-color: fade(#fff, 10%);
+                    }
+
+                    .topicTaskDivMainLeftTop {
+                        border-bottom: 1px fade(#fff, 5%) solid;
+
+                        div {
+                            &::before {
+                                background: url("./images/tag.png") no-repeat center;
+                            }
+                        }
+                    }
+
+                    .topicTaskDivMainLeftList {
+                        li {
+                            color: fade(#fff, 70%);
+                            border-bottom: 1px fade(#fff, 5%) solid;
+
+                            &.active {
+                                color: #2DD2FC;
+                                .bgcolorH(fade(#2DD2FC, 20%), fade(#2DD2FC, 0));
+
+                                &::before {
+                                    background-color: #2DD2FC;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .topicTaskDivMainBtn {
+                    background: url("./images/btn.png") no-repeat center;
+                }
+
+                .topicTaskDivMainBox {
+                    .topicTaskDivMainBoxTop {
+                        div:first-child {
+                            background: url("./images/zoom.png") no-repeat center;
+                        }
+
+                        div:last-child {
+                            color: #2DD2FC;
+
+                            &::before {
+                                background: url("./images/add.png") no-repeat center;
+                            }
+                        }
+
+                    }
+
+                    .topicTaskDivMainBoxList {
+
+                        .itemDiv {
+                            background-color: fade(#000, 8%);
+
+                            .itemDivImg {
+
+                                span {
+                                    &.load0 {
+                                        background: url('./images/task0.png');
+                                    }
+
+                                    &.load1 {
+                                        background: url('./images/task1.png');
+                                    }
+                                }
+                            }
+
+                            .itemDivInfo {
+                                color: fade(#fff, 50%);
+
+                                &>span {
+
+                                    &.time::before {
+                                        background: url('./images/icontime.png');
+                                    }
+
+                                    &.user::before {
+                                        background: url('./images/iconuser.png');
+                                    }
+
+                                    &.size::before {
+                                        background: url('./images/iconsize.png');
+                                    }
+
+                                    span.load0 {
+                                        color: #2DD2FC;
+                                    }
+
+                                    span.load1 {
+                                        color: #19D300;
+                                    }
+                                }
+
+                                i {
+                                    background-color: fade(#fff,10%);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,243 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+@import "./style.css";
+
+.loadThemeLess();
+
+#summaryConAll{
+    .size(100%, 100%);
+    display: flex;
+    position: relative;
+}
+
+#summaryConViceo{
+    display:none ;
+    .size(100%, 100%);
+    min-width: 50%;
+
+    &.active{
+        display:block ;
+    }
+
+    .summaryBoxMainBtn{
+        display: none !important;
+    }
+    .summaryBoxPlay{
+        display: none !important;
+    }
+    .summaryBoxRightBox{
+        display: none !important;
+    }
+    .summaryBoxMainItemBotton{
+        display: none !important;
+    }
+    .summaryBoxMain {
+        // border-right: 0.2rem solid #ddd;
+    }
+    .topBtn{
+        display: none !important;
+    }
+    .summaryBoxMainItemReg{
+        display: none !important;
+    }
+    .summaryBoxMainItemTop{
+        pointer-events: none
+    }
+    .activeBgColor{
+        background: rgba(42, 134, 240, 0) !important
+    }
+    .summaryBoxMainItemTxtContent{
+        -webkit-user-modify: read-write;
+        user-select: auto;
+    }
+}
+
+
+
+#summaryConBox {
+    .size(100%, 100%);
+    .box();
+    .boxV();
+    .cover();
+    position: relative;
+    min-width: 50%;
+
+   
+    .summaryConTop{
+       
+        height: var(--topBarHeight);
+        position: relative;
+        .summaryConTopT{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+          
+        }
+        .summaryConTopTB{
+            margin-top: 0.5rem;
+        }
+    }
+
+    .wordContent {
+        // background: #f8f8f9;
+        overflow: auto;
+        // position: absolute;
+        // right: 200px;
+        left: 0;
+        top: 0;
+        bottom: 0;
+    }
+    
+    .wordContentBox {
+        width: 820px;
+        margin: 15px auto;
+        background: #fff;
+        padding: 6%;
+        box-sizing: border-box;
+        position: relative;
+        box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.2);
+        overflow: auto;
+        min-height: 1180px;
+        transform-origin: 0% 0%;
+        transition: transform 0.5s ease;
+    }
+    
+    .wordContent::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+        border-radius: 5px;
+    }
+    
+    .wordContent::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 5px;
+    }
+
+    .summaryConClose{
+        position: absolute;
+        top: 0.75rem;
+        right: 0.9rem;
+        .size(2.25rem,2.25rem);
+        border-radius: 50%;
+        .cover();
+        z-index: 9;
+    }
+
+    .summaryCon{
+        // .size(100%,100%);    
+        width: 100% !important;
+        height: calc(100% - 3.75rem) !important;
+        border-left: 0.2rem solid #ddd;
+    }
+
+    .summaryConBL{
+        position: absolute;
+        bottom: 0.9rem;
+        left: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 400;
+        font-size: 0.75rem;
+     
+
+        .summaryConBLRecords,.summaryConBLtemplate{
+            .size(3.7rem,3.7rem);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -3.7rem;
+            left: 4.5rem;
+        }
+
+        .summaryConBLRecords>div,.summaryConBLtemplate>div{
+            .size(1.2rem,1.2rem);
+            .cover();
+            margin-bottom: 0.5rem;
+        }
+
+        .summaryConBLRecords{
+            margin-right: 0.75rem;
+            left: 0;
+        }
+    }
+
+    .summaryConBR{
+        position: absolute;
+        bottom: 0.9rem;
+        right: 0.9rem;
+        &>div{
+            .size(4.87rem,2.02rem);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0.75rem;
+            &>div{
+                .size(0.9rem,0.9rem);
+                margin-right: 0.45rem;
+                .cover();
+            }
+        }
+    }
+
+    .summaryConBBox{
+        display: none;
+        position: absolute;
+        width: 6.6rem;
+        left: 3.85rem;
+        bottom: 5.5rem;
+        height: 60%;
+        // overflow: auto;
+
+        .summaryConBBoxData{
+            .size(100%,100%);
+            overflow: auto;
+            position: absolute;
+            z-index: 10;
+        }
+        .summaryConBBoxItem{
+            font-weight: 400;
+            font-size: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0.97rem 0;
+
+            &>img{
+                width: 4.64rem;
+                height: 5.84rem;
+                margin-bottom: 0.5rem;
+                border-radius: 0.15rem 0.15rem 0.15rem 0.15rem;
+                border: 0.04rem solid #ddd;
+            }
+        }
+    }
+
+    
+    .leftStyle{
+        left: 0.8rem !important;
+    }
+
+    .summaryConBBox.leftStyle {
+        width: 5.6rem;
+    }
+
+}

@@ -1,0 +1,114 @@
+.tipInfo {
+    position: absolute;
+    bottom: 3rem;
+    right: 10px;
+    display: table-cell;
+    vertical-align: middle;
+    z-index: 199999;
+
+    .tipInfoDiv {
+        display: inline-block;
+    }
+
+    .toast {
+        text-align: left;
+        padding: 0.8rem 0;
+        margin-top: 10px;
+        background-color: fade(#fff, 95%);
+        border-radius: var(--box-radius);
+        max-width: 300px;
+        min-width: 250px;
+        top: 0px;
+        position: relative;
+        box-shadow: 1px 7px 14px -5px fade(#000, 20%);
+        transition: transform @animteTime/2 ease-out;
+        transform: translateX(150%);
+    }
+
+    .toast.active {
+        transition: transform @animteTime/3 ease-in;
+        transform: translateX(0%);
+    }
+
+    .toast:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        border-top-left-radius: 4px;
+        border-bottom-left-radius: 4px;
+
+    }
+
+    .toastIcon {
+        position: absolute;
+        top: 50%;
+        left: 1rem;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 14px;
+        padding: 7px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .toastType {
+        color: #3e3e3e;
+        font-weight: 700;
+        margin-top: 0;
+        margin-bottom: 8px;
+    }
+
+    .toastMess {
+        font-size: var(--font-size-x18);
+        line-height: 1.2;
+        margin-top: 0;
+        margin-bottom: 0;
+        color: #878787;
+        .librmore(3);
+    }
+
+    .toastTxt {
+        font-size: var(--font-size-x22);
+        padding-left: 70px;
+        padding-right: 20px;
+    }
+
+    .toastGreen .toastIcon {
+        background-color: #2BDE3F;
+        background-image: url("../images/icon-ok.png");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 60%;
+    }
+
+    .toastGreen:before {
+        background-color: #2BDE3F;
+    }
+
+    .toastBlue .toastIcon {
+        background-color: #1D72F3;
+        background-image: url("../images/icon-info.png");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 60%;
+    }
+
+    .toastBlue:before {
+        background-color: #1D72F3;
+    }
+
+    .toastYellow .toastIcon {
+        background-color: #FFC007;
+        background-image: url("../images/icon-warn.png");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 60%;
+    }
+
+    .toastYellow:before {
+        background-color: #FFC007;
+    }
+}

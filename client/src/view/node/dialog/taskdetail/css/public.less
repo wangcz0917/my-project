@@ -1,0 +1,375 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#taskInfoBox {
+    .formBoxMain {
+        padding: 1rem 1.5rem;
+
+        #taskInfo {
+            width: 100%;
+            .boxNum();
+            overflow: hidden;
+            overflow-y: auto;
+            // color: #333;
+            font-size: var(--font-size-x22);
+            box-sizing: border-box;
+
+            .line {
+                position: relative;
+
+                &::after {
+                    content: "";
+                    width: 100%;
+                    height: 1px;
+                    position: absolute;
+                    bottom: 0;
+                    // background-color: #F2F2F2;
+                    display: block;
+                }
+            }
+
+            .itemLi {
+
+                &.active {
+                    .itemLiTopBtnIcon {
+                        transform: rotate(90deg);
+                    }
+                }
+
+                .itemLiTop {
+                    .box();
+                    .boxVCenter();
+                    margin-bottom: 1rem;
+
+                    .itemLiTopMain {
+                        .boxNum();
+                        .box();
+                        .boxVCenter();
+
+                        .itemLiTopMainImg {
+                            width: 2rem;
+                            height: 2rem;
+                            margin-right: 0.5rem;
+                            .contain();
+
+                            &.status0 {}
+
+                            &.status1 {}
+                        }
+
+                        .itemLiTopMainTxt {
+                            .box();
+                            .boxV();
+                            .boxCenter();
+                            .boxNum();
+
+                            .itemLiTopMainTxtTitle {
+                                font-size: var(--font-size-x24);
+                                font-weight: bold;
+                                // color: #222;
+                                .boxNum();
+                                line-height: 1.2;
+                                padding: 0.3rem 0;
+                                word-break: break-all;
+                            }
+
+                            .itemLiTopMainTxtmore {
+                                .box();
+                                // .boxCenter();
+
+                                span {
+                                    font-size: var(--font-size-x20);
+                                    // color: #999;
+                                    .box();
+                                    .boxCenter();
+
+                                    &::before {
+                                        content: "";
+                                        width: 0.8rem;
+                                        height: 0.8rem;
+                                        .contain();
+                                        display: block;
+                                        margin-right: 0.3rem;
+                                    }
+
+                                    &::after {
+                                        content: "";
+                                        width: 1px;
+                                        height: 0.8rem;
+                                        display: block;
+                                        margin: 0 0.5rem;
+                                    }
+
+                                    &:last-child::after {
+                                        display: none;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .itemLiTopBtn {
+                        width: 2rem;
+                        height: 100%;
+
+                        .itemLiTopBtnIcon {
+                            width: 2rem;
+                            height: 2rem;
+                            background-size: 60% !important;
+                        }
+                    }
+                }
+
+                .itemLiMainF {
+                    width: 100%;
+                    padding: 0.5rem 1rem;
+                    box-sizing: border-box;
+
+                    li {
+                        width: 100%;
+                        min-height: 2.2rem;
+                        line-height: 1.5;
+                        padding: 0.3rem 0;
+
+                        .line();
+
+                        label {
+                            width: auto;
+                            display: block;
+                            line-height: 2;
+                            font-size: var(--font-size-x20);
+                        }
+
+                        &>span {
+                            // color: #999;
+                            text-align: left;
+                            .box();
+                            .boxVCenter();
+                            font-size: var(--font-size-x22);
+                            line-height: 2;
+                            word-break: break-word;
+
+                            span {
+                                &.status0 {
+                                    color: var(--logic-status-0);
+                                }
+
+                                &.status1 {
+                                    color: var(--logic-status-1);
+                                }
+
+                                &.status2 {
+                                    color: var(--logic-status-2);
+                                }
+                            }
+
+                        }
+
+                        .historyDetails {
+                            font-size: var(--font-size-x18);
+                            position: absolute;
+                            right: 0;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            color: #999;
+                            .box();
+                            .boxVCenter();
+
+                            &::after {
+                                content: ">";
+                                margin-left: 0.5rem;
+                                display: block;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .taskInfoStatus {
+                &>label {
+                    margin: 1rem 0 0.5rem;
+                    line-height: 2;
+                    display: block;
+                    font-size: var(--font-size-x20);
+                }
+
+                &>div {
+                    .line();
+                    padding: 0rem 0 1rem 0;
+                    .box();
+                    .boxVCenter();
+
+                    label {
+                        font-size: var(--font-size-x22);
+                        // color: #999;
+                        margin-right: 1rem;
+                        .box();
+                        .boxVCenter();
+
+                        input {
+                            width: 0.8rem;
+                            height: 0.8rem;
+                            cursor: pointer;
+                            position: relative;
+                            display: block;
+                            margin-right: 0.25rem;
+
+                            &::before {
+                                content: " ";
+                                width: 0.8rem;
+                                height: 0.8rem;
+                                position: absolute;
+                                top: 0;
+                                border-radius: 50%;
+                                // background-color: #fff;
+                                // box-shadow: inset 0 0 0 1px #999;
+                            }
+
+                            &:checked::before {
+                                // background-color: #007EDB;
+                                // box-shadow: inset 0 0 0 3px #fff, 0 0 0 1px #007EDB;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .taskInfoSchedule {
+                .scheduleText {
+                    margin: 1rem 0 0.5rem;
+                    display: block;
+                    font-size: var(--font-size-x20);
+                }
+
+                .scheduleBox {
+                    width: 7.69rem;
+                    height: 2.15rem;
+                    margin-bottom: 0.5rem;
+                    border-radius: 0.15rem 0.15rem 0.15rem 0.15rem;
+                    border: 0.04rem solid fade(#000, 10%);
+
+                    &>label {
+                        display: flex;
+                        align-items: center;
+                        height: 100%;
+                        font-size: var(--font-size-x22);
+                    }
+
+                    input {
+                        border: none;
+                        height: 100%;
+                        width: 4rem;
+                        text-align: center;
+                        font-size: 0.85rem;
+                    }
+
+                    input::placeholder {
+                        color: #999999;
+                        font-size: 0.85rem;
+                    }
+
+                    .scheduleLine {
+                        display: inline-block;
+                        width: 1px;
+                        height: 0.77rem;
+                        background: #000000;
+                        opacity: 0.4;
+                        margin: 0 1rem;
+                    }
+                }
+            }
+
+            .taskInfoUser {
+                width: 100%;
+                .line();
+
+                &>label {
+                    margin: 1rem 0 0;
+                    display: block;
+                }
+
+                &>div {
+                    padding: 0.25rem 0;
+                    width: 100%;
+
+                    label {
+                        width: 100%;
+                        .box();
+                        .boxVCenter();
+
+                        &::after {
+                            content: "";
+                            width: 2rem;
+                            height: 2rem;
+                            display: block;
+                            background-size: 20% !important;
+                            // background-color: blue;
+                        }
+
+                        input {
+                            width: 100%;
+                            .boxNum();
+                            border: none;
+                            font-size: 0.8rem;
+                            display: block;
+                            padding-right: 1rem;
+
+                            &::placeholder {
+                                // color: #999;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .taskInfoEnd {
+                margin-bottom: 1rem;
+
+                &>label {
+                    margin: 1rem 0 0.5rem;
+                    display: block;
+                    font-size: var(--font-size-x20);
+                }
+
+                &>div {
+                    padding: 0.25rem 0;
+                    width: 100%;
+
+                    label {
+                        width: 100%;
+
+                        textarea {
+                            width: 100%;
+                            height: 5rem;
+                            line-height: 1.5;
+                            border: none;
+                            font-size: var(--font-size-x22);
+                            display: block;
+                            padding-right: 1rem;
+                            box-sizing: border-box;
+                            resize: none;
+
+                            &::placeholder {
+                                // color: #999;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.room.mapper.ApConfigMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.room.entity.ApConfig">
+        <id property="pkid" column="PKID" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="router_id" property="routerId" jdbcType="CHAR" javaType="java.lang.Integer"/>
+        <result column="router_ip" property="routerIp" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="state" property="state" jdbcType="INTEGER" javaType="java.lang.Integer"/>
+        <result column="tag_quanty" property="tagQuanty" jdbcType="INTEGER" javaType="java.lang.Integer"/>
+        <result column="last_heartbeat_time" property="lastHeartbeatTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="freq" property="freq" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="software_version" property="softwareVersion" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="hardware_version" property="hardwareVersion" jdbcType="VARCHAR" javaType="java.lang.String"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="creator" property="creator" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP" javaType="java.util.Date"/>
+        <result column="updater" property="updater" jdbcType="CHAR" javaType="java.lang.String"/>
+        <result column="deleted" property="deleted" jdbcType="BOOLEAN" javaType="java.lang.Boolean"/>
+    </resultMap>
+
+    <select id="findApConfigInfoByRouterId" resultMap="BaseResultMap">
+        select * from tbl_ap_config where router_id = #{routerId} limit 1
+    </select>
+
+    <delete id="delAll" parameterType="java.util.Map">
+        delete from tbl_ap_config WHERE pkid in
+        <foreach item="cus" index="index" collection="list" open="(" separator="," close=")">
+            #{cus.pkid}
+        </foreach>
+    </delete>
+
+    <select id="findApConfigByRoomId" resultMap="BaseResultMap">
+        SELECT *
+        FROM tbl_ap_config
+                 left join tbl_room_ap_rel on tbl_ap_config.PKID = tbl_room_ap_rel.ap_id
+        where tbl_room_ap_rel.room_id = #{roomId}
+    </select>
+</mapper>

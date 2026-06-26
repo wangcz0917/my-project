@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.screenlayout.mapper.LayoutTemplateSchemeMapper">
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.screenlayout.entity.LayoutTemplateScheme">
+
+        <id column="PKID" jdbcType="CHAR" property="pkid"/>
+        <result column="templateId" jdbcType="CHAR" property="templateId"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="element_type" jdbcType="INTEGER" property="elementType"/>
+        <result column="element_num" jdbcType="INTEGER" property="elementNum"/>
+        <result column="is_default" jdbcType="INTEGER" property="isDefault"/>
+        <result column="sort" jdbcType="INTEGER" property="sort"/>
+
+    </resultMap>
+
+    <select id="findTempSchemeByTempID" resultMap="BaseResultMap">
+        SELECT ltsc.* FROM tbl_layout_template_scheme ltsc WHERE ltsc.template_id = #{tempId} order by ltsc.is_default desc, ltsc.sort asc
+    </select>
+
+    <delete id="deleteBytempId">
+        delete from tbl_layout_template_scheme where template_id=#{tempId}
+    </delete>
+
+    <select id="findTempSchemeByTempIds" resultMap="BaseResultMap">
+        SELECT ltsc.* FROM tbl_layout_template_scheme ltsc WHERE
+           1=1
+        <if test="tempIds !=null and tempIds.size > 0">
+            and ltsc.template_id in
+            <foreach item="tempId" index="index" collection="tempIds" open="(" separator="," close=")">
+                #{tempId}
+            </foreach>
+        </if>
+         order by ltsc.is_default desc, ltsc.sort asc
+    </select>
+</mapper>

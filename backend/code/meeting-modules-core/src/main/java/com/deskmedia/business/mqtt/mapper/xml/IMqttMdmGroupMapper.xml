@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.mqtt.mapper.IMqttMdmGroupMapper">
+
+    <select id="findIMqttMdmGroupParams" resultType="com.deskmedia.business.mqtt.entity.IMqttMdmGroup">
+        SELECT * FROM tbl_mqtt_mdm_group where 1=1
+        <if test="mName != null and mName != ''">
+            AND name LIKE concat('%',(#{mName}),'%')
+        </if>
+        <if test="openTime != null and openTime != ''">
+            and update_time <![CDATA[>=]]> #{openTime}
+        </if>
+        <if test="closeTime != null and closeTime != ''">
+            and update_time <![CDATA[<=]]> #{closeTime}
+        </if>
+        order by update_time desc
+    </select>
+</mapper>

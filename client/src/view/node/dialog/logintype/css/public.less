@@ -1,0 +1,137 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#loginType {
+    .size(100%, 100%);
+    .positionTL();
+    z-index: -1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity @animteTimeSmall;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    &>div.loginTypeMain {
+        .size(50%, auto);
+        .middle1();
+        // .bgcolorS(#3a3592, #262465);
+        // box-shadow    : 0 0.5em 1em fade(#000,30%);
+        border-radius: var(--box-radius);
+        letter-spacing: 2px;
+        overflow: hidden;
+
+
+        div.loginTypeMaintag {
+            width: auto;
+            height: var(--box-top-height);
+            line-height: var(--box-top-height);
+            padding-left: 0.8rem;
+            .box();
+            .boxVCenter();
+            background: var(--box-top-bgcolor);
+
+            i {
+                .size(1.2rem, 1.2rem);
+                // background: url("./images/tag.png") no-repeat center;
+                .contain();
+                display: block;
+                margin-right: 0.4rem;
+            }
+
+            span {
+                .boxNum();
+                font-size: 0.8rem;
+                display: block;
+            }
+
+            label {
+                .formBoxClose("../../../../../assets/");
+            }
+        }
+
+
+
+        div.loginTypeMainBtn {
+            padding: 0.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            // .box();
+            // .boxCenter();
+
+            li {
+                .size(33%, 10rem);
+                .boxNum();
+                .box();
+                .boxV();
+                // background   : #fff;
+                text-align: center;
+                font-size: 0.8rem;
+                border-radius: var(--box-big-radius);
+                margin: 1rem 0.6rem;
+                // color        : #2a5082;
+
+                i {
+                    .size(100%, 100%);
+                    .boxNum();
+                    display: block;
+                    background-size: 50% !important;
+                }
+
+                span {
+                    .size(100%, 2rem);
+                    display: block;
+                    font-weight: bold;
+                }
+
+                &.card {
+                    i {
+                        // background: url("./images/card.png") no-repeat center;
+                    }
+                }
+
+                &.face {
+                    i {
+                        // background: url("./images/face.png") no-repeat center;
+                    }
+                }
+
+                &.hand {
+                    i {
+                        // background: url("./images/hand.png") no-repeat center;
+                    }
+                }
+
+                &:active {
+                    // .bgcolorS(#00bffa, #015fea);
+                    // color    : #fff;
+                    transform: translateY(2px);
+                }
+            }
+        }
+    }
+
+    &>div.loginTypeBg {
+        .size(100%, 100%);
+        .positionTL();
+        // background: fade(#000,25%);
+        z-index: -1;
+    }
+}

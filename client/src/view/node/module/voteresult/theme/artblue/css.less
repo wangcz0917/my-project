@@ -1,0 +1,87 @@
+.artblue {
+    #resultDiv {
+
+        .resultDivMain {
+
+            .itemTop {
+
+                // 标题
+                span {
+
+                    &::before {
+                        background: url("./images/tagt.png") no-repeat center;
+                    }
+                }
+            }
+
+            // 投票列表外框
+            .itemMainF {
+                border-top: 1px fade(#fff,10%) solid;
+
+                .itemMainFT::before {
+                    background: url("./images/resulttag.png") no-repeat center;
+                }
+
+                // 投票列表
+                ul {
+
+                    &>label {
+                        color: #cdcce0;
+                    }
+
+                    li {
+
+                        &>div {
+
+                            &.itemT {
+
+                                .itemLen {
+
+                                    i {
+                                        background: #bbbbbb;
+                                    }
+                                }
+                            }
+                        }
+
+                        &:first-child .itemLen i {
+                            background: #31ed13 !important;
+                        }
+
+                        &:nth-child(2) .itemLen i {
+                            background: #ec4b4b !important;
+                        }
+
+                        &:nth-child(3) .itemLen i {
+                            background: #ffc000 !important;
+                        }
+                    }
+                }
+
+                .itemMainFB {
+                    border-top: 1px fade(#fff,10%) solid;
+
+                    .itemMainFBTxt {
+
+                        span {
+                            color: #00d2ff;
+                        }
+                    }
+
+                    .itemMainFBBtn {
+
+                        .btnStyle1 {
+
+                            &.votePushBtn {
+
+                                i {
+                                    background: url("./images/push.png") no-repeat center;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

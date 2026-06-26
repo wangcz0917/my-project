@@ -1,0 +1,236 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#topicDiv {
+    .size(100%, 100%);
+    .box();
+    .boxV();
+    transform: translateY(1rem);
+    opacity: 0;
+    transition-duration: 0ms;
+
+    .topicDivTitle {
+        width: 97%;
+        min-height: 3.5rem;
+        margin: 4.2rem auto 1rem;
+        font-size: 2.2rem;
+        text-align: center;
+        opacity: 0;
+        visibility: hidden;
+        flex-shrink: 0;
+        // transition-duration: 0ms;
+
+        span {
+            width: 100%;
+            // text-shadow   : 0 0.05em 0.1em fade(#000,20%);
+            // color         : #fff;
+            // letter-spacing: 2px;
+            .librmore(2);
+            line-height: 1.2;
+
+        }
+    }
+
+    .topicDivTopic {
+        // width: auto;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0;
+        overflow: hidden;
+        overflow-y: auto;
+        .boxNum();
+
+        &>div {
+            padding-bottom: 1rem;
+
+            .divTopic {
+                // color              : #fff;
+                // border             : 1px #51516d solid;
+                border-top: none;
+                font-size: 1.2rem;
+                // padding: 0.5rem 0;
+                // margin-top: 0.3rem;
+                // margin-bottom: 1rem;
+                // box-shadow         : 0px 0.1em 0.2em 0px fade(#000,40%);
+                border-radius: var(--box-big-radius);
+                margin-left: 1rem;
+                margin-right: 1rem;
+                // opacity: 0;
+                // transform: translateY(1rem);
+                // visibility: hidden;
+                // transition-duration: 0ms;
+
+                // 议题区域
+                .divTopicTop {
+                    min-height: 3rem;
+                    padding: 0 1.2rem;
+                    .sticky();
+                    top: 0px;
+                    left: 0px;
+                    right: 0px;
+                    z-index: 1;
+                    .box();
+                    .boxVCenter();
+                    // background       : #2b2a38;
+                    border-radius: var(--box-big-radius);
+                    // border-top       : 1px #51516d solid;
+                    // border-bottom    : 1px fade(#51516d,0%) solid;
+                    box-shadow: none;
+
+                    &::after {
+                        content: "";
+                        width: 100%;
+                        height: 1px;
+                        position: absolute;
+                        bottom: 0;
+                        left: 0;
+                        display: block;
+                    }
+
+                    // 左边标题区域
+                    .divTopicTopL {
+                        .size(100%, 100%);
+                        .boxNum();
+
+                        // 标题
+                        .divTopicTopLTxt {
+                            .box();
+                            .boxVCenter();
+                            padding: 0.5em 0;
+
+                            // 序号
+                            label.number {}
+
+                            // 名称
+                            span:nth-child(2) {
+                                .librmore(3);
+                                .boxNum();
+                                line-height: 1.5;
+                                display: flex;
+                                align-items: center;
+                                margin-right: 0.5rem;
+
+                                label {
+                                    min-width: 3em;
+                                    height: 1rem;
+                                    line-height: 1rem;
+                                    margin-right: 1.5rem;
+                                    font-size: var(--font-size-x18);
+                                    padding: 0.1rem 0.2rem;
+                                    margin: 0 0.5rem;
+                                    display: inline-block;
+                                    text-align: center;
+                                    border-radius: var(--box-radius);
+
+                                    &.topicType0 {
+                                        border: 1px solid var(--logic-status-2);
+                                        color: var(--logic-status-2);
+                                    }
+
+                                    &.topicType1 {
+                                        border: 1px solid var(--logic-status-0);
+                                        color: var(--logic-status-0);
+                                    }
+
+                                    &.topicType2 {
+                                        border: 1px solid var(--logic-status-1);
+                                        color: var(--logic-status-1);
+                                    }
+
+                                    &.topicType3 {
+                                        border: 1px solid var(--logic-status-1);
+                                        color: var(--logic-status-1);
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // 右边图标描述
+                    .divTopicTopR {
+
+                        span {
+                            .size(3rem, 3rem);
+                            .positionTR(50%, 0.2rem);
+                            transform: translateY(-50%);
+                            transform-origin: center;
+                            background-position: center;
+                            background-repeat: no-repeat;
+                            background-size: 45%;
+                            // background-image   : url("../images/topictag0.png");
+                            display: inline-block;
+                            transition: transform @animteTimeSmall;
+                        }
+                    }
+                }
+
+                // 展开状态
+                &.active {
+                    .divTopicTop {
+                        border-radius: var(--box-big-radius) var(--box-big-radius) 0 0;
+                        // border-bottom: 1px fade(#51516d, 40%) solid;
+
+                        &::after {
+                            content: "";
+                            width: 100%;
+                            height: 1px;
+                            position: absolute;
+                            bottom: 0;
+                            left: 0;
+                        }
+                    }
+
+                    .divTopicTopR span {
+                        // background-image: url("../images/topictag1.png");
+                    }
+                }
+            }
+
+            .divTopic:not(:first-child) {
+                margin-top: 1.4rem;
+            }
+
+            .noTopic {
+                .size(6em, 6em);
+                margin: 4em auto;
+                font-size: var(--font-size-x24);
+            }
+        }
+    }
+
+    &.active {
+        transform: translateY(0rem);
+        opacity: 1;
+        transition-duration: @animteTime;
+
+        .topicDivTitle {
+            opacity: 1;
+            visibility: visible;
+            // transition-duration: 0ms;
+        }
+
+        .topicDivTopic {
+            .divTopic {
+                // opacity: 1;
+                // transform: translateY(0rem);
+                // visibility: visible;
+                // transition-duration: @animteTimeSmall/2;
+
+            }
+        }
+    }
+}

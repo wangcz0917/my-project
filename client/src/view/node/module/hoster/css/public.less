@@ -1,0 +1,498 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#hosterDiv {
+    .size(100%, 100%);
+    .boxNum();
+    .box();
+    .boxV();
+
+    .hosterDivMain {
+        height: 100%;
+        .box();
+        .boxV();
+        .boxNum();
+        overflow: hidden;
+        transform: translateY(1rem);
+        opacity: 0;
+        transition-duration: 0ms;
+
+        &.active {
+            transform: translateY(0rem);
+            opacity: 1;
+            transition-duration: @animteTime;
+        }
+
+        .hosterDivMainDiv {
+            .boxNum();
+            .box();
+            overflow: hidden;
+
+            .controlCon {
+                .size(100%, 100%);
+                .boxNum();
+                .box();
+                .boxV();
+                position: relative;
+                overflow: hidden;
+                overflow-y: auto;
+
+                .controlTag {
+                    width: 100%;
+                    .box();
+                    .boxVCenter();
+                    .boxCenter();
+                    position: absolute;
+                    bottom: 0.5rem;
+                    left: 0;
+                    opacity: 0.3;
+                    text-align: center;
+                    pointer-events: none;
+
+                    i {
+                        .size(0.8rem, 0.8rem);
+                        // background: url("../images/tag.png") no-repeat center;
+                        .contain();
+                        display: block;
+                        margin-right: 0.2rem;
+                    }
+
+                    span {
+                        // color: #bacbe5;
+                        display: block;
+                        font-size: var(--font-size-x18);
+                        line-height: 1rem;
+                        font-weight: 100;
+                    }
+                }
+
+                .controlRoomList {
+                    .box();
+                    height: 3.5rem;
+                    // border-bottom: 1px fade(#fff, 10%) solid;
+                    overflow: hidden;
+
+                    .roomItem {
+                        overflow: hidden;
+                        overflow-x: auto;
+                        .box();
+                        .boxNum();
+
+                        &>div {
+                            .box();
+
+                            li {
+                                min-width: 8rem;
+                                max-width: 12rem;
+                                line-height: 3.5rem;
+                                // color: fade(#fff, 70%);
+                                position: relative;
+                                overflow: hidden;
+                                text-align: center;
+                                .libr();
+                                padding: 0 0.5rem;
+                                box-sizing: border-box;
+
+                                &.active {
+                                    // color: fade(#2DD2FC, 100%);
+
+                                    &::after {
+                                        content: "";
+                                        width: 2em;
+                                        height: 0.1em;
+                                        border-radius: 0.05rem;
+                                        position: absolute;
+                                        bottom: 0.5rem;
+                                        left: 50%;
+                                        margin-left: -1em;
+                                        // background-color: #2DD2FC;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .signStatusTag {
+                        margin-left: 1rem;
+                        margin-right: 1rem;
+                        line-height: 3.5rem;
+                        .box();
+                        .boxVCenter();
+
+                        &>span {
+                            .box();
+                            .boxVCenter();
+                            margin: 0 0.5rem;
+                            font-size: var(--font-size-x20);
+
+                            &::before {
+                                content: "";
+                                width: 0.4rem;
+                                height: 0.4rem;
+                                margin-right: 0.5rem;
+                                display: block;
+                                border-radius: 50%;
+                            }
+                        }
+                    }
+                }
+
+                // 会议中控页面样式
+                .control {
+                    .size(100%, 100%);
+                    .boxNum();
+                    position: relative;
+                    overflow: auto;
+                    z-index: 100;
+
+                    &::-webkit-scrollbar {
+                        .size(5px, 5px);
+                        border-radius: var(--box-big-radius);
+                        .positionTR(0, 20px);
+                    }
+
+                    &::-webkit-scrollbar-thumb,
+                    &::-webkit-scrollbar-track,
+                    &::-webkit-scrollbar-corner,
+                    &::-webkit-scrollbar-button,
+                    &::-webkit-scrollbar-track-piece {
+                        background-color: none !important;
+                    }
+
+                    .controlT {
+                        .controlTBg {
+                            .cover();
+                            position: absolute;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -50%);
+                            background-repeat: no-repeat;
+                            background-position: 0 0;
+                        }
+
+                        .controlTlocad {
+                            .size(0, 0);
+                            position: absolute;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -50%);
+
+                            // 人员
+                            .staff {
+                                .size(60px, 75px);
+                                display: flex;
+                                flex-direction: column;
+                                position: absolute;
+                                align-items: center;
+                                justify-content: center;
+
+                                &>.staffImg {
+                                    .size(25px, 25px);
+                                    // .background('@{imgurl}/staffBg.png');
+                                    margin-bottom: 5px;
+                                }
+
+                                //margin-bottom: 0.25em;
+                                &>.staffName {
+                                    font-size: 0.525em;
+                                    font-weight: 400;
+                                    margin-bottom: 5px;
+                                    overflow: hidden;
+                                    /* word-break: break-all; */
+                                    text-overflow: ellipsis;
+                                    white-space: nowrap;
+                                    width: 72%;
+                                    text-align: center;
+                                }
+                            }
+
+                            // 座位
+                            .seat {
+                                .size(60px, 75px);
+                                // .background('@{imgurl}/seat.png');
+                                background-size: 60%;
+                                background-position: center;
+                                position: absolute;
+                            }
+
+                            // 设备
+                            .facility {
+                                .size(60px, 75px);
+                                .contain();
+                                background-position: center;
+                                position: absolute;
+
+                                &.active {
+                                    &::before {
+                                        content: "";
+                                        width: 0.7rem;
+                                        height: 0.7rem;
+                                        .contain();
+                                        display: block;
+                                        position: absolute;
+                                        top: 50%;
+                                        left: 50%;
+                                        margin-top: -0.35rem;
+                                        margin-left: -0.35rem;
+                                    }
+                                }
+                            }
+
+                            // 请假中
+                            .offLine {
+                                // background:url("./images/offLine.png) no-repeat center;
+                                // transform: rotate(180deg);
+                                // background-position: bottom;
+
+                                // &::before {
+                                //     content: "";
+                                //     width: 20px;
+                                //     height: 20px;
+                                //     transform: scale(0.25);
+                                //     position: absolute;
+                                //     bottom: 4px;
+                                //     left: -2px;
+                                //     border-radius: 50%;
+                                //     // background-color: #19D300;
+                                // }
+
+                                // &::after {
+                                //     content: "* 请假中";
+                                //     width: auto;
+                                //     // position: absolute;
+                                //     // bottom: 8px;
+                                //     // left: 15px;
+                                //     font-size: 0.4em;
+                                //     // color: #19D300;
+                                // }
+                            }
+
+                            // 已签到
+                            .checkedIn {
+                                // .background('@{imgurl}/checkedIn.png');
+                                // transform: rotate(180deg);
+
+                                // background-position: bottom;
+                                // &::before {
+                                //     content: "";
+                                //     width: 20px;
+                                //     height: 20px;
+                                //     transform: scale(0.25);
+                                //     position: absolute;
+                                //     bottom: 4px;
+                                //     left: -2px;
+                                //     border-radius: 50%;
+                                //     // background-color: #FC912B;
+                                // }
+
+                                // &::after {
+                                //     content: "* 已签到";
+                                //     width: auto;
+                                //     // position: absolute;
+                                //     // bottom: 8px;
+                                //     // left: 15px;
+                                //     font-size: 0.4em;
+                                //     // color: #FC912B;
+                                // }
+                            }
+
+                            // 未签到
+                            .notSignIn {
+
+                                // .background('@{imgurl}/notSignIn.png');
+                                // &::before {
+                                //     content: "";
+                                //     width: 20px;
+                                //     height: 20px;
+                                //     transform: scale(0.25);
+                                //     position: absolute;
+                                //     bottom: 4px;
+                                //     left: -2px;
+                                //     border-radius: 50%;
+                                //     // background-color: fade(#fff, 50%);
+                                // }
+
+                                // &::after {
+                                //     content: "* 未签到";
+                                //     width: auto;
+                                //     // position: absolute;
+                                //     // bottom: 8px;
+                                //     // left: 15px;
+                                //     font-size: 0.4em;
+                                //     // color: fade(#fff, 50%);
+                                // }
+                            }
+
+                            // 普通状态
+                            .normal {
+                                // .background('@{imgurl}/notSignIn.png');
+                            }
+
+                            // 即上同屏又上大屏状态
+                            .allScreen {}
+
+                            // 同屏状态
+                            .onScreen {}
+
+                            // 上大屏状态
+                            .onBigScreen {}
+
+                            // 大屏
+                            .big {}
+
+                            .controling {
+                                &::before {
+                                    content: "";
+                                    width: 0.4rem;
+                                    height: 0.4rem;
+                                    position: absolute;
+                                    right: 0.2rem;
+                                    top: 0.4rem;
+                                    // background-color: red;
+                                    border-radius: 50%;
+                                    box-shadow: 0 0 0 1px #fff;
+                                }
+                            }
+                        }
+                    }
+
+                    .controlB {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        position: fixed;
+                        bottom: 0.5em;
+                        width: 100%;
+
+                        &>div {
+                            .size(6em, 2em);
+                            box-shadow: 0em 0em 0.33em fade(#000, 30%);
+                            border-radius: var(--box-radius);
+                            margin-right: 0.67em;
+                            font-size: 1em;
+                            font-weight: 400;
+                            color: #ffffff;
+                            text-align: center;
+                            line-height: 2em;
+                        }
+                    }
+
+                    .seat {
+                        &.right {
+                            transform: rotate(90deg) !important;
+                        }
+
+                        &.left {
+                            background-position: center !important;
+                            transform: rotate(270deg) !important;
+                        }
+
+                        &.back {
+                            transform: rotate(0deg) !important;
+                            background-position: center !important;
+                        }
+                    }
+                }
+            }
+
+            .hosterDivMainBox {
+                width: 15rem;
+                padding: 0 1rem;
+                box-sizing: border-box;
+                overflow: hidden;
+                overflow-y: auto;
+                flex-shrink: 0;
+
+                .hosterDivMainBoxTag {
+                    width: 100%;
+                    .box();
+                    .boxVCenter();
+                    margin: 1rem 0;
+
+                    i {
+                        .size(1.2rem, 1.2rem);
+                        // background: url("../images/tag.png") no-repeat center;
+                        .contain();
+                        display: block;
+                        margin-right: 0.2rem;
+                    }
+
+                    span {
+                        // color: #e0c8c8;
+                        display: block;
+                        font-size: var(--font-size-x24);
+                        .boxNum();
+                    }
+
+                    .hosterAllChoose {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        .hosterAllChooseI {
+                            .size(1rem, 1rem);
+                            display: inline-block;
+                            // border: 0.04rem solid #fff;
+                            margin-right: 0.5rem;
+                            // border-radius:  var(--box-small-radius);
+                            .contain();
+                        }
+
+                        .hosterAllChooseT {}
+                    }
+                }
+
+                .hosterDivMainBoxLi {
+                    width: 100%;
+                    height: auto;
+                    display: flex;
+                    flex-wrap: wrap;
+                    // border-bottom: 1px fade(#fff, 10%) solid;
+                    flex-wrap: wrap;
+
+                    li {
+                        width: calc(50% - 0.5rem);
+                        margin-right: 1rem;
+                        line-height: 1.5;
+                        margin-bottom: 1rem;
+                        padding: 0.5rem 1rem;
+                        display: inline-block;
+                        border-radius: var(--box-radius);
+                        font-size: var(--font-size-x20);
+                        text-align: center;
+                        box-sizing: border-box;
+                        // background-color: fade(#fff, 20%);
+                        // box-shadow: 0 0.1rem 0.2rem fade(#000, 10%);
+
+                        &:nth-child(2n) {
+                            margin-right: 0;
+                        }
+
+                        &.isOpen {
+                            display: none;
+                        }
+
+                        &:active {
+                            // background: #ff7301;
+                            // border: 1px #ff7301 solid;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,468 @@
+.artblue {
+    #searchLib {
+
+        &>div.searchLibMain {
+            background: #fff;
+
+            .searchLibMainMenu {
+                &::before {
+                    background-color: #E3E3E3;
+                }
+
+                ul {
+
+                    li {
+                        color: #999;
+
+                        &.active {
+                            span {
+                                color: var(--btn-default-bgcolor);
+                            }
+                        }
+
+                        &[data-type="allLib"] {
+                            &::before {
+                                background-image: url("./images/icon00.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon01.png");
+                            }
+                        }
+
+                        &[data-type="summaryLib"] {
+                            &::before {
+                                background-image: url("./images/icon20.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon21.png");
+                            }
+                        }
+
+                        &[data-type="fileLib"] {
+                            &::before {
+                                background-image: url("./images/icon40.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon41.png");
+                            }
+                        }
+
+                        &[data-type="voteLib"] {
+                            &::before {
+                                background-image: url("./images/icon50.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon51.png");
+                            }
+                        }
+
+                        &[data-type="userLib"] {
+                            &::before {
+                                background-image: url("./images/icon10.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon11.png");
+                            }
+                        }
+
+                        &[data-type="taskLib"] {
+                            &::before {
+                                background-image: url("./images/icon30.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon31.png");
+                            }
+                        }
+
+                        &[data-type="annotationsLib"] {
+                            &::before {
+                                background-image: url("./images/icon60.png");
+                            }
+
+                            &.active::before {
+                                background-image: url("./images/icon61.png");
+                            }
+                        }
+
+                        &::after {
+
+                            background: linear-gradient(to right, fade(#999, 0%), fade(#999, 40%), fade(#999, 0%));
+                        }
+                    }
+
+                    &>i {
+                        background: fade(#2a86f0, 15%);
+                    }
+                }
+            }
+
+            .searchLibMainMain {
+
+                #searchMain {
+                    .searchMainSearch {
+                        border-bottom: 1px #EBEBEB solid;
+
+                        .searchInputBox {
+                            box-shadow: inset 0 0 0 1px #DFDFDF;
+
+
+                            input {
+                                &::placeholder {
+                                    color: fade(#999, 60%)
+                                }
+                            }
+                        }
+
+                        .searchtag {
+                            background: url("./images/searchtag.png") no-repeat center center;
+                        }
+
+                        div {
+
+                            &>span {
+                                color: #999;
+
+                                &::before {
+                                    background: url("./images/iconsize.png") no-repeat center center;
+                                }
+
+                                span {
+                                    color: var(--btn-default-bgcolor);
+                                }
+                            }
+                        }
+                    }
+
+                    .searchMainContent {
+
+                        .searchMainContentMain {
+
+                            .searchMainContentMainTop {
+
+                                span {
+                                    color: #333333;
+
+                                    &::before {
+                                        background: linear-gradient(to right, fade(#2dd2fc, 0%), fade(#2dd2fc, 0%));
+                                    }
+                                }
+
+                                div {
+                                    color: #999;
+
+                                    &::after {
+                                        color: #999;
+                                    }
+                                }
+                            }
+
+                        }
+
+                        .dataLoading,
+                        .dataEnd {
+                            color: #ccc;
+                        }
+
+                        &.searchResult {
+                            .searchListDiv {
+
+                                &:active {
+                                    background-color: fade(#2a86f0, 8%);
+                                }
+
+                                &::after {
+                                    background-color: #F2F2F2;
+                                }
+
+                                .searchListDivMain {
+
+                                    div {
+
+                                        &.searchListDivTitle {
+                                            color: #333333;
+                                        }
+
+                                        &.searchListDivInfo {
+                                            &>span {
+                                                color: #999;
+
+                                                &::before {}
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            .searchSummary {
+                                .summaryDiv {
+                                    .searchListDivImg {
+                                        span {
+                                            &.status0 {
+                                                background: url('./images/summary.png');
+                                            }
+
+                                            &.status1 {
+                                                background: url('./images/summary1.png');
+                                            }
+                                        }
+                                    }
+
+                                    .searchListDivMain {
+
+                                        div {
+
+                                            &.searchListDivInfo {
+                                                span {
+
+                                                    &.fileEncryptLevel::before {
+                                                        background: url('./images/fileEncryptLevel.png');
+                                                    }
+
+                                                    &.time::before {
+                                                        background: url('./images/icontime.png');
+                                                    }
+
+                                                    &.user::before {
+                                                        background: url('./images/iconuser.png');
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            .searchFile {
+                                .searchFileDiv {
+                                    background: none;
+
+                                    .searchListDivImg {}
+
+                                    .searchListDivMain {
+
+                                        div {
+
+                                            &.searchListDivInfo {
+                                                span {
+
+                                                    &.fileEncryptLevel::before {
+                                                        background: url('./images/fileEncryptLevel.png');
+                                                    }
+
+                                                    &.time::before {
+                                                        background: url('./images/icontime.png');
+                                                    }
+
+                                                    &.size::before {
+                                                        background: url('./images/iconsize.png');
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            .searchVote {
+                                .voteDiv {
+
+                                    .searchListDivImg {
+                                        span {
+                                            background: url('./images/voteIcon.png');
+                                        }
+                                    }
+
+                                    .searchListDivMain {
+
+                                        div {
+
+                                            &.searchListDivInfo {
+                                                span {
+
+                                                    &.fileEncryptLevel::before {
+                                                        background: url('./images/fileEncryptLevel.png');
+                                                    }
+
+                                                    &.time::before {
+                                                        background: url('./images/icontime.png');
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            .searchUser {
+                                .userDiv {
+                                    .searchListDivImg {
+                                        span {
+                                            box-shadow: 0 0 0 1px #1684D4;
+                                        }
+                                    }
+
+                                    .searchListDivMain {
+
+                                        div {
+                                            &.searchListDivInfo {
+                                                span {
+
+                                                    &.fileEncryptLevel::before {
+                                                        background: url('./images/fileEncryptLevel.png');
+                                                    }
+
+                                                    &.time::before {
+                                                        background: url('./images/icontime.png');
+                                                    }
+
+                                                    &.company::before {
+                                                        background: url('./images/iconcompany.png');
+                                                    }
+
+                                                    &.rank::before {
+                                                        background: url('./images/iconrank.png');
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            .searchTask {
+                                .taskDiv {
+
+                                    .searchListDivImg {
+
+                                        span {
+                                            &.status0 {
+                                                background: url('./images/taskIcon.png');
+                                            }
+
+                                            &.status1 {
+                                                background: url('./images/task1.png');
+                                            }
+                                        }
+                                    }
+
+                                    .searchListDivMain {
+
+                                        div {
+
+                                            &.searchListDivInfo {
+                                                &>span {
+
+                                                    &.fileEncryptLevel::before {
+                                                        background: url('./images/fileEncryptLevel.png');
+                                                    }
+
+                                                    &.time::before {
+                                                        background: url('./images/icontime.png');
+                                                    }
+
+                                                    &.user::before {
+                                                        background: url('./images/iconuser.png');
+                                                    }
+
+                                                    span.status0 {
+                                                        color: var(--btn-default-bgcolor);
+                                                    }
+
+                                                    span.status1 {
+                                                        color: #19D300;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            .searchAnnotations {
+                                .searchFileDiv {
+                                    background: none;
+
+                                    .searchListDivImg {
+                                        span {
+                                            &.commentBlank {
+                                                background: url('./images/commentblank.png');
+                                            }
+
+                                            &.commentFile {
+                                                background: url('./images/commentfile.png');
+                                            }
+
+                                            &.commentImg {
+                                                background: url('./images/commentimg.png');
+                                            }
+                                        }
+                                    }
+
+                                    .searchListDivMain {
+
+                                        div {
+
+                                            &.searchListDivInfo {
+                                                span {
+
+                                                    &.fileEncryptLevel::before {
+                                                        background: url('./images/fileEncryptLevel.png');
+                                                    }
+
+                                                    &.time::before {
+                                                        background: url('./images/icontime.png');
+                                                    }
+
+                                                    &.size::before {
+                                                        background: url('./images/iconsize.png');
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .fileStatus{
+                    span{
+                        color: #999;
+
+                        &.noload::before {
+                            background-image: url("./images/statuserror.png");
+                        }
+
+                        &.loadend::before {
+                            background-image: url("./images/statusok.png");
+                        }
+
+                        &.error::before {
+                            background-image: url("./images/statuserror.png");
+                        }
+
+                        &.croping::before {
+                            background-image: url("./images/statuscrop.png");
+                        }
+
+                        &.loading,
+                        &.ziping {
+                            background: fade(#000,10%);
+
+                            i {
+                                background-color: #2A86F0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

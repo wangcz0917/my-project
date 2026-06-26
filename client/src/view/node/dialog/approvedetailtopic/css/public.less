@@ -1,0 +1,165 @@
+// 加载主题样式
+.loadThemeLess() {
+    & when (@loadThemeBlue =true) {
+        @import "../theme/artblue/css.less";
+    }
+
+    & when (@loadThemeRed =true) {
+        @import "../theme/red/css.less";
+    }
+
+    & when (@loadThemeBlack =true) {
+        @import "../theme/black/css.less";
+    }
+}
+
+.loadThemeLess();
+
+#topicsInfo {
+
+    .formBoxMain {
+        padding: 0;
+    }
+
+    .topicsListBox {
+        margin: 0 1.54rem;
+        box-sizing: border-box;
+
+        .itemLi {
+            // border-bottom: 1px solid fade(#000, 7%);
+        }
+    }
+
+    .topicsListHead {
+        padding: 0.62rem 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+
+        .topicsListTitle {
+            // color: #222;
+            font-size: var(--font-size-x24);
+
+            &>div {
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 2;
+                overflow: hidden;
+                line-height: 2;
+            }
+        }
+
+        .userBriefRight {
+            display: flex;
+        }
+
+        .dropDownImg {
+            display: inline-block;
+            width: 2rem;
+            height: 2rem;
+            margin-left: 0.5rem;
+            background-size: 60% !important;
+            transform: rotate(0deg);
+        }
+
+
+    }
+
+    .active {
+        .dropDownImg {
+            transform: rotate(90deg);
+        }
+    }
+
+    .topicsContent {
+        padding: 1rem 1rem 0 1rem;
+        // background-color: fade(#000, 4%);
+
+        .contentTop {
+            padding-bottom: 0.5rem;
+            // border-bottom: 1px solid fade(#000, 5%);
+        }
+
+        .contentTopHead,
+        .contentBottomHead {
+            // color: #999999;
+            font-size: var(--font-size-x20);
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .contentBottomHead {
+            margin-top: 0.5rem;
+            margin-bottom: 0;
+        }
+
+
+        .topicsUserName,
+        .fileListBox {
+            // color: #333333;
+            font-size: var(--font-size-x22);
+            line-height: 1.5;
+        }
+
+        .fileListBox {
+            .fileList {
+                min-height: 2.4rem;
+                padding: 0.7rem 0;
+                box-sizing: border-box;
+                .box();
+                .boxVCenter();
+                // border-bottom: 1px solid fade(#000, 5%);
+
+                &:last-child {
+                    border: none;
+                }
+
+                div.fileExt {
+                    .size(1.38rem, 1.38rem);
+                    margin-right: 0.5rem;
+                    background-size: contain !important;
+                }
+
+                &>span {
+                    display: block;
+                    .boxNum();
+                    .librmore(2);
+                    font-size: var(--font-size-x22);
+                }
+            }
+
+            .notFileList {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-top: 1rem;
+                // color: #ccc;
+
+                .notDataImg {
+                    width: 2rem;
+                    height: 2rem;
+                    margin-bottom: 0.5rem;
+                    background-size: 100% 100%;
+                    background-repeat: no-repeat;
+                }
+            }
+        }
+    }
+
+    .notData {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 9rem;
+        // color: #ccc;
+
+        .notDataImg {
+            width: 5rem;
+            height: 5rem;
+            margin-bottom: 1rem;
+            background-size: 100% 100%; 
+        }
+    }
+}

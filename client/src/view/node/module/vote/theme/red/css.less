@@ -1,0 +1,94 @@
+.red {
+    #voteDiv {
+        .itemLiTopL .topTag {
+            background: url("./images/tagt.png") no-repeat center;
+        }
+
+        p.isJudge {
+            color: #2DD2FC;
+            box-shadow: inset 0 0 0 1px #2DD2FC;
+        }
+
+        .infoBoxDiv {
+
+            // 投票列表
+            ul {
+
+                &>label {
+                    color: #cdcce0;
+                }
+
+                li {
+                    color: #333;
+
+                    &>div {
+
+                        &.itemT {
+
+                            .itemLen {
+                                div {
+                                    background-color: fade(#000, 10%);
+
+                                    i {
+                                        background: #999;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    &:first-child .itemLen i {
+                        background: #31ed13 !important;
+                    }
+
+                    &:nth-child(2) .itemLen i {
+                        background: #FF5B5B !important;
+                    }
+
+                    &:nth-child(3) .itemLen i {
+                        background: #ffc000 !important;
+                    }
+                }
+            }
+
+            .itemMainFB {
+                border-top: 1px #F1DBDB solid;
+
+                .itemMainFBTxt {
+
+                    color: #333;
+
+                    span {
+                        color: #C73333;
+                    }
+                }
+
+                .itemMainFBBtn {
+                    .votePushBtn i {
+                        background: url("./images/tagend.png") no-repeat center;
+                    }
+
+                    .voteEndBtn i {
+                        background: url("./images/tagend.png") no-repeat center;
+                    }
+
+                    .voteStartBtn i {
+                        background: url("./images/tagstart.png") no-repeat center;
+                    }
+
+                    .voteResetBtn i {
+                        background: url("./images/tagreset.png") no-repeat center;
+                    }
+
+                    .voteIntoBtn i {
+                        background: url("./images/taginto.png") no-repeat center;
+                    }
+
+                    .voteResultBtn i {
+                        background: url("./images/tagresult.png") no-repeat center;
+                    }
+                }
+            }
+        }
+    }
+}

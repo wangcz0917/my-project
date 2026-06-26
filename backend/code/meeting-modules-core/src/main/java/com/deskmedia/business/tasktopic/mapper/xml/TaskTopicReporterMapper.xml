@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.tasktopic.mapper.TaskTopicReporterMapper">
+
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.tasktopic.entity.TaskTopicReporter">
+        <id property="pkid" column="PKID" jdbcType="CHAR"/>
+        <result property="taskTopicId" column="task_topic_id" jdbcType="CHAR"/>
+        <result property="userId" column="user_id" jdbcType="CHAR"/>
+    </resultMap>
+
+    <delete id="delReporterNameByTaskTopicIds">
+        DELETE FROM tbl_task_topic_reporter
+        <where>
+            <if test="taskTopicIds != null and taskTopicIds.size()>0">
+                task_topic_id IN
+                <foreach item="item" index="index" collection="taskTopicIds" open="(" separator="," close=")">
+                    <if test="(index % 999) == 998">
+                        NULL ) OR task_topic_id IN (
+                    </if>
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </delete>
+    <select id="getReporterNameByTaskTopicIds" resultType="com.deskmedia.business.tasktopic.entity.TaskTopicReporter">
+        SELECT
+            ttr.*,
+            u.nickName
+        FROM
+            tbl_task_topic_reporter ttr
+                left join tbl_user u on ttr.user_id = u.PKID
+        <where>
+            <if test="taskTopicIds != null and taskTopicIds.size()>0">
+                ttr.task_topic_id IN
+                <foreach item="item" index="index" collection="taskTopicIds" open="(" separator="," close=")">
+                    <if test="(index % 999) == 998">
+                        NULL ) OR  ttr.task_topic_id IN (
+                    </if>
+                    #{item}
+                </foreach>
+            </if>
+
+        </where>
+    </select>
+    <select id="getTaskTopicReporterByTaskTopicId" resultType="com.deskmedia.business.tasktopic.entity.TaskTopicReporter">
+        SELECT
+        ttr.*,
+        u.nickName
+        FROM
+        tbl_task_topic_reporter ttr
+        left join tbl_user u on ttr.user_id = u.PKID
+        WHERE
+            ttr.task_topic_id = #{topicId}
+    </select>
+
+</mapper>

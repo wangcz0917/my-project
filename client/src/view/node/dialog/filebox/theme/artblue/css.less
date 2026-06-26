@@ -1,0 +1,106 @@
+.artblue {
+    #fileBoxDiv {
+        background-color: fade(#000, 30%);
+
+        &>div {
+            box-shadow: 0 2px 20px 5px fade(#000, 20%);
+
+            .fileBoxDivMain {
+                background-color: #fff;
+
+                .fileBoxDivMainLeft {
+
+                    &:after {
+                        background-color: #E3E3E3;
+                    }
+
+                    .fileBoxDivMainLeftList {
+                        li {
+                            color: #333;
+
+                            p {
+                                border-bottom: 1px fade(#333, 5%) solid;
+
+                                .topicItemBtn {
+                                    background: url("./images/btn1.png") no-repeat center;
+                                }
+
+                                span {}
+                            }
+
+                            div {}
+
+                            &.active {
+                                color: #2A86F0;
+
+                                &>p>.topicItemBtn {
+                                    background: url("./images/btn2.png") no-repeat center;
+                                }
+                            }
+
+                            &.isOpen {}
+                        }
+                    }
+                }
+
+                .fileBoxDivMainBtn {
+                    background: url("./images/btn.png") no-repeat center;
+                }
+
+                .fileBoxDivMainBox {
+
+                    .fileBoxDivMainBoxList {
+
+                        .itemDiv {
+                            border-bottom: 1px #F2F2F2 solid;
+
+                            .itemDivImg {
+
+                                span {}
+                            }
+
+                            .itemDivInfo {
+                                color: #999;
+
+                                .fileTxt {
+                                    color: #333;
+                                }
+
+                                .fileEncryptLevel::before {
+                                    background: url('./images/fileEncryptLevel.png');
+                                }
+
+                                .fileSize::before {
+                                    background: url('./images/iconsize.png');
+                                }
+
+                                .fileStatus {
+                                    &::before {
+                                        background: url('./images/iconprogress.png');
+                                    }
+
+                                    span {
+
+                                        &.loading,
+                                        &.ziping {
+                                            background: fade(#000, 10%);
+
+                                            i {
+                                                background-color: #2A86F0;
+                                            }
+                                        }
+                                    }
+
+                                }
+
+                                i {
+                                    background-color: fade(#999, 50%);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

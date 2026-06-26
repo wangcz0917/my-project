@@ -1,0 +1,104 @@
+.artblue {
+
+    #summaryConBox {
+        background: url("./images/bg.jpg") no-repeat center bottom;
+        color: #333;
+
+        .summaryConTop{
+            background: #0566AD;
+            .summaryConTopT{
+                color: #fff;
+            }
+            .summaryConTopTB{
+                color: #ddd;
+            }
+        }
+
+        .summaryConClose{
+            background: url("./images/summaryConClose.png") no-repeat center center;
+        }
+
+        .summaryConBL{
+            color: #fff;
+
+            .summaryConBLRecords,.summaryConBLtemplate{
+                background: rgba(22,71,107,0.6);
+                box-shadow: 0rem 0.15rem 0.37rem 0rem rgba(0,0,0,0.15);
+                border-radius: 0.15rem 0.15rem 0.15rem 0.15rem;
+            }
+
+            .summaryConBLRecords>div{
+                background: url("./images/summaryConBLRecords.png") no-repeat center center;
+            }
+
+            .changes.summaryConBLRecords{
+                color: #2dd2fc;
+                &>div{
+                    background: url("./images/summaryConBLRecords1.png") no-repeat center center;
+                }
+            }
+            
+            .summaryConBLtemplate>div{
+                background: url("./images/summaryConBLtemplate1.png") no-repeat center center;
+            }
+
+            .clickActie.summaryConBLtemplate{
+                color: #2dd2fc;
+                &>div{
+                    background: url("./images/summaryConBLtemplate2.png") no-repeat center center;
+                }
+            }
+        }
+
+        .summaryConBR>div{
+            font-weight: 400;
+            font-size: 0.75rem;
+            color: #FFFFFF;
+            background: rgba(22,71,107,0.6);
+            box-shadow: 0rem 0.15rem 0.37rem 0rem rgba(0,0,0,0.15);
+            border-radius: 0.15rem 0.15rem 0.15rem 0.15rem;
+
+            &.summaryConBRUp>div{
+                background: url("./images/summaryConBRUp.png") no-repeat center center;
+            }
+            &.summaryConBRDown>div{
+                background: url("./images/summaryConBRDown.png") no-repeat center center;
+            }
+            &.summaryConBRSave>div{
+                background: url("./images/summaryConBRSave.png") no-repeat center center;
+            }
+        }
+
+        .summaryConBBox{
+            background: #FFFFFF;
+            box-shadow: 0rem 0.15rem 1.2rem 0rem rgba(0, 0, 0, 0.2);
+            .summaryConBBoxItem{
+                color: #333333;
+
+                &.active{
+                    color: #2A86F0 !important;
+                    &>img{
+                        border: 0.04rem solid #2A86F0;
+                    }
+                }
+            }
+
+            &::after {
+                content: "";
+                .size(0.8rem, 0.8rem);
+                background: #fff;
+                position: absolute;
+                transform: rotate(45deg);
+                left: 2.9rem;
+                bottom: -0.45rem;
+            }
+         
+        }
+
+        .summaryConBBox.leftStyle {
+            &::after {
+                left: 2.3rem;
+            }
+        }
+    }
+}

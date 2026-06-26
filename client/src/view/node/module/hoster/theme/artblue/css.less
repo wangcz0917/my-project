@@ -1,0 +1,226 @@
+.artblue {
+    #hosterDiv {
+
+        .controlCon {
+
+            .controlTag {
+
+                i {
+                    background: url("./images/tag.png") no-repeat center;
+                }
+
+                span {
+                    color: #fff;
+                }
+            }
+
+            .controlRoomList {
+                border-bottom: 1px fade(#fff, 10%) solid;
+
+                .roomItem {
+                    &>div {
+                        li {
+                            color: fade(#fff, 70%);
+
+                            &.active {
+                                color: fade(#2DD2FC, 100%);
+
+                                &::after {
+                                    background-color: #2DD2FC;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .signStatusTag {
+                    &>span {
+                        &:first-child:before {
+                            background-color: #55FF00;
+                        }
+
+                        &:nth-child(2):before {
+                            background-color: #FC912B;
+                        }
+
+                        &:nth-child(3):before {
+                            background-color: fade(#fff, 50%);
+                        }
+                    }
+                }
+            }
+
+            .control {
+
+                .staffName {
+                    color: #ffffff;
+                }
+
+                .staffImg {
+                    background: url("./images/staffsign.png") no-repeat center;
+                    .cover();
+                }
+
+                .active {
+                    background: url("./images/staffBg.png") no-repeat center;
+                    .cover();
+                }
+
+                .seat {
+                    background: url("./images/seat.png") no-repeat center;
+                }
+
+                .offLine {
+                    &::before {
+                        background-color: #19D300;
+                    }
+
+                    &::after {
+                        color: #19D300;
+                    }
+                }
+
+                .checkedIn {
+                    &::before {
+                        background-color: #FC912B;
+                    }
+
+                    &::after {
+                        color: #FC912B;
+                    }
+                }
+
+                // 未签到
+                .notSignIn {
+                    &::before {
+                        background-color: fade(#fff, 50%);
+                    }
+
+                    &::after {
+                        color: fade(#fff, 50%);
+                    }
+
+                    .staffImg {
+                        background: url("./images/staff.png") no-repeat center;
+                    }
+                }
+
+                // 普通状态
+                .normal {
+                    background: url("./images/notSignIn.png") no-repeat center;
+                }
+                .layoutPad{
+                    background: url("./images/pad.png") no-repeat center;
+                }
+
+                .facility {
+                    &.active {
+                        &::before {
+                            background: url("./images/checked.png") no-repeat center;
+                        }
+                    }
+                }
+
+                // 即上同屏又上大屏状态
+                .allScreen {
+                    // background: url("./images/checkedIn.png") no-repeat center;
+                }
+
+                // 同屏状态
+                .onScreen {
+                    // background: url("./images/checkedIn.png") no-repeat center;
+                }
+
+                // 上大屏状态
+                .onBigScreen {
+                    // background: url("./images/checkedIn.png") no-repeat center;
+                }
+
+                // 大屏
+                .big {
+                    background: url("./images/big.png") no-repeat center;
+                }
+
+                // 侯会屏
+                .layoutWaitScreen {
+                    background: url("./images/waitscreen.png") no-repeat center;
+                }
+
+                // 门牌
+                .layoutDoorplate {
+                    background: url("./images/doorplate.png") no-repeat center;
+                }
+
+                .controling {
+                    &::before {
+                        background-color: #55FF00;
+                    }
+                }
+            }
+
+        }
+
+        .hosterDivMain {
+
+            .hosterAllChooseI {
+                background: url("./images/hosterAllChooseI.png") no-repeat center;
+
+                &.active {
+                    background: url("./images/hosterAllChooseI1.png") no-repeat center;
+                }
+            }
+
+            .hosterDivMainBox {
+                border-left: 1px fade(#fff, 10%) solid;
+
+                .hosterDivMainBoxTag {
+
+                    span {
+                        color: #fff;
+                    }
+
+                    &.hosterOneTag {
+                        i {
+                            background: url("./images/tagin.png") no-repeat center;
+                        }
+                    }
+
+                    &.hosterTwoTag {
+                        i {
+                            background: url("./images/tagout.png") no-repeat center;
+                        }
+                    }
+
+                    &.hosterThreeTag {
+                        i {
+                            background: url("./images/tagcon.png") no-repeat center;
+                        }
+                    }
+
+                    &.hosterFourTag {
+                        i {
+                            background: url("./images/tagoth.png") no-repeat center;
+                        }
+                    }
+                }
+
+                .hosterDivMainBoxLi {
+                    border-bottom: 1px fade(#fff, 10%) solid;
+
+                    &.pointerBtn {
+                        background: fade(#fff, 30%);
+                    }
+
+                    li {
+                        background-color: fade(#fff, 20%);
+                        box-shadow: 0 0.1rem 0.2rem fade(#000, 10%);
+
+                        &:active {
+                            background: fade(#fff, 30%);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

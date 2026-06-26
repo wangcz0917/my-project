@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.deskmedia.business.assignment.mapper.TblAssignmentMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.deskmedia.business.assignment.entity.TblAssignment">
+        <result column="PKID" property="pkid" />
+        <result column="title" property="title" />
+        <result column="type" property="type" />
+        <result column="status" property="status" />
+        <result column="description" property="description" />
+        <result column="completion_rate" property="completionRate" />
+        <result column="initiate_user_id" property="initiateUserId" />
+        <result column="duty_user_id" property="dutyUserId" />
+        <result column="start_time" property="startTime" />
+        <result column="finish_time" property="finishTime" />
+        <result column="real_finish_time" property="realFinishTime" />
+        <result column="create_time" property="createTime" />
+        <result column="creator" property="creator" />
+        <result column="update_time" property="updateTime" />
+        <result column="updater" property="updater" />
+        <result column="deleted" property="deleted" />
+    </resultMap>
+
+    <select id="queryTblAssignmentByIds" resultMap="BaseResultMap" parameterType="java.lang.String">
+        SELECT t1.* FROM tbl_assignment t1 WHERE t1.PKID IN
+        <foreach item="item" index="index" collection="Ids" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+
+    <select id="queryListByTblAssignment" parameterType="com.deskmedia.business.assignment.entity.TblAssignment"
+            resultType="com.deskmedia.business.assignment.entity.TblAssignment">
+        select ta.*,tu.user_name as initiateUserName, tu2.user_name as dutyUserName from tbl_assignment ta
+        LEFT JOIN tbl_user tu ON ta.initiate_user_id = tu.PKID
+        LEFT JOIN tbl_user tu2 ON ta.duty_user_id = tu2.PKID
+        LEFT JOIN tbl_assignment_node tan ON tan.assignment_id = ta.PKID
+        LEFT JOIN tbl_assignment_node_execute tane ON tane.assignment_node_id = tan.PKID
+        INNER JOIN tbl_assignment_relation tar ON tar.assignment_id = ta.PKID
+        <where>
+            <if test="pkid != null"> and ta.PKID = #{pkid}</if>
+            <if test="title != null"> and ta.title = #{title}</if>
+            <if test="type != null"> and ta.type = #{type}</if>
+            <if test="status != null"> and ta.status = #{status}</if>
+            <if test="notStatus != null"> and <![CDATA[ ta.status <> #{notStatus} ]]></if>
+            <if test="description != null"> and ta.description = #{description}</if>
+            <if test="completionRate != null"> and ta.completion_rate = #{completionRate}</if>
+            <if test="dutyUserId != null and executeUserId != null and initiateUserId != null">
+                and (ta.duty_user_id = #{dutyUserId} or tane.execute_user_id = #{executeUserId} or ta.initiate_user_id = #{initiateUserId})
+            </if>
+            <if test="dutyUserId != null and initiateUserId != null and executeUserId == null">
+                and (ta.duty_user_id = #{dutyUserId} or ta.initiate_user_id = #{initiateUserId})
+            </if>
+            <if test="dutyUserId == null and executeUserId == null and initiateUserId != null">
+                and tane.execute_user_id = #{executeUserId}
+            </if>
+            <if test="startTime != null"> and ta.start_time = #{startTime}</if>
+            <if test="finishTime != null"> and ta.finish_time = #{finishTime}</if>
+            <if test="realFinishTime != null"> and ta.real_finish_time = #{realFinishTime}</if>
+            <if test="createTime != null"> and ta.create_time = #{createTime}</if>
+            <if test="creator != null"> and ta.creator = #{creator}</if>
+            <if test="updateTime != null"> and ta.update_time = #{updateTime}</if>
+            <if test="updater != null"> and ta.updater = #{updater}</if>
+            <if test="assignmentRelationType != null"> and tar.relation_type = #{assignmentRelationType}</if>
+            <if test="keyword != null and keyword != ''"> and ta.title LIKE concat('%',(#{keyword}),'%')</if>
+        </where>
+        group by ta.PKID
+    </select>
+
+    <select id="queryPageByTblAssignment" parameterType="com.deskmedia.business.assignment.entity.TblAssignment"
+            resultType="com.deskmedia.business.assignment.entity.TblAssignment">
+        select ta.*,tu.user_name as initiateUserName, tu2.user_name as dutyUserName from tbl_assignment ta
+        LEFT JOIN tbl_user tu ON ta.initiate_user_id = tu.PKID
+        LEFT JOIN tbl_user tu2 ON ta.duty_user_id = tu2.PKID
+        LEFT JOIN tbl_assignment_node tan ON tan.assignment_id = ta.PKID
+        LEFT JOIN tbl_assignment_node_execute tane ON tane.assignment_node_id = tan.PKID
+        INNER JOIN tbl_assignment_relation tar ON tar.assignment_id = ta.PKID
+        <where>
+            <if test="tblAssignment.pkid != null"> and ta.PKID = #{tblAssignment.pkid}</if>
+            <if test="tblAssignment.title != null"> and ta.title = #{tblAssignment.title}</if>
+            <if test="tblAssignment.type != null"> and ta.type = #{tblAssignment.type}</if>
+            <if test="tblAssignment.status != null"> and ta.status = #{tblAssignment.status}</if>
+            <if test="tblAssignment.notStatus != null"> and <![CDATA[ ta.status <> #{tblAssignment.notStatus} ]]></if>
+            <if test="tblAssignment.description != null"> and ta.description = #{tblAssignment.description}</if>
+            <if test="tblAssignment.completionRate != null"> and ta.completion_rate = #{tblAssignment.completionRate}</if>
+            <if test="tblAssignment.dutyUserId != null and tblAssignment.executeUserId != null and tblAssignment.initiateUserId != null">
+                and (ta.duty_user_id = #{tblAssignment.dutyUserId} or tane.execute_user_id = #{tblAssignment.executeUserId} or ta.initiate_user_id = #{tblAssignment.initiateUserId})
+            </if>
+            <if test="tblAssignment.dutyUserId != null and tblAssignment.initiateUserId != null and tblAssignment.executeUserId == null">
+                and (ta.duty_user_id = #{tblAssignment.dutyUserId} or ta.initiate_user_id = #{tblAssignment.initiateUserId})
+            </if>
+            <if test="tblAssignment.dutyUserId == null and tblAssignment.executeUserId == null and tblAssignment.initiateUserId != null">
+                and tane.execute_user_id = #{tblAssignment.executeUserId}
+            </if>
+            <if test="tblAssignment.startTime != null"> and ta.start_time = #{tblAssignment.startTime}</if>
+            <if test="tblAssignment.finishTime != null"> and ta.finish_time = #{tblAssignment.finishTime}</if>
+            <if test="tblAssignment.realFinishTime != null"> and ta.real_finish_time = #{tblAssignment.realFinishTime}</if>
+            <if test="tblAssignment.createTime != null"> and ta.create_time = #{tblAssignment.createTime}</if>
+            <if test="tblAssignment.creator != null"> and ta.creator = #{tblAssignment.creator}</if>
+            <if test="tblAssignment.updateTime != null"> and ta.update_time = #{tblAssignment.updateTime}</if>
+            <if test="tblAssignment.updater != null"> and ta.updater = #{tblAssignment.updater}</if>
+            <if test="tblAssignment.assignmentRelationType != null"> and tar.relation_type = #{tblAssignment.assignmentRelationType}</if>
+            <if test="tblAssignment.keyword != null and tblAssignment.keyword != ''"> and ta.title LIKE concat('%',(#{tblAssignment.keyword}),'%')</if>
+        </where>
+        group by ta.PKID
+    </select>
+
+    <select id="queryTblAssignmentById" resultMap="BaseResultMap" parameterType="java.lang.String">
+        select ta.*,tu.user_name as initiateUserName, tu2.user_name as dutyUserName from tbl_assignment ta
+        LEFT JOIN tbl_user tu ON ta.initiate_user_id = tu.PKID
+        LEFT JOIN tbl_user tu2 ON ta.duty_user_id = tu2.PKID
+        where ta.PKID = #{id}
+    </select>
+</mapper>

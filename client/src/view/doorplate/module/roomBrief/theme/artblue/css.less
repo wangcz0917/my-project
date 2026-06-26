@@ -1,0 +1,172 @@
+.artblue {
+    #roomDetails {
+
+        .roomBrief {
+            &::before {
+                background: fade(#fff, 40%);
+                opacity: 0.3;
+            }
+
+            &::after {
+                background: fade(#000, 40%);
+                opacity: 0.4;
+            }
+        }
+
+        .roomNameBox {
+            .roomName {
+                color: #fff;
+            }
+
+            .roomTemperature {
+                background: fade(#000, 50%);
+
+                &>div {
+
+                    &::after {
+                        background-color: #FFFFFF;
+                    }
+                }
+
+                &>div>span {
+                    color: #FFFFFF;
+                }
+
+                &>div>span:nth-child(2) {
+                    color: #00C850;
+                }
+            }
+        }
+
+        .roomDeviceText {
+            color: #FFFFFF;
+        }
+
+        .roomTimeTitle {
+            color: #FFFFFF;
+        }
+
+        .switchBox {
+            border: 0.06rem solid fade(#fff, 20%);
+        }
+
+        .switchLeftLine,
+        .switchRingthLine {
+            background: fade(#000, 40%);
+            opacity: 0.4;
+        }
+
+        .switchRingthLine {
+            background: fade(#fff, 40%);
+            opacity: 0.3;
+        }
+
+        .timeDay {
+            color: #fff;
+            opacity: 0.5;
+        }
+
+        .timeDayActive {
+            color: #00EEFF;
+            opacity: 1;
+        }
+
+        .roomTimeList {
+            background: fade(#000, 10%);
+            color: #fff;
+        }
+
+        .expiration {
+            color: fade(#fff, 30%);
+        }
+
+        .selectedLi {
+            color: #00EEFF;
+            background: linear-gradient(180deg, fade(#00bdc4, 11%) 0%, fade(#017579, 13%) 100%);
+            box-shadow: inset 0rem 0rem 1.09rem 0rem fade(#00eeff, 20%);
+            border: 0.06rem solid #00FFDD;
+            box-shadow: inset 0rem 0rem 1.09rem 0rem fade(#00eeff, 20%);
+        }
+
+        .occupied {
+            color: #00EEFF;
+            background: fade(#00eeff, 10%);
+
+            span {
+                text-shadow: 0px 0px 0px fade(#000, 20%);
+            }
+        }
+
+        .roomBottom {
+            background-color: fade(#000, 30%);
+        }
+
+        .fastReservationBtn {
+            color: #00C850;
+        }
+
+        .reservationBtn {
+            color: #00EEFF;
+        }
+
+        .reservationNumText,
+        .rNum {
+            color: #FFFFFF;
+        }
+
+        .fastReservationBtn {
+            background-image: url("./images/fastIBg.png");
+
+            .fastReservationBtnImg {
+                background-image: url("./images/fastIcon.png");
+            }
+        }
+
+        .reservationBtn {
+            background-image: url("./images/minReservationBg.png");
+
+            .reservationBtnImg {
+                background-image: url("./images/reservationIcon.png");
+            }
+        }
+
+        .maxReservationBtn {
+            background-image: url("./images/reservationBg.png");
+        }
+
+        .switchRingth,
+        .switchLeft {
+            .arrow {
+                background-image: url(./images/arrow.png);
+            }
+        }
+
+        .reservationDateIcon {
+            background-image: url(./images/reservationDateIcon.png);
+        }
+
+        .haveDevice1 {
+            background-image: url(./images/haveDevice1.png);
+        }
+
+        .noDevice2 {
+            background-image: url(./images/noDevice2.png);
+        }
+
+        .noDevice3 {
+            background-image: url(./images/noDevice3.png);
+        }
+
+        .noDevice4 {
+            background-image: url(./images/noDevice4.png);
+        }
+
+        .noDevice5 {
+            background-image: url(./images/noDevice5.png);
+        }
+
+        .noDevice6 {
+            background-image: url(./images/noDevice6.png);
+        }
+    }
+}

@@ -1,0 +1,68 @@
+.black {
+    #enterUser {
+
+        .enterUserTitle {
+
+            &::before {
+                opacity: 0.2;
+                .bgcolorH3(fade(#fff, 0%), fade(#fff, 60%), fade(#fff, 0%));
+            }
+
+
+            span {
+                text-shadow: 0 0.05em 0.1em fade(#000, 20%);
+                color: #fff;
+            }
+        }
+
+        .enterUserMain {
+
+            .enterUserMainBtn {
+
+                .swiper-slide {
+
+                    &>div {
+                        background: #2f2e40;
+                        box-shadow: 0px 0.1em 0.2em 0px fade(#000, 40%), inset 0px 0 0 1px #41415e;
+
+                        &.status1::after {
+                            background: url("./images/signyes.png") no-repeat top right;
+                        }
+
+                        &.status2::after {
+                            background: url("./images/signyes1.png") no-repeat top right;
+                        }
+
+                        &:active {
+                            background: #35335d;
+                            box-shadow: 0 0 0.5rem fade(#d6d6d6, 20%);
+
+                            &::before {
+                                border: 1px fade(#656486, 50%) solid;
+                            }
+                        }
+
+                        &>div {
+
+                            &.userImg {
+                                box-shadow: 0 0 0 5px fade(#fff, 15%);
+                            }
+                        }
+                    }
+                }
+            }
+
+            .enterUserMainTag {
+                color: #f7f7f7;
+
+                i {
+                    background: url("./images/usernum.png") no-repeat center;
+                }
+
+                span.enterUserMainTagNum {
+                    color: #00d2ff;
+                }
+            }
+        }
+    }
+}
